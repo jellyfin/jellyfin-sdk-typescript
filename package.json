@@ -31,7 +31,7 @@
     "@rollup/plugin-typescript": "12.3.1",
     "@stylistic/eslint-plugin": "5.10.0",
     "@tsconfig/recommended": "1.0.14",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@typescript-eslint/eslint-plugin": "8.72.2",
     "@typescript-eslint/parser": "8.72.2",
     "@vitest/coverage-v8": "4.1.10",
