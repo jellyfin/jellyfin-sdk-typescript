@@ -516,6 +516,10 @@ export interface BaseItemDto {
      */
     'EpisodeTitle'?: string | null;
     'ChannelType'?: ChannelType;
+    /**
+     * Gets or sets the number of streams currently open on the channel, including playback and active recordings.
+     */
+    'ActiveStreamCount'?: number | null;
     'Audio'?: ProgramAudio;
     /**
      * Gets or sets a value indicating whether this instance is movie.

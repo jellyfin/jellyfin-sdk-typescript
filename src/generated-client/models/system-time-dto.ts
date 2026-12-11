@@ -13,7 +13,17 @@
 
 
 
-export interface MetadataConfiguration {
-    'UseFileCreationTimeForDateAdded'?: boolean;
+/**
+ * Contains information about the system time.
+ */
+export interface SystemTimeDto {
+    /**
+     * Gets or sets the receival time.
+     */
+    'ReceiveTime'?: string;
+    /**
+     * Gets or sets the response time.
+     */
+    'RespondTime'?: string;
 }
 

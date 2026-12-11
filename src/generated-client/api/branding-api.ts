@@ -91,6 +91,7 @@ export const BrandingApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary Gets branding configuration.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getBrandingOptions: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -154,6 +155,7 @@ export const BrandingApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets branding configuration.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async getBrandingOptions(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BrandingOptionsDto>> {
@@ -193,6 +195,7 @@ export const BrandingApiFactory = function (configuration?: Configuration, baseP
          * 
          * @summary Gets branding configuration.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         getBrandingOptions(options?: RawAxiosRequestConfig): AxiosPromise<BrandingOptionsDto> {
@@ -229,6 +232,7 @@ export class BrandingApi extends BaseAPI {
      * 
      * @summary Gets branding configuration.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public getBrandingOptions(options?: RawAxiosRequestConfig) {

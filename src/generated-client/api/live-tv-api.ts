@@ -458,6 +458,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         discvoverTuners: async (newDevicesOnly?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -480,7 +481,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['newDevicesOnly'] = newDevicesOnly;
             }
 
-            localVarHeaderParameter['Accept'] = 'application/json,application/json; profile=CamelCase,application/json; profile=PascalCase,text/html';
+            localVarHeaderParameter['Accept'] = 'text/html';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -2089,9 +2090,10 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
-        async discvoverTuners(newDevicesOnly?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TunerHostInfo>>> {
+        async discvoverTuners(newDevicesOnly?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.discvoverTuners(newDevicesOnly, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.discvoverTuners']?.[localVarOperationServerIndex]?.url;
@@ -2650,9 +2652,10 @@ export const LiveTvApiFactory = function (configuration?: Configuration, basePat
          * @summary Discover tuners.
          * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
-        discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<TunerHostInfo>> {
+        discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.discvoverTuners(requestParameters.newDevicesOnly, options).then((request) => request(axios, basePath));
         },
         /**
@@ -3852,6 +3855,7 @@ export class LiveTvApi extends BaseAPI {
      * @summary Discover tuners.
      * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig) {
