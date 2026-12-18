@@ -12,15 +12,13 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GeneralCommandType } from './general-command-type';
 
 export interface GeneralCommand {
-    'Name'?: GeneralCommandType;
+    /**
+     * This exists simply to identify a set of known commands.
+     */
+    'Name'?: string | null;
     'ControllingUserId'?: string;
     'Arguments'?: { [key: string]: string; };
 }
-
-
 

@@ -21,11 +21,7 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { ImageFormat } from '../models';
-// @ts-ignore
 import type { ImageInfo } from '../models';
-// @ts-ignore
-import type { ImageType } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
@@ -70,12 +66,12 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Delete an item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [imageIndex] The image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteItemImage: async (itemId: string, imageType: ImageType, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteItemImage: async (itemId: string, imageType: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteItemImage', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -116,12 +112,12 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Delete an item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex The image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteItemImageByIndex: async (itemId: string, imageType: ImageType, imageIndex: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteItemImageByIndex: async (itemId: string, imageType: string, imageIndex: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteItemImageByIndex', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -199,10 +195,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get artist image by name.
          * @param {string} name Artist name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -218,7 +214,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getArtistImage: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getArtistImage: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getArtistImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -245,7 +241,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             }
 
             if (format !== undefined) {
-                localVarQueryParameter['format'] = format;
+                for (const [key, value] of Object.entries(format)) {
+                    localVarQueryParameter[key] = value;
+                }
             }
 
             if (maxWidth !== undefined) {
@@ -311,9 +309,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -330,7 +328,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getGenreImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getGenreImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getGenreImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -424,10 +422,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -443,7 +441,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getGenreImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getGenreImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getGenreImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -536,7 +534,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [width] The fixed image width to return.
@@ -545,7 +543,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -555,7 +553,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItemImage: async (itemId: string, imageType: ImageType, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItemImage: async (itemId: string, imageType: string, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemImage', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -649,11 +647,11 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} maxWidth The maximum image width to return.
          * @param {number} maxHeight The maximum image height to return.
          * @param {string} tag Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} format Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} format Determines the output format of the image - original,gif,jpg,png.
          * @param {number} percentPlayed Optional. Percent to render for the percent played overlay.
          * @param {number} unplayedCount Optional. Unplayed count overlay to render.
          * @param {number} imageIndex Image index.
@@ -668,7 +666,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItemImage2: async (itemId: string, imageType: ImageType, maxWidth: number, maxHeight: number, tag: string, format: ImageFormat, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItemImage2: async (itemId: string, imageType: string, maxWidth: number, maxHeight: number, tag: string, format: string, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemImage2', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -755,7 +753,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
@@ -765,7 +763,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -774,7 +772,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItemImageByIndex: async (itemId: string, imageType: ImageType, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItemImageByIndex: async (itemId: string, imageType: string, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemImageByIndex', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -904,9 +902,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -923,7 +921,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMusicGenreImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMusicGenreImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getMusicGenreImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1017,10 +1015,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1036,7 +1034,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMusicGenreImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMusicGenreImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getMusicGenreImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1129,9 +1127,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1148,7 +1146,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPersonImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getPersonImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getPersonImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1242,10 +1240,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1261,7 +1259,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPersonImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getPersonImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getPersonImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1354,11 +1352,11 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Generates or gets the splashscreen.
          * @param {string} [tag] Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSplashscreen: async (tag?: string, format?: ImageFormat, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSplashscreen: async (tag?: string, format?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Branding/Splashscreen`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1394,9 +1392,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1413,7 +1411,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStudioImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getStudioImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getStudioImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1507,10 +1505,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1526,7 +1524,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStudioImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getStudioImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getStudioImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1620,11 +1618,11 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @summary Get user profile image.
          * @param {string} [userId] User id.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUserImage: async (userId?: string, tag?: string, format?: ImageFormat, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getUserImage: async (userId?: string, tag?: string, format?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/UserImage`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1664,10 +1662,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get artist image by name.
          * @param {string} name Artist name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1683,7 +1681,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headArtistImage: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headArtistImage: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headArtistImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1776,9 +1774,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1795,7 +1793,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headGenreImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headGenreImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headGenreImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -1889,10 +1887,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -1908,7 +1906,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headGenreImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headGenreImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headGenreImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2001,7 +1999,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [width] The fixed image width to return.
@@ -2010,7 +2008,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -2020,7 +2018,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headItemImage: async (itemId: string, imageType: ImageType, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headItemImage: async (itemId: string, imageType: string, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headItemImage', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -2114,11 +2112,11 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} maxWidth The maximum image width to return.
          * @param {number} maxHeight The maximum image height to return.
          * @param {string} tag Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} format Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} format Determines the output format of the image - original,gif,jpg,png.
          * @param {number} percentPlayed Optional. Percent to render for the percent played overlay.
          * @param {number} unplayedCount Optional. Unplayed count overlay to render.
          * @param {number} imageIndex Image index.
@@ -2133,7 +2131,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headItemImage2: async (itemId: string, imageType: ImageType, maxWidth: number, maxHeight: number, tag: string, format: ImageFormat, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headItemImage2: async (itemId: string, imageType: string, maxWidth: number, maxHeight: number, tag: string, format: string, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headItemImage2', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -2220,7 +2218,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
@@ -2230,7 +2228,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -2239,7 +2237,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headItemImageByIndex: async (itemId: string, imageType: ImageType, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headItemImageByIndex: async (itemId: string, imageType: string, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headItemImageByIndex', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -2332,9 +2330,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2351,7 +2349,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headMusicGenreImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headMusicGenreImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headMusicGenreImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2445,10 +2443,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2464,7 +2462,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headMusicGenreImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headMusicGenreImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headMusicGenreImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2557,9 +2555,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2576,7 +2574,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headPersonImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headPersonImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headPersonImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2670,10 +2668,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2689,7 +2687,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headPersonImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headPersonImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headPersonImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2782,9 +2780,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2801,7 +2799,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headStudioImage: async (name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headStudioImage: async (name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headStudioImage', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -2895,10 +2893,10 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -2914,7 +2912,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headStudioImageByIndex: async (name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headStudioImageByIndex: async (name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('headStudioImageByIndex', 'name', name)
             // verify required parameter 'imageType' is not null or undefined
@@ -3008,11 +3006,11 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * @summary Get user profile image.
          * @param {string} [userId] User id.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        headUserImage: async (userId?: string, tag?: string, format?: ImageFormat, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        headUserImage: async (userId?: string, tag?: string, format?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/UserImage`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3093,12 +3091,12 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Set item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        setItemImage: async (itemId: string, imageType: ImageType, body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        setItemImage: async (itemId: string, imageType: string, body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('setItemImage', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -3137,13 +3135,13 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Set item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex (Unused) Image index.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        setItemImageByIndex: async (itemId: string, imageType: ImageType, imageIndex: number, body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        setItemImageByIndex: async (itemId: string, imageType: string, imageIndex: number, body?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('setItemImageByIndex', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -3185,13 +3183,13 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
          * 
          * @summary Updates the index for an item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Old image index.
          * @param {number} newIndex New image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateItemImageIndex: async (itemId: string, imageType: ImageType, imageIndex: number, newIndex: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateItemImageIndex: async (itemId: string, imageType: string, imageIndex: number, newIndex: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('updateItemImageIndex', 'itemId', itemId)
             // verify required parameter 'imageType' is not null or undefined
@@ -3294,12 +3292,12 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Delete an item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [imageIndex] The image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteItemImage(itemId: string, imageType: ImageType, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async deleteItemImage(itemId: string, imageType: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteItemImage(itemId, imageType, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.deleteItemImage']?.[localVarOperationServerIndex]?.url;
@@ -3309,12 +3307,12 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Delete an item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex The image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteItemImageByIndex(itemId: string, imageType: ImageType, imageIndex: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async deleteItemImageByIndex(itemId: string, imageType: string, imageIndex: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteItemImageByIndex(itemId, imageType, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.deleteItemImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3337,10 +3335,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get artist image by name.
          * @param {string} name Artist name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3356,7 +3354,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getArtistImage(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getArtistImage(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getArtistImage(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getArtistImage']?.[localVarOperationServerIndex]?.url;
@@ -3366,9 +3364,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3385,7 +3383,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getGenreImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getGenreImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getGenreImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getGenreImage']?.[localVarOperationServerIndex]?.url;
@@ -3395,10 +3393,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3414,7 +3412,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getGenreImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getGenreImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getGenreImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getGenreImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3424,7 +3422,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [width] The fixed image width to return.
@@ -3433,7 +3431,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3443,7 +3441,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItemImage(itemId: string, imageType: ImageType, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getItemImage(itemId: string, imageType: string, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItemImage(itemId, imageType, maxWidth, maxHeight, width, height, quality, fillWidth, fillHeight, tag, format, percentPlayed, unplayedCount, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getItemImage']?.[localVarOperationServerIndex]?.url;
@@ -3453,11 +3451,11 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} maxWidth The maximum image width to return.
          * @param {number} maxHeight The maximum image height to return.
          * @param {string} tag Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} format Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} format Determines the output format of the image - original,gif,jpg,png.
          * @param {number} percentPlayed Optional. Percent to render for the percent played overlay.
          * @param {number} unplayedCount Optional. Unplayed count overlay to render.
          * @param {number} imageIndex Image index.
@@ -3472,7 +3470,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItemImage2(itemId: string, imageType: ImageType, maxWidth: number, maxHeight: number, tag: string, format: ImageFormat, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getItemImage2(itemId: string, imageType: string, maxWidth: number, maxHeight: number, tag: string, format: string, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItemImage2(itemId, imageType, maxWidth, maxHeight, tag, format, percentPlayed, unplayedCount, imageIndex, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getItemImage2']?.[localVarOperationServerIndex]?.url;
@@ -3482,7 +3480,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
@@ -3492,7 +3490,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3501,7 +3499,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItemImageByIndex(itemId: string, imageType: ImageType, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getItemImageByIndex(itemId: string, imageType: string, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItemImageByIndex(itemId, imageType, imageIndex, maxWidth, maxHeight, width, height, quality, fillWidth, fillHeight, tag, format, percentPlayed, unplayedCount, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getItemImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3524,9 +3522,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3543,7 +3541,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMusicGenreImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getMusicGenreImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getMusicGenreImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getMusicGenreImage']?.[localVarOperationServerIndex]?.url;
@@ -3553,10 +3551,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3572,7 +3570,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMusicGenreImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getMusicGenreImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getMusicGenreImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getMusicGenreImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3582,9 +3580,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3601,7 +3599,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPersonImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getPersonImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPersonImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getPersonImage']?.[localVarOperationServerIndex]?.url;
@@ -3611,10 +3609,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3630,7 +3628,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPersonImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getPersonImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPersonImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getPersonImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3640,11 +3638,11 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Generates or gets the splashscreen.
          * @param {string} [tag] Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSplashscreen(tag?: string, format?: ImageFormat, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getSplashscreen(tag?: string, format?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSplashscreen(tag, format, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getSplashscreen']?.[localVarOperationServerIndex]?.url;
@@ -3654,9 +3652,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3673,7 +3671,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getStudioImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getStudioImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getStudioImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getStudioImage']?.[localVarOperationServerIndex]?.url;
@@ -3683,10 +3681,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3702,7 +3700,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getStudioImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getStudioImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getStudioImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getStudioImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3713,11 +3711,11 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @summary Get user profile image.
          * @param {string} [userId] User id.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getUserImage(userId?: string, tag?: string, format?: ImageFormat, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async getUserImage(userId?: string, tag?: string, format?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getUserImage(userId, tag, format, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.getUserImage']?.[localVarOperationServerIndex]?.url;
@@ -3727,10 +3725,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get artist image by name.
          * @param {string} name Artist name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3746,7 +3744,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headArtistImage(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headArtistImage(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headArtistImage(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headArtistImage']?.[localVarOperationServerIndex]?.url;
@@ -3756,9 +3754,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3775,7 +3773,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headGenreImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headGenreImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headGenreImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headGenreImage']?.[localVarOperationServerIndex]?.url;
@@ -3785,10 +3783,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get genre image by name.
          * @param {string} name Genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3804,7 +3802,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headGenreImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headGenreImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headGenreImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headGenreImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3814,7 +3812,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [width] The fixed image width to return.
@@ -3823,7 +3821,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3833,7 +3831,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headItemImage(itemId: string, imageType: ImageType, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headItemImage(itemId: string, imageType: string, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headItemImage(itemId, imageType, maxWidth, maxHeight, width, height, quality, fillWidth, fillHeight, tag, format, percentPlayed, unplayedCount, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headItemImage']?.[localVarOperationServerIndex]?.url;
@@ -3843,11 +3841,11 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} maxWidth The maximum image width to return.
          * @param {number} maxHeight The maximum image height to return.
          * @param {string} tag Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} format Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} format Determines the output format of the image - original,gif,jpg,png.
          * @param {number} percentPlayed Optional. Percent to render for the percent played overlay.
          * @param {number} unplayedCount Optional. Unplayed count overlay to render.
          * @param {number} imageIndex Image index.
@@ -3862,7 +3860,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headItemImage2(itemId: string, imageType: ImageType, maxWidth: number, maxHeight: number, tag: string, format: ImageFormat, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headItemImage2(itemId: string, imageType: string, maxWidth: number, maxHeight: number, tag: string, format: string, percentPlayed: number, unplayedCount: number, imageIndex: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headItemImage2(itemId, imageType, maxWidth, maxHeight, tag, format, percentPlayed, unplayedCount, imageIndex, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headItemImage2']?.[localVarOperationServerIndex]?.url;
@@ -3872,7 +3870,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets the item\'s image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
@@ -3882,7 +3880,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {number} [fillWidth] Width of box to fill.
          * @param {number} [fillHeight] Height of box to fill.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
+         * @param {string} [format] Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
          * @param {number} [unplayedCount] Optional. Unplayed count overlay to render.
          * @param {number} [blur] Optional. Blur image.
@@ -3891,7 +3889,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headItemImageByIndex(itemId: string, imageType: ImageType, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: ImageFormat, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headItemImageByIndex(itemId: string, imageType: string, imageIndex: number, maxWidth?: number, maxHeight?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, tag?: string, format?: string, percentPlayed?: number, unplayedCount?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headItemImageByIndex(itemId, imageType, imageIndex, maxWidth, maxHeight, width, height, quality, fillWidth, fillHeight, tag, format, percentPlayed, unplayedCount, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headItemImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3901,9 +3899,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3920,7 +3918,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headMusicGenreImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headMusicGenreImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headMusicGenreImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headMusicGenreImage']?.[localVarOperationServerIndex]?.url;
@@ -3930,10 +3928,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get music genre image by name.
          * @param {string} name Music genre name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3949,7 +3947,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headMusicGenreImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headMusicGenreImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headMusicGenreImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headMusicGenreImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -3959,9 +3957,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -3978,7 +3976,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headPersonImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headPersonImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headPersonImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headPersonImage']?.[localVarOperationServerIndex]?.url;
@@ -3988,10 +3986,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get person image by name.
          * @param {string} name Person name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -4007,7 +4005,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headPersonImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headPersonImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headPersonImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headPersonImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -4017,9 +4015,9 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -4036,7 +4034,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headStudioImage(name: string, imageType: ImageType, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headStudioImage(name: string, imageType: string, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, imageIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headStudioImage(name, imageType, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, imageIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headStudioImage']?.[localVarOperationServerIndex]?.url;
@@ -4046,10 +4044,10 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Get studio image by name.
          * @param {string} name Studio name.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Image index.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {number} [maxWidth] The maximum image width to return.
          * @param {number} [maxHeight] The maximum image height to return.
          * @param {number} [percentPlayed] Optional. Percent to render for the percent played overlay.
@@ -4065,7 +4063,7 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headStudioImageByIndex(name: string, imageType: ImageType, imageIndex: number, tag?: string, format?: ImageFormat, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headStudioImageByIndex(name: string, imageType: string, imageIndex: number, tag?: string, format?: string, maxWidth?: number, maxHeight?: number, percentPlayed?: number, unplayedCount?: number, width?: number, height?: number, quality?: number, fillWidth?: number, fillHeight?: number, blur?: number, backgroundColor?: string, foregroundLayer?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headStudioImageByIndex(name, imageType, imageIndex, tag, format, maxWidth, maxHeight, percentPlayed, unplayedCount, width, height, quality, fillWidth, fillHeight, blur, backgroundColor, foregroundLayer, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headStudioImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -4076,11 +4074,11 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * @summary Get user profile image.
          * @param {string} [userId] User id.
          * @param {string} [tag] Optional. Supply the cache tag from the item object to receive strong caching headers.
-         * @param {ImageFormat} [format] Determines the output format of the image - original,gif,jpg,png.
+         * @param {string} [format] Determines the output format of the image - original,gif,jpg,png.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async headUserImage(userId?: string, tag?: string, format?: ImageFormat, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async headUserImage(userId?: string, tag?: string, format?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.headUserImage(userId, tag, format, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.headUserImage']?.[localVarOperationServerIndex]?.url;
@@ -4104,12 +4102,12 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Set item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async setItemImage(itemId: string, imageType: ImageType, body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async setItemImage(itemId: string, imageType: string, body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.setItemImage(itemId, imageType, body, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.setItemImage']?.[localVarOperationServerIndex]?.url;
@@ -4119,13 +4117,13 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Set item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex (Unused) Image index.
          * @param {File} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async setItemImageByIndex(itemId: string, imageType: ImageType, imageIndex: number, body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async setItemImageByIndex(itemId: string, imageType: string, imageIndex: number, body?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.setItemImageByIndex(itemId, imageType, imageIndex, body, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.setItemImageByIndex']?.[localVarOperationServerIndex]?.url;
@@ -4135,13 +4133,13 @@ export const ImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Updates the index for an item image.
          * @param {string} itemId Item id.
-         * @param {ImageType} imageType Image type.
+         * @param {string} imageType Image type.
          * @param {number} imageIndex Old image index.
          * @param {number} newIndex New image index.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateItemImageIndex(itemId: string, imageType: ImageType, imageIndex: number, newIndex: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async updateItemImageIndex(itemId: string, imageType: string, imageIndex: number, newIndex: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateItemImageIndex(itemId, imageType, imageIndex, newIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ImageApi.updateItemImageIndex']?.[localVarOperationServerIndex]?.url;
@@ -4553,7 +4551,7 @@ export interface ImageApiDeleteItemImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The image index.
@@ -4573,7 +4571,7 @@ export interface ImageApiDeleteItemImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The image index.
@@ -4603,7 +4601,7 @@ export interface ImageApiGetArtistImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -4618,7 +4616,7 @@ export interface ImageApiGetArtistImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -4693,7 +4691,7 @@ export interface ImageApiGetGenreImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -4703,7 +4701,7 @@ export interface ImageApiGetGenreImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -4783,7 +4781,7 @@ export interface ImageApiGetGenreImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -4798,7 +4796,7 @@ export interface ImageApiGetGenreImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -4873,7 +4871,7 @@ export interface ImageApiGetItemImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The maximum image width to return.
@@ -4918,7 +4916,7 @@ export interface ImageApiGetItemImageRequest {
     /**
      * Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -4963,7 +4961,7 @@ export interface ImageApiGetItemImage2Request {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The maximum image width to return.
@@ -4983,7 +4981,7 @@ export interface ImageApiGetItemImage2Request {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format: ImageFormat
+    readonly format: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -5053,7 +5051,7 @@ export interface ImageApiGetItemImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5103,7 +5101,7 @@ export interface ImageApiGetItemImageByIndexRequest {
     /**
      * Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -5153,7 +5151,7 @@ export interface ImageApiGetMusicGenreImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -5163,7 +5161,7 @@ export interface ImageApiGetMusicGenreImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5243,7 +5241,7 @@ export interface ImageApiGetMusicGenreImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5258,7 +5256,7 @@ export interface ImageApiGetMusicGenreImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5333,7 +5331,7 @@ export interface ImageApiGetPersonImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -5343,7 +5341,7 @@ export interface ImageApiGetPersonImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5423,7 +5421,7 @@ export interface ImageApiGetPersonImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5438,7 +5436,7 @@ export interface ImageApiGetPersonImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5513,7 +5511,7 @@ export interface ImageApiGetSplashscreenRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 }
 
 /**
@@ -5528,7 +5526,7 @@ export interface ImageApiGetStudioImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -5538,7 +5536,7 @@ export interface ImageApiGetStudioImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5618,7 +5616,7 @@ export interface ImageApiGetStudioImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5633,7 +5631,7 @@ export interface ImageApiGetStudioImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5713,7 +5711,7 @@ export interface ImageApiGetUserImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 }
 
 /**
@@ -5728,7 +5726,7 @@ export interface ImageApiHeadArtistImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5743,7 +5741,7 @@ export interface ImageApiHeadArtistImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5818,7 +5816,7 @@ export interface ImageApiHeadGenreImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -5828,7 +5826,7 @@ export interface ImageApiHeadGenreImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5908,7 +5906,7 @@ export interface ImageApiHeadGenreImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -5923,7 +5921,7 @@ export interface ImageApiHeadGenreImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -5998,7 +5996,7 @@ export interface ImageApiHeadItemImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The maximum image width to return.
@@ -6043,7 +6041,7 @@ export interface ImageApiHeadItemImageRequest {
     /**
      * Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -6088,7 +6086,7 @@ export interface ImageApiHeadItemImage2Request {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * The maximum image width to return.
@@ -6108,7 +6106,7 @@ export interface ImageApiHeadItemImage2Request {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format: ImageFormat
+    readonly format: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -6178,7 +6176,7 @@ export interface ImageApiHeadItemImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -6228,7 +6226,7 @@ export interface ImageApiHeadItemImageByIndexRequest {
     /**
      * Optional. The MediaBrowser.Model.Drawing.ImageFormat of the returned image.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * Optional. Percent to render for the percent played overlay.
@@ -6268,7 +6266,7 @@ export interface ImageApiHeadMusicGenreImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -6278,7 +6276,7 @@ export interface ImageApiHeadMusicGenreImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6358,7 +6356,7 @@ export interface ImageApiHeadMusicGenreImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -6373,7 +6371,7 @@ export interface ImageApiHeadMusicGenreImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6448,7 +6446,7 @@ export interface ImageApiHeadPersonImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -6458,7 +6456,7 @@ export interface ImageApiHeadPersonImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6538,7 +6536,7 @@ export interface ImageApiHeadPersonImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -6553,7 +6551,7 @@ export interface ImageApiHeadPersonImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6628,7 +6626,7 @@ export interface ImageApiHeadStudioImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Optional. Supply the cache tag from the item object to receive strong caching headers.
@@ -6638,7 +6636,7 @@ export interface ImageApiHeadStudioImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6718,7 +6716,7 @@ export interface ImageApiHeadStudioImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Image index.
@@ -6733,7 +6731,7 @@ export interface ImageApiHeadStudioImageByIndexRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 
     /**
      * The maximum image width to return.
@@ -6813,7 +6811,7 @@ export interface ImageApiHeadUserImageRequest {
     /**
      * Determines the output format of the image - original,gif,jpg,png.
      */
-    readonly format?: ImageFormat
+    readonly format?: string
 }
 
 /**
@@ -6840,7 +6838,7 @@ export interface ImageApiSetItemImageRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     readonly body?: File
 }
@@ -6857,7 +6855,7 @@ export interface ImageApiSetItemImageByIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * (Unused) Image index.
@@ -6879,7 +6877,7 @@ export interface ImageApiUpdateItemImageIndexRequest {
     /**
      * Image type.
      */
-    readonly imageType: ImageType
+    readonly imageType: string
 
     /**
      * Old image index.

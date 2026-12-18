@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { EmbeddedSubtitleOptions } from './embedded-subtitle-options';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { MediaPathInfo } from './media-path-info';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -72,9 +69,10 @@ export interface LibraryOptions {
     'CustomTagDelimiters'?: Array<string>;
     'DelimiterWhitelist'?: Array<string>;
     'AutomaticallyAddToCollection'?: boolean;
-    'AllowEmbeddedSubtitles'?: EmbeddedSubtitleOptions;
+    /**
+     * An enum representing the options to disable embedded subs.
+     */
+    'AllowEmbeddedSubtitles'?: string;
     'TypeOptions'?: Array<TypeOptions>;
 }
-
-
 

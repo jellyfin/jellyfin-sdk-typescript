@@ -15,18 +15,19 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { GroupStateUpdate } from './group-state-update';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupUpdateType } from './group-update-type';
 
 export interface SyncPlayStateUpdate {
     /**
      * Gets the group identifier.
      */
     'GroupId'?: string;
+    /**
+     * Class GroupStateUpdate.
+     */
     'Data'?: GroupStateUpdate;
-    'Type'?: GroupUpdateType;
+    /**
+     * Enum GroupUpdateType.
+     */
+    'Type'?: string;
 }
-
-
 

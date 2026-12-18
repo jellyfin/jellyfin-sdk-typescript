@@ -14,22 +14,20 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { SessionMessageType } from './session-message-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { UserDto } from './user-dto';
 
 /**
  * User updated message.
  */
 export interface UserUpdatedMessage {
-    'Data'?: UserDto;
+    'Data'?: UserDto | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { CollectionTypeOptions } from './collection-type-options';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { LibraryOptions } from './library-options';
 
 /**
@@ -31,8 +28,11 @@ export interface VirtualFolderInfo {
      * Gets or sets the locations.
      */
     'Locations'?: Array<string> | null;
-    'CollectionType'?: CollectionTypeOptions;
-    'LibraryOptions'?: LibraryOptions;
+    /**
+     * The collection type options.
+     */
+    'CollectionType'?: string | null;
+    'LibraryOptions'?: LibraryOptions | null;
     /**
      * Gets or sets the item identifier.
      */
@@ -44,6 +44,4 @@ export interface VirtualFolderInfo {
     'RefreshProgress'?: number | null;
     'RefreshStatus'?: string | null;
 }
-
-
 

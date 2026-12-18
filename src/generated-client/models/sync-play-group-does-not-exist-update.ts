@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupUpdateType } from './group-update-type';
 
 export interface SyncPlayGroupDoesNotExistUpdate {
     /**
@@ -25,8 +22,9 @@ export interface SyncPlayGroupDoesNotExistUpdate {
      * Gets the update data.
      */
     'Data'?: string;
-    'Type'?: GroupUpdateType;
+    /**
+     * Enum GroupUpdateType.
+     */
+    'Type'?: string;
 }
-
-
 

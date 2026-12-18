@@ -14,22 +14,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { SessionMessageType } from './session-message-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { UserDataChangeInfo } from './user-data-change-info';
 
 /**
  * User data changed message.
  */
 export interface UserDataChangedMessage {
-    'Data'?: UserDataChangeInfo;
+    /**
+     * Class UserDataChangeInfo.
+     */
+    'Data'?: UserDataChangeInfo | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

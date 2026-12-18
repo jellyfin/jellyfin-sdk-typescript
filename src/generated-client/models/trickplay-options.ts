@@ -12,12 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ProcessPriorityClass } from './process-priority-class';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TrickplayScanBehavior } from './trickplay-scan-behavior';
 
 /**
  * Class TrickplayOptions.
@@ -35,8 +29,11 @@ export interface TrickplayOptions {
      * Gets or sets a value indicating whether to only extract key frames. Significantly faster, but is not compatible with all decoders and/or video files.
      */
     'EnableKeyFrameOnlyExtraction'?: boolean;
-    'ScanBehavior'?: TrickplayScanBehavior;
-    'ProcessPriority'?: ProcessPriorityClass;
+    /**
+     * Enum TrickplayScanBehavior.
+     */
+    'ScanBehavior'?: string;
+    'ProcessPriority'?: string | null;
     /**
      * Gets or sets the interval, in ms, between each new trickplay image.
      */
@@ -66,6 +63,4 @@ export interface TrickplayOptions {
      */
     'ProcessThreads'?: number;
 }
-
-
 

@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { GroupUpdateType } from './group-update-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { SyncPlayGroupDoesNotExistUpdate } from './sync-play-group-does-not-exist-update';
 // May contain unused imports in some cases
 // @ts-ignore

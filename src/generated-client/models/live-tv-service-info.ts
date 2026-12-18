@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { LiveTvServiceStatus } from './live-tv-service-status';
 
 /**
  * Class ServiceInfo.
@@ -28,7 +25,10 @@ export interface LiveTvServiceInfo {
      * Gets or sets the home page URL.
      */
     'HomePageUrl'?: string | null;
-    'Status'?: LiveTvServiceStatus;
+    /**
+     * The status of a live TV service.
+     */
+    'Status'?: string;
     /**
      * Gets or sets the status message.
      */
@@ -47,6 +47,4 @@ export interface LiveTvServiceInfo {
     'IsVisible'?: boolean;
     'Tuners'?: Array<string> | null;
 }
-
-
 

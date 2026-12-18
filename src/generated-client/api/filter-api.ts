@@ -21,10 +21,6 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
 import type { QueryFilters } from '../models';
 // @ts-ignore
 import type { QueryFiltersLegacy } from '../models';
@@ -38,7 +34,7 @@ export const FilterApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets query filters.
          * @param {string} [userId] Optional. User id.
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
          * @param {boolean} [isAiring] Optional. Is item airing.
          * @param {boolean} [isMovie] Optional. Is item movie.
          * @param {boolean} [isSports] Optional. Is item sports.
@@ -49,7 +45,7 @@ export const FilterApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getQueryFilters: async (userId?: string, parentId?: string, includeItemTypes?: Array<BaseItemKind>, isAiring?: boolean, isMovie?: boolean, isSports?: boolean, isKids?: boolean, isNews?: boolean, isSeries?: boolean, recursive?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getQueryFilters: async (userId?: string, parentId?: string, includeItemTypes?: Array<string>, isAiring?: boolean, isMovie?: boolean, isSports?: boolean, isKids?: boolean, isNews?: boolean, isSeries?: boolean, recursive?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Items/Filters2`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -121,12 +117,12 @@ export const FilterApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Gets legacy query filters.
          * @param {string} [userId] Optional. User id.
          * @param {string} [parentId] Optional. Parent id.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getQueryFiltersLegacy: async (userId?: string, parentId?: string, includeItemTypes?: Array<BaseItemKind>, mediaTypes?: Array<MediaType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getQueryFiltersLegacy: async (userId?: string, parentId?: string, includeItemTypes?: Array<string>, mediaTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Items/Filters`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -183,7 +179,7 @@ export const FilterApiFp = function(configuration?: Configuration) {
          * @summary Gets query filters.
          * @param {string} [userId] Optional. User id.
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
          * @param {boolean} [isAiring] Optional. Is item airing.
          * @param {boolean} [isMovie] Optional. Is item movie.
          * @param {boolean} [isSports] Optional. Is item sports.
@@ -194,7 +190,7 @@ export const FilterApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getQueryFilters(userId?: string, parentId?: string, includeItemTypes?: Array<BaseItemKind>, isAiring?: boolean, isMovie?: boolean, isSports?: boolean, isKids?: boolean, isNews?: boolean, isSeries?: boolean, recursive?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QueryFilters>> {
+        async getQueryFilters(userId?: string, parentId?: string, includeItemTypes?: Array<string>, isAiring?: boolean, isMovie?: boolean, isSports?: boolean, isKids?: boolean, isNews?: boolean, isSeries?: boolean, recursive?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QueryFilters>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getQueryFilters(userId, parentId, includeItemTypes, isAiring, isMovie, isSports, isKids, isNews, isSeries, recursive, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FilterApi.getQueryFilters']?.[localVarOperationServerIndex]?.url;
@@ -205,12 +201,12 @@ export const FilterApiFp = function(configuration?: Configuration) {
          * @summary Gets legacy query filters.
          * @param {string} [userId] Optional. User id.
          * @param {string} [parentId] Optional. Parent id.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getQueryFiltersLegacy(userId?: string, parentId?: string, includeItemTypes?: Array<BaseItemKind>, mediaTypes?: Array<MediaType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QueryFiltersLegacy>> {
+        async getQueryFiltersLegacy(userId?: string, parentId?: string, includeItemTypes?: Array<string>, mediaTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<QueryFiltersLegacy>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getQueryFiltersLegacy(userId, parentId, includeItemTypes, mediaTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['FilterApi.getQueryFiltersLegacy']?.[localVarOperationServerIndex]?.url;
@@ -265,7 +261,7 @@ export interface FilterApiGetQueryFiltersRequest {
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Is item airing.
@@ -320,12 +316,12 @@ export interface FilterApiGetQueryFiltersLegacyRequest {
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 }
 
 /**

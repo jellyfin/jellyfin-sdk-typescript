@@ -23,7 +23,7 @@ import type { QueueItem } from './queue-item';
  * Class PlaybackStopInfo.
  */
 export interface PlaybackStopInfo {
-    'Item'?: BaseItemDto;
+    'Item'?: BaseItemDto | null;
     /**
      * Gets or sets the item identifier.
      */

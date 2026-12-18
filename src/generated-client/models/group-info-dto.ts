@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupStateType } from './group-state-type';
 
 /**
  * Class GroupInfoDto.
@@ -28,7 +25,10 @@ export interface GroupInfoDto {
      * Gets the group name.
      */
     'GroupName'?: string;
-    'State'?: GroupStateType;
+    /**
+     * Enum GroupState.
+     */
+    'State'?: string;
     /**
      * Gets the participants.
      */
@@ -38,6 +38,4 @@ export interface GroupInfoDto {
      */
     'LastUpdatedAt'?: string;
 }
-
-
 

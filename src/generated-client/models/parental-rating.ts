@@ -26,8 +26,12 @@ export interface ParentalRating {
     'Name'?: string;
     /**
      * Gets or sets the value.
+     * @deprecated
      */
     'Value'?: number | null;
-    'RatingScore'?: ParentalRatingScore;
+    /**
+     * A class representing an parental rating score.
+     */
+    'RatingScore'?: ParentalRatingScore | null;
 }
 

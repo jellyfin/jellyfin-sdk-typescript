@@ -24,20 +24,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 import type { BaseItemDto } from '../models';
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
-// @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemFilter } from '../models';
-// @ts-ignore
-import type { ItemSortBy } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
-import type { SortOrder } from '../models';
 /**
  * ArtistApi - axios parameter creator
  */
@@ -51,12 +37,12 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [searchTerm] Optional. Search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [genreIds] Optional. If specified, results will be filtered based on genre id. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -64,7 +50,7 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person ids.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -74,15 +60,15 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {boolean} [enableTotalRecordCount] Total record count.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        getAlbumArtists: async (minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, enableImages?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getAlbumArtists: async (minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<string>, sortOrder?: Array<string>, enableImages?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Artists/AlbumArtists`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -288,12 +274,12 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [searchTerm] Optional. Search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [genreIds] Optional. If specified, results will be filtered based on genre id. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -301,7 +287,7 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person ids.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -311,15 +297,15 @@ export const ArtistApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {boolean} [enableTotalRecordCount] Total record count.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        getArtists: async (minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, enableImages?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getArtists: async (minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<string>, sortOrder?: Array<string>, enableImages?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Artists`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -491,12 +477,12 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [searchTerm] Optional. Search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [genreIds] Optional. If specified, results will be filtered based on genre id. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -504,7 +490,7 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person ids.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -514,15 +500,15 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {boolean} [enableTotalRecordCount] Total record count.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async getAlbumArtists(minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, enableImages?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getAlbumArtists(minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<string>, sortOrder?: Array<string>, enableImages?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAlbumArtists(minCommunityRating, startIndex, limit, searchTerm, parentId, fields, excludeItemTypes, includeItemTypes, filters, isFavorite, mediaTypes, genres, genreIds, officialRatings, tags, years, enableUserData, imageTypeLimit, enableImageTypes, person, personIds, personTypes, studios, studioIds, userId, nameStartsWithOrGreater, nameStartsWith, nameLessThan, sortBy, sortOrder, enableImages, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ArtistApi.getAlbumArtists']?.[localVarOperationServerIndex]?.url;
@@ -551,12 +537,12 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [searchTerm] Optional. Search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [genreIds] Optional. If specified, results will be filtered based on genre id. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -564,7 +550,7 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person ids.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -574,15 +560,15 @@ export const ArtistApiFp = function(configuration?: Configuration) {
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {boolean} [enableTotalRecordCount] Total record count.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async getArtists(minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, enableImages?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getArtists(minCommunityRating?: number, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, studioIds?: Array<string>, userId?: string, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, sortBy?: Array<string>, sortOrder?: Array<string>, enableImages?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getArtists(minCommunityRating, startIndex, limit, searchTerm, parentId, fields, excludeItemTypes, includeItemTypes, filters, isFavorite, mediaTypes, genres, genreIds, officialRatings, tags, years, enableUserData, imageTypeLimit, enableImageTypes, person, personIds, personTypes, studios, studioIds, userId, nameStartsWithOrGreater, nameStartsWith, nameLessThan, sortBy, sortOrder, enableImages, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ArtistApi.getArtists']?.[localVarOperationServerIndex]?.url;
@@ -665,22 +651,22 @@ export interface ArtistApiGetAlbumArtistsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
      */
-    readonly excludeItemTypes?: Array<BaseItemKind>
+    readonly excludeItemTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Specify additional filters to apply.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional filter by items that are marked as favorite, or not.
@@ -690,7 +676,7 @@ export interface ArtistApiGetAlbumArtistsRequest {
     /**
      * Optional filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
@@ -730,7 +716,7 @@ export interface ArtistApiGetAlbumArtistsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered to include only those containing the specified person.
@@ -780,12 +766,12 @@ export interface ArtistApiGetAlbumArtistsRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Sort Order - Ascending,Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * Optional, include image information in output.
@@ -845,22 +831,22 @@ export interface ArtistApiGetArtistsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered out based on item type. This allows multiple, comma delimited.
      */
-    readonly excludeItemTypes?: Array<BaseItemKind>
+    readonly excludeItemTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Specify additional filters to apply.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional filter by items that are marked as favorite, or not.
@@ -870,7 +856,7 @@ export interface ArtistApiGetArtistsRequest {
     /**
      * Optional filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
@@ -910,7 +896,7 @@ export interface ArtistApiGetArtistsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered to include only those containing the specified person.
@@ -960,12 +946,12 @@ export interface ArtistApiGetArtistsRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Sort Order - Ascending,Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * Optional, include image information in output.

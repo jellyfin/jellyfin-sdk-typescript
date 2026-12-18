@@ -56,6 +56,9 @@ export interface DeviceInfoDto {
      * Gets or sets the date last modified.
      */
     'DateLastActivity'?: string | null;
+    /**
+     * Client capabilities dto.
+     */
     'Capabilities'?: ClientCapabilitiesDto;
     /**
      * Gets or sets the icon URL.

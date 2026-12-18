@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { FileSystemEntryType } from './file-system-entry-type';
 
 /**
  * Class FileSystemEntryInfo.
@@ -28,8 +25,9 @@ export interface FileSystemEntryInfo {
      * Gets the path.
      */
     'Path'?: string;
-    'Type'?: FileSystemEntryType;
+    /**
+     * Enum FileSystemEntryType.
+     */
+    'Type'?: string;
 }
-
-
 

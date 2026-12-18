@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SubtitleDeliveryMethod } from './subtitle-delivery-method';
 
 /**
  * A class for subtitle profile information.
@@ -24,7 +21,10 @@ export interface SubtitleProfile {
      * Gets or sets the format.
      */
     'Format'?: string | null;
-    'Method'?: SubtitleDeliveryMethod;
+    /**
+     * Delivery method to use during playback of a specific subtitle format.
+     */
+    'Method'?: string;
     /**
      * Gets or sets the DIDL mode.
      */
@@ -38,6 +38,4 @@ export interface SubtitleProfile {
      */
     'Container'?: string | null;
 }
-
-
 

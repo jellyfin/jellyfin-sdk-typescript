@@ -12,15 +12,15 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ImageType } from './image-type';
 
 /**
  * Class ImageInfo.
  */
 export interface ImageInfo {
-    'ImageType'?: ImageType;
+    /**
+     * Enum ImageType.
+     */
+    'ImageType'?: string;
     /**
      * Gets or sets the index of the image.
      */
@@ -50,6 +50,4 @@ export interface ImageInfo {
      */
     'Size'?: number;
 }
-
-
 

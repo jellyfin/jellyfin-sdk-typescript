@@ -17,7 +17,10 @@
 import type { TrailerInfo } from './trailer-info';
 
 export interface TrailerInfoRemoteSearchQuery {
-    'SearchInfo'?: TrailerInfo;
+    /**
+     * The lookup info for trailers.
+     */
+    'SearchInfo'?: TrailerInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

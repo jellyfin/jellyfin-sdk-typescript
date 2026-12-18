@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { LogLevel } from './log-level';
 
 /**
  * An activity log entry.
@@ -57,8 +54,6 @@ export interface ActivityLogEntry {
      * @deprecated
      */
     'UserPrimaryImageTag'?: string | null;
-    'Severity'?: LogLevel;
+    'Severity'?: string | null;
 }
-
-
 

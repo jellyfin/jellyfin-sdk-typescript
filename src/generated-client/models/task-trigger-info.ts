@@ -12,18 +12,15 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DayOfWeek } from './day-of-week';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TaskTriggerInfoType } from './task-trigger-info-type';
 
 /**
  * Class TaskTriggerInfo.
  */
 export interface TaskTriggerInfo {
-    'Type'?: TaskTriggerInfoType;
+    /**
+     * Enum TaskTriggerInfoType.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the time of day.
      */
@@ -32,12 +29,10 @@ export interface TaskTriggerInfo {
      * Gets or sets the interval.
      */
     'IntervalTicks'?: number | null;
-    'DayOfWeek'?: DayOfWeek;
+    'DayOfWeek'?: string | null;
     /**
      * Gets or sets the maximum runtime ticks.
      */
     'MaxRuntimeTicks'?: number | null;
 }
-
-
 

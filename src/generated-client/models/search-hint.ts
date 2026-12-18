@@ -12,12 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { BaseItemKind } from './base-item-kind';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaType } from './media-type';
 
 /**
  * Class SearchHintResult.
@@ -72,7 +66,10 @@ export interface SearchHint {
      * Gets or sets the backdrop image item identifier.
      */
     'BackdropImageItemId'?: string | null;
-    'Type'?: BaseItemKind;
+    /**
+     * The base item kind.
+     */
+    'Type'?: string;
     /**
      * Gets or sets a value indicating whether this instance is folder.
      */
@@ -81,7 +78,10 @@ export interface SearchHint {
      * Gets or sets the run time ticks.
      */
     'RunTimeTicks'?: number | null;
-    'MediaType'?: MediaType;
+    /**
+     * Media types.
+     */
+    'MediaType'?: string;
     /**
      * Gets or sets the start date.
      */
@@ -135,6 +135,4 @@ export interface SearchHint {
      */
     'PrimaryImageAspectRatio'?: number | null;
 }
-
-
 

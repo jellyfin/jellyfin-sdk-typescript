@@ -27,17 +27,9 @@ import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
 import type { ChannelMappingOptionsDto } from '../models';
 // @ts-ignore
-import type { ChannelType } from '../models';
-// @ts-ignore
 import type { GetProgramsDto } from '../models';
 // @ts-ignore
 import type { GuideInfo } from '../models';
-// @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemSortBy } from '../models';
 // @ts-ignore
 import type { ListingsProviderInfo } from '../models';
 // @ts-ignore
@@ -47,15 +39,11 @@ import type { NameIdPair } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
-import type { RecordingStatus } from '../models';
-// @ts-ignore
 import type { SeriesTimerInfoDto } from '../models';
 // @ts-ignore
 import type { SeriesTimerInfoDtoQueryResult } from '../models';
 // @ts-ignore
 import type { SetChannelMappingDto } from '../models';
-// @ts-ignore
-import type { SortOrder } from '../models';
 // @ts-ignore
 import type { TimerInfoDto } from '../models';
 // @ts-ignore
@@ -458,6 +446,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         discvoverTuners: async (newDevicesOnly?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -803,7 +792,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
         /**
          * 
          * @summary Gets available live tv channels.
-         * @param {ChannelType} [type] Optional. Filter by channel type.
+         * @param {string} [type] Optional. Filter by channel type.
          * @param {string} [userId] Optional. Filter by user and attach user data.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {boolean} [isMovie] Optional. Filter for movies.
@@ -817,17 +806,17 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {boolean} [isDisliked] Optional. Filter by channels that are disliked, or not.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] \&quot;Optional. The image types to include in the output.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [enableImageTypes] \&quot;Optional. The image types to include in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Key to sort by.
-         * @param {SortOrder} [sortOrder] Optional. Sort order.
+         * @param {Array<string>} [sortBy] Optional. Key to sort by.
+         * @param {string} [sortOrder] Optional. Sort order.
          * @param {boolean} [enableFavoriteSorting] Optional. Incorporate favorite and like status into channel sorting.
          * @param {boolean} [addCurrentProgram] Optional. Adds current program info to each channel.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLiveTvChannels: async (type?: ChannelType, userId?: string, startIndex?: number, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, limit?: number, isFavorite?: boolean, isLiked?: boolean, isDisliked?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, fields?: Array<ItemFields>, enableUserData?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: SortOrder, enableFavoriteSorting?: boolean, addCurrentProgram?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLiveTvChannels: async (type?: string, userId?: string, startIndex?: number, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, limit?: number, isFavorite?: boolean, isLiked?: boolean, isDisliked?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, fields?: Array<string>, enableUserData?: boolean, sortBy?: Array<string>, sortOrder?: string, enableFavoriteSorting?: boolean, addCurrentProgram?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/LiveTv/Channels`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -989,22 +978,22 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {boolean} [isSports] Optional. Filter for sports.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Name, StartDate.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Name, StartDate.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {Array<string>} [genres] The genres to return guide information for.
          * @param {Array<string>} [genreIds] The genre ids to return guide information for.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {string} [seriesTimerId] Optional. Filter by series timer id.
          * @param {string} [librarySeriesId] Optional. Filter by library series id.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableTotalRecordCount] Retrieve total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLiveTvPrograms: async (channelIds?: Array<string>, userId?: string, minStartDate?: string, hasAired?: boolean, isAiring?: boolean, maxStartDate?: string, minEndDate?: string, maxEndDate?: string, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, startIndex?: number, limit?: number, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, genres?: Array<string>, genreIds?: Array<string>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, seriesTimerId?: string, librarySeriesId?: string, fields?: Array<ItemFields>, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLiveTvPrograms: async (channelIds?: Array<string>, userId?: string, minStartDate?: string, hasAired?: boolean, isAiring?: boolean, maxStartDate?: string, minEndDate?: string, maxEndDate?: string, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, startIndex?: number, limit?: number, sortBy?: Array<string>, sortOrder?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, enableUserData?: boolean, seriesTimerId?: string, librarySeriesId?: string, fields?: Array<string>, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/LiveTv/Programs`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1240,15 +1229,15 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {boolean} [isSports] Optional. Filter for sports.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {Array<string>} [genreIds] The genres to return guide information for.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. include user data.
          * @param {boolean} [enableTotalRecordCount] Retrieve total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getRecommendedPrograms: async (userId?: string, startIndex?: number, limit?: number, isAiring?: boolean, hasAired?: boolean, isSeries?: boolean, isMovie?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, genreIds?: Array<string>, fields?: Array<ItemFields>, enableUserData?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getRecommendedPrograms: async (userId?: string, startIndex?: number, limit?: number, isAiring?: boolean, hasAired?: boolean, isSeries?: boolean, isMovie?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, genreIds?: Array<string>, fields?: Array<string>, enableUserData?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/LiveTv/Programs/Recommended`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1430,13 +1419,13 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [userId] Optional. Filter by user and attach user data.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {RecordingStatus} [status] Optional. Filter by recording status.
+         * @param {string | null} [status] Optional. Filter by recording status.
          * @param {boolean} [isInProgress] Optional. Filter by recordings that are in progress, or not.
          * @param {string} [seriesTimerId] Optional. Filter by recordings belonging to a series timer.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {boolean} [isMovie] Optional. Filter for movies.
          * @param {boolean} [isSeries] Optional. Filter for series.
@@ -1448,7 +1437,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getRecordings: async (channelId?: string, userId?: string, startIndex?: number, limit?: number, status?: RecordingStatus, isInProgress?: boolean, seriesTimerId?: string, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, fields?: Array<ItemFields>, enableUserData?: boolean, isMovie?: boolean, isSeries?: boolean, isKids?: boolean, isSports?: boolean, isNews?: boolean, isLibraryItem?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getRecordings: async (channelId?: string, userId?: string, startIndex?: number, limit?: number, status?: string | null, isInProgress?: boolean, seriesTimerId?: string, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, fields?: Array<string>, enableUserData?: boolean, isMovie?: boolean, isSeries?: boolean, isKids?: boolean, isSports?: boolean, isNews?: boolean, isLibraryItem?: boolean, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/LiveTv/Recordings`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1625,11 +1614,11 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * 
          * @summary Gets live tv series timers.
          * @param {string} [sortBy] Optional. Sort by SortName or Priority.
-         * @param {SortOrder} [sortOrder] Optional. Sort in Ascending or Descending order.
+         * @param {string} [sortOrder] Optional. Sort in Ascending or Descending order.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSeriesTimers: async (sortBy?: string, sortOrder?: SortOrder, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSeriesTimers: async (sortBy?: string, sortOrder?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/LiveTv/SeriesTimers`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2089,6 +2078,7 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async discvoverTuners(newDevicesOnly?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TunerHostInfo>>> {
@@ -2207,7 +2197,7 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Gets available live tv channels.
-         * @param {ChannelType} [type] Optional. Filter by channel type.
+         * @param {string} [type] Optional. Filter by channel type.
          * @param {string} [userId] Optional. Filter by user and attach user data.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {boolean} [isMovie] Optional. Filter for movies.
@@ -2221,17 +2211,17 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @param {boolean} [isDisliked] Optional. Filter by channels that are disliked, or not.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] \&quot;Optional. The image types to include in the output.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [enableImageTypes] \&quot;Optional. The image types to include in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Key to sort by.
-         * @param {SortOrder} [sortOrder] Optional. Sort order.
+         * @param {Array<string>} [sortBy] Optional. Key to sort by.
+         * @param {string} [sortOrder] Optional. Sort order.
          * @param {boolean} [enableFavoriteSorting] Optional. Incorporate favorite and like status into channel sorting.
          * @param {boolean} [addCurrentProgram] Optional. Adds current program info to each channel.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLiveTvChannels(type?: ChannelType, userId?: string, startIndex?: number, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, limit?: number, isFavorite?: boolean, isLiked?: boolean, isDisliked?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, fields?: Array<ItemFields>, enableUserData?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: SortOrder, enableFavoriteSorting?: boolean, addCurrentProgram?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getLiveTvChannels(type?: string, userId?: string, startIndex?: number, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, limit?: number, isFavorite?: boolean, isLiked?: boolean, isDisliked?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, fields?: Array<string>, enableUserData?: boolean, sortBy?: Array<string>, sortOrder?: string, enableFavoriteSorting?: boolean, addCurrentProgram?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLiveTvChannels(type, userId, startIndex, isMovie, isSeries, isNews, isKids, isSports, limit, isFavorite, isLiked, isDisliked, enableImages, imageTypeLimit, enableImageTypes, fields, enableUserData, sortBy, sortOrder, enableFavoriteSorting, addCurrentProgram, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.getLiveTvChannels']?.[localVarOperationServerIndex]?.url;
@@ -2267,22 +2257,22 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @param {boolean} [isSports] Optional. Filter for sports.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Name, StartDate.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Name, StartDate.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {Array<string>} [genres] The genres to return guide information for.
          * @param {Array<string>} [genreIds] The genre ids to return guide information for.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {string} [seriesTimerId] Optional. Filter by series timer id.
          * @param {string} [librarySeriesId] Optional. Filter by library series id.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableTotalRecordCount] Retrieve total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLiveTvPrograms(channelIds?: Array<string>, userId?: string, minStartDate?: string, hasAired?: boolean, isAiring?: boolean, maxStartDate?: string, minEndDate?: string, maxEndDate?: string, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, startIndex?: number, limit?: number, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, genres?: Array<string>, genreIds?: Array<string>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, seriesTimerId?: string, librarySeriesId?: string, fields?: Array<ItemFields>, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getLiveTvPrograms(channelIds?: Array<string>, userId?: string, minStartDate?: string, hasAired?: boolean, isAiring?: boolean, maxStartDate?: string, minEndDate?: string, maxEndDate?: string, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, startIndex?: number, limit?: number, sortBy?: Array<string>, sortOrder?: Array<string>, genres?: Array<string>, genreIds?: Array<string>, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, enableUserData?: boolean, seriesTimerId?: string, librarySeriesId?: string, fields?: Array<string>, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLiveTvPrograms(channelIds, userId, minStartDate, hasAired, isAiring, maxStartDate, minEndDate, maxEndDate, isMovie, isSeries, isNews, isKids, isSports, startIndex, limit, sortBy, sortOrder, genres, genreIds, enableImages, imageTypeLimit, enableImageTypes, enableUserData, seriesTimerId, librarySeriesId, fields, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.getLiveTvPrograms']?.[localVarOperationServerIndex]?.url;
@@ -2330,15 +2320,15 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @param {boolean} [isSports] Optional. Filter for sports.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {Array<string>} [genreIds] The genres to return guide information for.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. include user data.
          * @param {boolean} [enableTotalRecordCount] Retrieve total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getRecommendedPrograms(userId?: string, startIndex?: number, limit?: number, isAiring?: boolean, hasAired?: boolean, isSeries?: boolean, isMovie?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, genreIds?: Array<string>, fields?: Array<ItemFields>, enableUserData?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getRecommendedPrograms(userId?: string, startIndex?: number, limit?: number, isAiring?: boolean, hasAired?: boolean, isSeries?: boolean, isMovie?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, genreIds?: Array<string>, fields?: Array<string>, enableUserData?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getRecommendedPrograms(userId, startIndex, limit, isAiring, hasAired, isSeries, isMovie, isNews, isKids, isSports, enableImages, imageTypeLimit, enableImageTypes, genreIds, fields, enableUserData, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.getRecommendedPrograms']?.[localVarOperationServerIndex]?.url;
@@ -2378,13 +2368,13 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @param {string} [userId] Optional. Filter by user and attach user data.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {RecordingStatus} [status] Optional. Filter by recording status.
+         * @param {string | null} [status] Optional. Filter by recording status.
          * @param {boolean} [isInProgress] Optional. Filter by recordings that are in progress, or not.
          * @param {string} [seriesTimerId] Optional. Filter by recordings belonging to a series timer.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {boolean} [isMovie] Optional. Filter for movies.
          * @param {boolean} [isSeries] Optional. Filter for series.
@@ -2396,7 +2386,7 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getRecordings(channelId?: string, userId?: string, startIndex?: number, limit?: number, status?: RecordingStatus, isInProgress?: boolean, seriesTimerId?: string, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, fields?: Array<ItemFields>, enableUserData?: boolean, isMovie?: boolean, isSeries?: boolean, isKids?: boolean, isSports?: boolean, isNews?: boolean, isLibraryItem?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getRecordings(channelId?: string, userId?: string, startIndex?: number, limit?: number, status?: string | null, isInProgress?: boolean, seriesTimerId?: string, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, fields?: Array<string>, enableUserData?: boolean, isMovie?: boolean, isSeries?: boolean, isKids?: boolean, isSports?: boolean, isNews?: boolean, isLibraryItem?: boolean, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getRecordings(channelId, userId, startIndex, limit, status, isInProgress, seriesTimerId, enableImages, imageTypeLimit, enableImageTypes, fields, enableUserData, isMovie, isSeries, isKids, isSports, isNews, isLibraryItem, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.getRecordings']?.[localVarOperationServerIndex]?.url;
@@ -2431,11 +2421,11 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets live tv series timers.
          * @param {string} [sortBy] Optional. Sort by SortName or Priority.
-         * @param {SortOrder} [sortOrder] Optional. Sort in Ascending or Descending order.
+         * @param {string} [sortOrder] Optional. Sort in Ascending or Descending order.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSeriesTimers(sortBy?: string, sortOrder?: SortOrder, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SeriesTimerInfoDtoQueryResult>> {
+        async getSeriesTimers(sortBy?: string, sortOrder?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SeriesTimerInfoDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSeriesTimers(sortBy, sortOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LiveTvApi.getSeriesTimers']?.[localVarOperationServerIndex]?.url;
@@ -2650,6 +2640,7 @@ export const LiveTvApiFactory = function (configuration?: Configuration, basePat
          * @summary Discover tuners.
          * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<TunerHostInfo>> {
@@ -3140,7 +3131,7 @@ export interface LiveTvApiGetLiveTvChannelsRequest {
     /**
      * Optional. Filter by channel type.
      */
-    readonly type?: ChannelType
+    readonly type?: string
 
     /**
      * Optional. Filter by user and attach user data.
@@ -3210,12 +3201,12 @@ export interface LiveTvApiGetLiveTvChannelsRequest {
     /**
      * \&quot;Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include user data.
@@ -3225,12 +3216,12 @@ export interface LiveTvApiGetLiveTvChannelsRequest {
     /**
      * Optional. Key to sort by.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Sort order.
      */
-    readonly sortOrder?: SortOrder
+    readonly sortOrder?: string
 
     /**
      * Optional. Incorporate favorite and like status into channel sorting.
@@ -3325,12 +3316,12 @@ export interface LiveTvApiGetLiveTvProgramsRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Name, StartDate.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Sort Order - Ascending,Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * The genres to return guide information for.
@@ -3355,7 +3346,7 @@ export interface LiveTvApiGetLiveTvProgramsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. Include user data.
@@ -3375,7 +3366,7 @@ export interface LiveTvApiGetLiveTvProgramsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Retrieve total record count.
@@ -3475,7 +3466,7 @@ export interface LiveTvApiGetRecommendedProgramsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * The genres to return guide information for.
@@ -3485,7 +3476,7 @@ export interface LiveTvApiGetRecommendedProgramsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. include user data.
@@ -3550,7 +3541,7 @@ export interface LiveTvApiGetRecordingsRequest {
     /**
      * Optional. Filter by recording status.
      */
-    readonly status?: RecordingStatus
+    readonly status?: string | null
 
     /**
      * Optional. Filter by recordings that are in progress, or not.
@@ -3575,12 +3566,12 @@ export interface LiveTvApiGetRecordingsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include user data.
@@ -3645,7 +3636,7 @@ export interface LiveTvApiGetSeriesTimersRequest {
     /**
      * Optional. Sort in Ascending or Descending order.
      */
-    readonly sortOrder?: SortOrder
+    readonly sortOrder?: string
 }
 
 /**
@@ -3852,6 +3843,7 @@ export class LiveTvApi extends BaseAPI {
      * @summary Discover tuners.
      * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig) {

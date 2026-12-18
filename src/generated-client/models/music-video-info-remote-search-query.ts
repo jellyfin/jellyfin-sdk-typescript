@@ -17,7 +17,7 @@
 import type { MusicVideoInfo } from './music-video-info';
 
 export interface MusicVideoInfoRemoteSearchQuery {
-    'SearchInfo'?: MusicVideoInfo;
+    'SearchInfo'?: MusicVideoInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

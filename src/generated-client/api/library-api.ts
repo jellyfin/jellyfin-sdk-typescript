@@ -27,39 +27,15 @@ import type { BaseItemDto } from '../models';
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
-import type { CollectionType } from '../models';
-// @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
 import type { ItemCounts } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemFilter } from '../models';
-// @ts-ignore
-import type { ItemSortBy } from '../models';
 // @ts-ignore
 import type { LibraryOptionsResultDto } from '../models';
 // @ts-ignore
-import type { LocationType } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
 import type { MediaUpdateInfoDto } from '../models';
-// @ts-ignore
-import type { MetadataRefreshMode } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
-import type { SeriesStatus } from '../models';
-// @ts-ignore
-import type { SortOrder } from '../models';
-// @ts-ignore
 import type { ThemeMediaResult } from '../models';
-// @ts-ignore
-import type { VideoType } from '../models';
 /**
  * LibraryApi - axios parameter creator
  */
@@ -347,11 +323,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [startIndex] Optional. The index of the first record in the output.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItemCollections: async (itemId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItemCollections: async (itemId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemCollections', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Collections`
@@ -456,8 +432,8 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {boolean} [hasParentalRating] Optional filter by items that have or do not have a parental rating.
          * @param {boolean} [isHd] Optional filter by items that are HD or not.
          * @param {boolean} [is4K] Optional filter by items that are 4K or not.
-         * @param {Array<LocationType>} [locationTypes] Optional. If specified, results will be filtered based on LocationType. This allows multiple, comma delimited.
-         * @param {Array<LocationType>} [excludeLocationTypes] Optional. If specified, results will be filtered based on the LocationType. This allows multiple, comma delimited.
+         * @param {Array<string>} [locationTypes] Optional. If specified, results will be filtered based on LocationType. This allows multiple, comma delimited.
+         * @param {Array<string>} [excludeLocationTypes] Optional. If specified, results will be filtered based on the LocationType. This allows multiple, comma delimited.
          * @param {boolean} [isMissing] Optional filter by items that are missing episodes or not.
          * @param {boolean} [isUnaired] Optional filter by items that are unaired episodes or not.
          * @param {number} [minCommunityRating] Optional filter by minimum community rating.
@@ -480,16 +456,16 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {boolean} [recursive] When searching within folders, this determines whether or not the search will be recursive. true/false.
          * @param {string} [searchTerm] Optional. Filter based on a search term.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending, Descending.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply. This allows multiple, comma delimited. Options: IsFolder, IsNotFolder, IsUnplayed, IsPlayed, IsFavorite, IsResumable, Likes, Dislikes.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply. This allows multiple, comma delimited. Options: IsFolder, IsNotFolder, IsUnplayed, IsPlayed, IsFavorite, IsResumable, Likes, Dislikes.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
-         * @param {Array<ImageType>} [imageTypes] Optional. If specified, results will be filtered based on those containing image types. This allows multiple, comma delimited.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [imageTypes] Optional. If specified, results will be filtered based on those containing image types. This allows multiple, comma delimited.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
          * @param {boolean} [isPlayed] Optional filter by items that are played, or not.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -497,7 +473,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person id.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -510,7 +486,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [albums] Optional. If specified, results will be filtered based on album. This allows multiple, pipe delimited.
          * @param {Array<string>} [albumIds] Optional. If specified, results will be filtered based on album id. This allows multiple, pipe delimited.
          * @param {Array<string>} [ids] Optional. If specific items are needed, specify a list of item id\&#39;s to retrieve. This allows multiple, comma delimited.
-         * @param {Array<VideoType>} [videoTypes] Optional filter by VideoType (videofile, dvd, bluray, iso). Allows multiple, comma delimited.
+         * @param {Array<string>} [videoTypes] Optional filter by VideoType (videofile, dvd, bluray, iso). Allows multiple, comma delimited.
          * @param {string} [minOfficialRating] Optional filter by minimum official rating (PG, PG-13, TV-MA, etc).
          * @param {boolean} [isLocked] Optional filter by items that are locked.
          * @param {boolean} [isPlaceHolder] Optional filter by items that are placeholders.
@@ -521,7 +497,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [maxWidth] Optional. Filter by the maximum width of the item.
          * @param {number} [maxHeight] Optional. Filter by the maximum height of the item.
          * @param {boolean} [is3D] Optional filter by items that are 3D, or not.
-         * @param {Array<SeriesStatus>} [seriesStatus] Optional filter by Series Status. Allows multiple, comma delimited.
+         * @param {Array<string>} [seriesStatus] Optional filter by Series Status. Allows multiple, comma delimited.
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
@@ -534,7 +510,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItems: async (userId?: string, maxOfficialRating?: string, hasThemeSong?: boolean, hasThemeVideo?: boolean, hasSubtitles?: boolean, hasSpecialFeature?: boolean, hasTrailer?: boolean, adjacentTo?: string, indexNumber?: number, parentIndexNumber?: number, hasParentalRating?: boolean, isHd?: boolean, is4K?: boolean, locationTypes?: Array<LocationType>, excludeLocationTypes?: Array<LocationType>, isMissing?: boolean, isUnaired?: boolean, minCommunityRating?: number, minCriticRating?: number, minPremiereDate?: string, minDateLastSaved?: string, minDateLastSavedForUser?: string, maxPremiereDate?: string, hasOverview?: boolean, hasImdbId?: boolean, hasTmdbId?: boolean, hasTvdbId?: boolean, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, excludeItemIds?: Array<string>, startIndex?: number, limit?: number, recursive?: boolean, searchTerm?: string, sortOrder?: Array<SortOrder>, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, imageTypes?: Array<ImageType>, sortBy?: Array<ItemSortBy>, isPlayed?: boolean, genres?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, artists?: Array<string>, excludeArtistIds?: Array<string>, artistIds?: Array<string>, albumArtistIds?: Array<string>, contributingArtistIds?: Array<string>, albums?: Array<string>, albumIds?: Array<string>, ids?: Array<string>, videoTypes?: Array<VideoType>, minOfficialRating?: string, isLocked?: boolean, isPlaceHolder?: boolean, hasOfficialRating?: boolean, collapseBoxSetItems?: boolean, minWidth?: number, minHeight?: number, maxWidth?: number, maxHeight?: number, is3D?: boolean, seriesStatus?: Array<SeriesStatus>, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, studioIds?: Array<string>, genreIds?: Array<string>, audioLanguages?: Array<string>, subtitleLanguages?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItems: async (userId?: string, maxOfficialRating?: string, hasThemeSong?: boolean, hasThemeVideo?: boolean, hasSubtitles?: boolean, hasSpecialFeature?: boolean, hasTrailer?: boolean, adjacentTo?: string, indexNumber?: number, parentIndexNumber?: number, hasParentalRating?: boolean, isHd?: boolean, is4K?: boolean, locationTypes?: Array<string>, excludeLocationTypes?: Array<string>, isMissing?: boolean, isUnaired?: boolean, minCommunityRating?: number, minCriticRating?: number, minPremiereDate?: string, minDateLastSaved?: string, minDateLastSavedForUser?: string, maxPremiereDate?: string, hasOverview?: boolean, hasImdbId?: boolean, hasTmdbId?: boolean, hasTvdbId?: boolean, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, excludeItemIds?: Array<string>, startIndex?: number, limit?: number, recursive?: boolean, searchTerm?: string, sortOrder?: Array<string>, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, imageTypes?: Array<string>, sortBy?: Array<string>, isPlayed?: boolean, genres?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, artists?: Array<string>, excludeArtistIds?: Array<string>, artistIds?: Array<string>, albumArtistIds?: Array<string>, contributingArtistIds?: Array<string>, albums?: Array<string>, albumIds?: Array<string>, ids?: Array<string>, videoTypes?: Array<string>, minOfficialRating?: string, isLocked?: boolean, isPlaceHolder?: boolean, hasOfficialRating?: boolean, collapseBoxSetItems?: boolean, minWidth?: number, minHeight?: number, maxWidth?: number, maxHeight?: number, is3D?: boolean, seriesStatus?: Array<string>, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, studioIds?: Array<string>, genreIds?: Array<string>, audioLanguages?: Array<string>, subtitleLanguages?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Items`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -926,19 +902,19 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @summary Gets latest media.
          * @param {string} [userId] User id.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
          * @param {boolean} [isPlayed] Filter by items that are played, or not.
          * @param {boolean} [enableImages] Optional. include image information in output.
          * @param {number} [imageTypeLimit] Optional. the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {boolean} [enableUserData] Optional. include user data.
          * @param {number} [limit] Return item limit.
          * @param {boolean} [groupItems] Whether or not to group items into a parent container.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLatestMedia: async (userId?: string, parentId?: string, fields?: Array<ItemFields>, includeItemTypes?: Array<BaseItemKind>, isPlayed?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, limit?: number, groupItems?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLatestMedia: async (userId?: string, parentId?: string, fields?: Array<string>, includeItemTypes?: Array<string>, isPlayed?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, enableUserData?: boolean, limit?: number, groupItems?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Items/Latest`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1012,12 +988,12 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary Gets the library options info.
-         * @param {CollectionType} [libraryContentType] Library content type.
+         * @param {string} [libraryContentType] Library content type.
          * @param {boolean} [isNewLibrary] Whether this is a new library.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLibraryOptionsInfo: async (libraryContentType?: CollectionType, isNewLibrary?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLibraryOptionsInfo: async (libraryContentType?: string, isNewLibrary?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Libraries/AvailableOptions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1173,20 +1149,20 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {number} [limit] The item limit.
          * @param {string} [searchTerm] The search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
          * @param {boolean} [enableTotalRecordCount] Optional. Enable the total record count.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [excludeActiveSessions] Optional. Whether to exclude the currently active sessions.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getResumeItems: async (userId?: string, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, mediaTypes?: Array<MediaType>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, enableTotalRecordCount?: boolean, enableImages?: boolean, excludeActiveSessions?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getResumeItems: async (userId?: string, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, mediaTypes?: Array<string>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, excludeActiveSessions?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/UserItems/Resume`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1318,11 +1294,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarAlbums: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarAlbums: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarAlbums', 'itemId', itemId)
             const localVarPath = `/Albums/{itemId}/Similar`
@@ -1375,11 +1351,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarArtists: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarArtists: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarArtists', 'itemId', itemId)
             const localVarPath = `/Artists/{itemId}/Similar`
@@ -1432,11 +1408,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarItems: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarItems: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarItems', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Similar`
@@ -1489,11 +1465,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarMovies: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarMovies: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarMovies', 'itemId', itemId)
             const localVarPath = `/Movies/{itemId}/Similar`
@@ -1546,11 +1522,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarShows: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarShows: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarShows', 'itemId', itemId)
             const localVarPath = `/Shows/{itemId}/Similar`
@@ -1603,11 +1579,11 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSimilarTrailers: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSimilarTrailers: async (itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarTrailers', 'itemId', itemId)
             const localVarPath = `/Trailers/{itemId}/Similar`
@@ -1701,12 +1677,12 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getThemeMedia: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getThemeMedia: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeMedia', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeMedia`
@@ -1758,12 +1734,12 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getThemeSongs: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getThemeSongs: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeSongs', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeSongs`
@@ -1815,12 +1791,12 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getThemeVideos: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getThemeVideos: async (itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeVideos', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeVideos`
@@ -2070,15 +2046,15 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Refreshes metadata for an item.
          * @param {string} itemId Item id.
-         * @param {MetadataRefreshMode} [metadataRefreshMode] (Optional) Specifies the metadata refresh mode.
-         * @param {MetadataRefreshMode} [imageRefreshMode] (Optional) Specifies the image refresh mode.
+         * @param {string} [metadataRefreshMode] (Optional) Specifies the metadata refresh mode.
+         * @param {string} [imageRefreshMode] (Optional) Specifies the image refresh mode.
          * @param {boolean} [replaceAllMetadata] (Optional) Determines if metadata should be replaced. Only applicable if mode is FullRefresh.
          * @param {boolean} [replaceAllImages] (Optional) Determines if images should be replaced. Only applicable if mode is FullRefresh.
          * @param {boolean} [regenerateTrickplay] (Optional) Determines if trickplay images should be replaced. Only applicable if mode is FullRefresh.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        refreshItem: async (itemId: string, metadataRefreshMode?: MetadataRefreshMode, imageRefreshMode?: MetadataRefreshMode, replaceAllMetadata?: boolean, replaceAllImages?: boolean, regenerateTrickplay?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        refreshItem: async (itemId: string, metadataRefreshMode?: string, imageRefreshMode?: string, replaceAllMetadata?: boolean, replaceAllImages?: boolean, regenerateTrickplay?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('refreshItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Refresh`
@@ -2271,11 +2247,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [startIndex] Optional. The index of the first record in the output.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItemCollections(itemId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getItemCollections(itemId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItemCollections(itemId, userId, startIndex, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getItemCollections']?.[localVarOperationServerIndex]?.url;
@@ -2311,8 +2287,8 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {boolean} [hasParentalRating] Optional filter by items that have or do not have a parental rating.
          * @param {boolean} [isHd] Optional filter by items that are HD or not.
          * @param {boolean} [is4K] Optional filter by items that are 4K or not.
-         * @param {Array<LocationType>} [locationTypes] Optional. If specified, results will be filtered based on LocationType. This allows multiple, comma delimited.
-         * @param {Array<LocationType>} [excludeLocationTypes] Optional. If specified, results will be filtered based on the LocationType. This allows multiple, comma delimited.
+         * @param {Array<string>} [locationTypes] Optional. If specified, results will be filtered based on LocationType. This allows multiple, comma delimited.
+         * @param {Array<string>} [excludeLocationTypes] Optional. If specified, results will be filtered based on the LocationType. This allows multiple, comma delimited.
          * @param {boolean} [isMissing] Optional filter by items that are missing episodes or not.
          * @param {boolean} [isUnaired] Optional filter by items that are unaired episodes or not.
          * @param {number} [minCommunityRating] Optional filter by minimum community rating.
@@ -2335,16 +2311,16 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {boolean} [recursive] When searching within folders, this determines whether or not the search will be recursive. true/false.
          * @param {string} [searchTerm] Optional. Filter based on a search term.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending, Descending.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply. This allows multiple, comma delimited. Options: IsFolder, IsNotFolder, IsUnplayed, IsPlayed, IsFavorite, IsResumable, Likes, Dislikes.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply. This allows multiple, comma delimited. Options: IsFolder, IsNotFolder, IsUnplayed, IsPlayed, IsFavorite, IsResumable, Likes, Dislikes.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not.
-         * @param {Array<MediaType>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
-         * @param {Array<ImageType>} [imageTypes] Optional. If specified, results will be filtered based on those containing image types. This allows multiple, comma delimited.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [mediaTypes] Optional filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [imageTypes] Optional. If specified, results will be filtered based on those containing image types. This allows multiple, comma delimited.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
          * @param {boolean} [isPlayed] Optional filter by items that are played, or not.
          * @param {Array<string>} [genres] Optional. If specified, results will be filtered based on genre. This allows multiple, pipe delimited.
          * @param {Array<string>} [officialRatings] Optional. If specified, results will be filtered based on OfficialRating. This allows multiple, pipe delimited.
@@ -2352,7 +2328,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<number>} [years] Optional. If specified, results will be filtered based on production year. This allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [person] Optional. If specified, results will be filtered to include only those containing the specified person.
          * @param {Array<string>} [personIds] Optional. If specified, results will be filtered to include only those containing the specified person id.
          * @param {Array<string>} [personTypes] Optional. If specified, along with Person, results will be filtered to include only those containing the specified person and PersonType. Allows multiple, comma-delimited.
@@ -2365,7 +2341,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [albums] Optional. If specified, results will be filtered based on album. This allows multiple, pipe delimited.
          * @param {Array<string>} [albumIds] Optional. If specified, results will be filtered based on album id. This allows multiple, pipe delimited.
          * @param {Array<string>} [ids] Optional. If specific items are needed, specify a list of item id\&#39;s to retrieve. This allows multiple, comma delimited.
-         * @param {Array<VideoType>} [videoTypes] Optional filter by VideoType (videofile, dvd, bluray, iso). Allows multiple, comma delimited.
+         * @param {Array<string>} [videoTypes] Optional filter by VideoType (videofile, dvd, bluray, iso). Allows multiple, comma delimited.
          * @param {string} [minOfficialRating] Optional filter by minimum official rating (PG, PG-13, TV-MA, etc).
          * @param {boolean} [isLocked] Optional filter by items that are locked.
          * @param {boolean} [isPlaceHolder] Optional filter by items that are placeholders.
@@ -2376,7 +2352,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {number} [maxWidth] Optional. Filter by the maximum width of the item.
          * @param {number} [maxHeight] Optional. Filter by the maximum height of the item.
          * @param {boolean} [is3D] Optional filter by items that are 3D, or not.
-         * @param {Array<SeriesStatus>} [seriesStatus] Optional filter by Series Status. Allows multiple, comma delimited.
+         * @param {Array<string>} [seriesStatus] Optional filter by Series Status. Allows multiple, comma delimited.
          * @param {string} [nameStartsWithOrGreater] Optional filter by items whose name is sorted equally or greater than a given input string.
          * @param {string} [nameStartsWith] Optional filter by items whose name is sorted equally than a given input string.
          * @param {string} [nameLessThan] Optional filter by items whose name is equally or lesser than a given input string.
@@ -2389,7 +2365,7 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItems(userId?: string, maxOfficialRating?: string, hasThemeSong?: boolean, hasThemeVideo?: boolean, hasSubtitles?: boolean, hasSpecialFeature?: boolean, hasTrailer?: boolean, adjacentTo?: string, indexNumber?: number, parentIndexNumber?: number, hasParentalRating?: boolean, isHd?: boolean, is4K?: boolean, locationTypes?: Array<LocationType>, excludeLocationTypes?: Array<LocationType>, isMissing?: boolean, isUnaired?: boolean, minCommunityRating?: number, minCriticRating?: number, minPremiereDate?: string, minDateLastSaved?: string, minDateLastSavedForUser?: string, maxPremiereDate?: string, hasOverview?: boolean, hasImdbId?: boolean, hasTmdbId?: boolean, hasTvdbId?: boolean, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, excludeItemIds?: Array<string>, startIndex?: number, limit?: number, recursive?: boolean, searchTerm?: string, sortOrder?: Array<SortOrder>, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, filters?: Array<ItemFilter>, isFavorite?: boolean, mediaTypes?: Array<MediaType>, imageTypes?: Array<ImageType>, sortBy?: Array<ItemSortBy>, isPlayed?: boolean, genres?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, artists?: Array<string>, excludeArtistIds?: Array<string>, artistIds?: Array<string>, albumArtistIds?: Array<string>, contributingArtistIds?: Array<string>, albums?: Array<string>, albumIds?: Array<string>, ids?: Array<string>, videoTypes?: Array<VideoType>, minOfficialRating?: string, isLocked?: boolean, isPlaceHolder?: boolean, hasOfficialRating?: boolean, collapseBoxSetItems?: boolean, minWidth?: number, minHeight?: number, maxWidth?: number, maxHeight?: number, is3D?: boolean, seriesStatus?: Array<SeriesStatus>, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, studioIds?: Array<string>, genreIds?: Array<string>, audioLanguages?: Array<string>, subtitleLanguages?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getItems(userId?: string, maxOfficialRating?: string, hasThemeSong?: boolean, hasThemeVideo?: boolean, hasSubtitles?: boolean, hasSpecialFeature?: boolean, hasTrailer?: boolean, adjacentTo?: string, indexNumber?: number, parentIndexNumber?: number, hasParentalRating?: boolean, isHd?: boolean, is4K?: boolean, locationTypes?: Array<string>, excludeLocationTypes?: Array<string>, isMissing?: boolean, isUnaired?: boolean, minCommunityRating?: number, minCriticRating?: number, minPremiereDate?: string, minDateLastSaved?: string, minDateLastSavedForUser?: string, maxPremiereDate?: string, hasOverview?: boolean, hasImdbId?: boolean, hasTmdbId?: boolean, hasTvdbId?: boolean, isMovie?: boolean, isSeries?: boolean, isNews?: boolean, isKids?: boolean, isSports?: boolean, excludeItemIds?: Array<string>, startIndex?: number, limit?: number, recursive?: boolean, searchTerm?: string, sortOrder?: Array<string>, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, filters?: Array<string>, isFavorite?: boolean, mediaTypes?: Array<string>, imageTypes?: Array<string>, sortBy?: Array<string>, isPlayed?: boolean, genres?: Array<string>, officialRatings?: Array<string>, tags?: Array<string>, years?: Array<number>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, person?: string, personIds?: Array<string>, personTypes?: Array<string>, studios?: Array<string>, artists?: Array<string>, excludeArtistIds?: Array<string>, artistIds?: Array<string>, albumArtistIds?: Array<string>, contributingArtistIds?: Array<string>, albums?: Array<string>, albumIds?: Array<string>, ids?: Array<string>, videoTypes?: Array<string>, minOfficialRating?: string, isLocked?: boolean, isPlaceHolder?: boolean, hasOfficialRating?: boolean, collapseBoxSetItems?: boolean, minWidth?: number, minHeight?: number, maxWidth?: number, maxHeight?: number, is3D?: boolean, seriesStatus?: Array<string>, nameStartsWithOrGreater?: string, nameStartsWith?: string, nameLessThan?: string, studioIds?: Array<string>, genreIds?: Array<string>, audioLanguages?: Array<string>, subtitleLanguages?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItems(userId, maxOfficialRating, hasThemeSong, hasThemeVideo, hasSubtitles, hasSpecialFeature, hasTrailer, adjacentTo, indexNumber, parentIndexNumber, hasParentalRating, isHd, is4K, locationTypes, excludeLocationTypes, isMissing, isUnaired, minCommunityRating, minCriticRating, minPremiereDate, minDateLastSaved, minDateLastSavedForUser, maxPremiereDate, hasOverview, hasImdbId, hasTmdbId, hasTvdbId, isMovie, isSeries, isNews, isKids, isSports, excludeItemIds, startIndex, limit, recursive, searchTerm, sortOrder, parentId, fields, excludeItemTypes, includeItemTypes, filters, isFavorite, mediaTypes, imageTypes, sortBy, isPlayed, genres, officialRatings, tags, years, enableUserData, imageTypeLimit, enableImageTypes, person, personIds, personTypes, studios, artists, excludeArtistIds, artistIds, albumArtistIds, contributingArtistIds, albums, albumIds, ids, videoTypes, minOfficialRating, isLocked, isPlaceHolder, hasOfficialRating, collapseBoxSetItems, minWidth, minHeight, maxWidth, maxHeight, is3D, seriesStatus, nameStartsWithOrGreater, nameStartsWith, nameLessThan, studioIds, genreIds, audioLanguages, subtitleLanguages, enableTotalRecordCount, enableImages, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getItems']?.[localVarOperationServerIndex]?.url;
@@ -2400,19 +2376,19 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @summary Gets latest media.
          * @param {string} [userId] User id.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
          * @param {boolean} [isPlayed] Filter by items that are played, or not.
          * @param {boolean} [enableImages] Optional. include image information in output.
          * @param {number} [imageTypeLimit] Optional. the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {boolean} [enableUserData] Optional. include user data.
          * @param {number} [limit] Return item limit.
          * @param {boolean} [groupItems] Whether or not to group items into a parent container.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLatestMedia(userId?: string, parentId?: string, fields?: Array<ItemFields>, includeItemTypes?: Array<BaseItemKind>, isPlayed?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, enableUserData?: boolean, limit?: number, groupItems?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BaseItemDto>>> {
+        async getLatestMedia(userId?: string, parentId?: string, fields?: Array<string>, includeItemTypes?: Array<string>, isPlayed?: boolean, enableImages?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, enableUserData?: boolean, limit?: number, groupItems?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BaseItemDto>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLatestMedia(userId, parentId, fields, includeItemTypes, isPlayed, enableImages, imageTypeLimit, enableImageTypes, enableUserData, limit, groupItems, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getLatestMedia']?.[localVarOperationServerIndex]?.url;
@@ -2421,12 +2397,12 @@ export const LibraryApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Gets the library options info.
-         * @param {CollectionType} [libraryContentType] Library content type.
+         * @param {string} [libraryContentType] Library content type.
          * @param {boolean} [isNewLibrary] Whether this is a new library.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLibraryOptionsInfo(libraryContentType?: CollectionType, isNewLibrary?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LibraryOptionsResultDto>> {
+        async getLibraryOptionsInfo(libraryContentType?: string, isNewLibrary?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LibraryOptionsResultDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLibraryOptionsInfo(libraryContentType, isNewLibrary, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getLibraryOptionsInfo']?.[localVarOperationServerIndex]?.url;
@@ -2479,20 +2455,20 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {number} [limit] The item limit.
          * @param {string} [searchTerm] The search term.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
          * @param {boolean} [enableTotalRecordCount] Optional. Enable the total record count.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [excludeActiveSessions] Optional. Whether to exclude the currently active sessions.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getResumeItems(userId?: string, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<ItemFields>, mediaTypes?: Array<MediaType>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, enableTotalRecordCount?: boolean, enableImages?: boolean, excludeActiveSessions?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getResumeItems(userId?: string, startIndex?: number, limit?: number, searchTerm?: string, parentId?: string, fields?: Array<string>, mediaTypes?: Array<string>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, enableTotalRecordCount?: boolean, enableImages?: boolean, excludeActiveSessions?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getResumeItems(userId, startIndex, limit, searchTerm, parentId, fields, mediaTypes, enableUserData, imageTypeLimit, enableImageTypes, excludeItemTypes, includeItemTypes, enableTotalRecordCount, enableImages, excludeActiveSessions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getResumeItems']?.[localVarOperationServerIndex]?.url;
@@ -2518,11 +2494,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarAlbums(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarAlbums(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarAlbums(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarAlbums']?.[localVarOperationServerIndex]?.url;
@@ -2535,11 +2511,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarArtists(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarArtists(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarArtists(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarArtists']?.[localVarOperationServerIndex]?.url;
@@ -2552,11 +2528,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarItems(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarItems(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarItems(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarItems']?.[localVarOperationServerIndex]?.url;
@@ -2569,11 +2545,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarMovies(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarMovies(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarMovies(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarMovies']?.[localVarOperationServerIndex]?.url;
@@ -2586,11 +2562,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarShows(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarShows(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarShows(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarShows']?.[localVarOperationServerIndex]?.url;
@@ -2603,11 +2579,11 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [excludeArtistIds] Exclude artist ids.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSimilarTrailers(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSimilarTrailers(itemId: string, excludeArtistIds?: Array<string>, userId?: string, limit?: number, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSimilarTrailers(itemId, excludeArtistIds, userId, limit, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getSimilarTrailers']?.[localVarOperationServerIndex]?.url;
@@ -2633,12 +2609,12 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getThemeMedia(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AllThemeMediaResult>> {
+        async getThemeMedia(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AllThemeMediaResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getThemeMedia(itemId, userId, inheritFromParent, sortBy, sortOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getThemeMedia']?.[localVarOperationServerIndex]?.url;
@@ -2650,12 +2626,12 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getThemeSongs(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ThemeMediaResult>> {
+        async getThemeSongs(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ThemeMediaResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getThemeSongs(itemId, userId, inheritFromParent, sortBy, sortOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getThemeSongs']?.[localVarOperationServerIndex]?.url;
@@ -2667,12 +2643,12 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {boolean} [inheritFromParent] Optional. Determines whether or not parent items should be searched for theme media.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending, Descending.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending, Descending.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getThemeVideos(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<ItemSortBy>, sortOrder?: Array<SortOrder>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ThemeMediaResult>> {
+        async getThemeVideos(itemId: string, userId?: string, inheritFromParent?: boolean, sortBy?: Array<string>, sortOrder?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ThemeMediaResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getThemeVideos(itemId, userId, inheritFromParent, sortBy, sortOrder, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.getThemeVideos']?.[localVarOperationServerIndex]?.url;
@@ -2749,15 +2725,15 @@ export const LibraryApiFp = function(configuration?: Configuration) {
          * 
          * @summary Refreshes metadata for an item.
          * @param {string} itemId Item id.
-         * @param {MetadataRefreshMode} [metadataRefreshMode] (Optional) Specifies the metadata refresh mode.
-         * @param {MetadataRefreshMode} [imageRefreshMode] (Optional) Specifies the image refresh mode.
+         * @param {string} [metadataRefreshMode] (Optional) Specifies the metadata refresh mode.
+         * @param {string} [imageRefreshMode] (Optional) Specifies the image refresh mode.
          * @param {boolean} [replaceAllMetadata] (Optional) Determines if metadata should be replaced. Only applicable if mode is FullRefresh.
          * @param {boolean} [replaceAllImages] (Optional) Determines if images should be replaced. Only applicable if mode is FullRefresh.
          * @param {boolean} [regenerateTrickplay] (Optional) Determines if trickplay images should be replaced. Only applicable if mode is FullRefresh.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async refreshItem(itemId: string, metadataRefreshMode?: MetadataRefreshMode, imageRefreshMode?: MetadataRefreshMode, replaceAllMetadata?: boolean, replaceAllImages?: boolean, regenerateTrickplay?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async refreshItem(itemId: string, metadataRefreshMode?: string, imageRefreshMode?: string, replaceAllMetadata?: boolean, replaceAllImages?: boolean, regenerateTrickplay?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.refreshItem(itemId, metadataRefreshMode, imageRefreshMode, replaceAllMetadata, replaceAllImages, regenerateTrickplay, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryApi.refreshItem']?.[localVarOperationServerIndex]?.url;
@@ -3237,7 +3213,7 @@ export interface LibraryApiGetItemCollectionsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -3327,12 +3303,12 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional. If specified, results will be filtered based on LocationType. This allows multiple, comma delimited.
      */
-    readonly locationTypes?: Array<LocationType>
+    readonly locationTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on the LocationType. This allows multiple, comma delimited.
      */
-    readonly excludeLocationTypes?: Array<LocationType>
+    readonly excludeLocationTypes?: Array<string>
 
     /**
      * Optional filter by items that are missing episodes or not.
@@ -3447,7 +3423,7 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Sort Order - Ascending, Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * Specify this to localize the search to a specific item or folder. Omit to use the root.
@@ -3457,22 +3433,22 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly excludeItemTypes?: Array<BaseItemKind>
+    readonly excludeItemTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Specify additional filters to apply. This allows multiple, comma delimited. Options: IsFolder, IsNotFolder, IsUnplayed, IsPlayed, IsFavorite, IsResumable, Likes, Dislikes.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional filter by items that are marked as favorite, or not.
@@ -3482,17 +3458,17 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on those containing image types. This allows multiple, comma delimited.
      */
-    readonly imageTypes?: Array<ImageType>
+    readonly imageTypes?: Array<string>
 
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional filter by items that are played, or not.
@@ -3532,7 +3508,7 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered to include only those containing the specified person.
@@ -3597,7 +3573,7 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional filter by VideoType (videofile, dvd, bluray, iso). Allows multiple, comma delimited.
      */
-    readonly videoTypes?: Array<VideoType>
+    readonly videoTypes?: Array<string>
 
     /**
      * Optional filter by minimum official rating (PG, PG-13, TV-MA, etc).
@@ -3652,7 +3628,7 @@ export interface LibraryApiGetItemsRequest {
     /**
      * Optional filter by Series Status. Allows multiple, comma delimited.
      */
-    readonly seriesStatus?: Array<SeriesStatus>
+    readonly seriesStatus?: Array<string>
 
     /**
      * Optional filter by items whose name is sorted equally or greater than a given input string.
@@ -3717,12 +3693,12 @@ export interface LibraryApiGetLatestMediaRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Filter by items that are played, or not.
@@ -3742,7 +3718,7 @@ export interface LibraryApiGetLatestMediaRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. include user data.
@@ -3767,7 +3743,7 @@ export interface LibraryApiGetLibraryOptionsInfoRequest {
     /**
      * Library content type.
      */
-    readonly libraryContentType?: CollectionType
+    readonly libraryContentType?: string
 
     /**
      * Whether this is a new library.
@@ -3832,12 +3808,12 @@ export interface LibraryApiGetResumeItemsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 
     /**
      * Optional. Include user data.
@@ -3852,17 +3828,17 @@ export interface LibraryApiGetResumeItemsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on item type. This allows multiple, comma delimited.
      */
-    readonly excludeItemTypes?: Array<BaseItemKind>
+    readonly excludeItemTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be filtered based on the item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Enable the total record count.
@@ -3917,7 +3893,7 @@ export interface LibraryApiGetSimilarAlbumsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -3947,7 +3923,7 @@ export interface LibraryApiGetSimilarArtistsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -3977,7 +3953,7 @@ export interface LibraryApiGetSimilarItemsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -4007,7 +3983,7 @@ export interface LibraryApiGetSimilarMoviesRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -4037,7 +4013,7 @@ export interface LibraryApiGetSimilarShowsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -4067,7 +4043,7 @@ export interface LibraryApiGetSimilarTrailersRequest {
     /**
      * Optional. Specify additional fields of information to return in the output. This allows multiple, comma delimited. Options: Budget, Chapters, DateCreated, Genres, HomePageUrl, IndexOptions, MediaStreams, Overview, ParentId, Path, People, ProviderIds, PrimaryImageAspectRatio, Revenue, SortName, Studios, Taglines, TrailerUrls.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -4107,12 +4083,12 @@ export interface LibraryApiGetThemeMediaRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Sort Order - Ascending, Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 }
 
 /**
@@ -4137,12 +4113,12 @@ export interface LibraryApiGetThemeSongsRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Sort Order - Ascending, Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 }
 
 /**
@@ -4167,12 +4143,12 @@ export interface LibraryApiGetThemeVideosRequest {
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Sort Order - Ascending, Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 }
 
 /**
@@ -4247,12 +4223,12 @@ export interface LibraryApiRefreshItemRequest {
     /**
      * (Optional) Specifies the metadata refresh mode.
      */
-    readonly metadataRefreshMode?: MetadataRefreshMode
+    readonly metadataRefreshMode?: string
 
     /**
      * (Optional) Specifies the image refresh mode.
      */
-    readonly imageRefreshMode?: MetadataRefreshMode
+    readonly imageRefreshMode?: string
 
     /**
      * (Optional) Determines if metadata should be replaced. Only applicable if mode is FullRefresh.

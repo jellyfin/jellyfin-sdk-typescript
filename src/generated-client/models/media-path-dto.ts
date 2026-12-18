@@ -28,6 +28,6 @@ export interface MediaPathDto {
      * Gets or sets the path to add.
      */
     'Path'?: string | null;
-    'PathInfo'?: MediaPathInfo;
+    'PathInfo'?: MediaPathInfo | null;
 }
 

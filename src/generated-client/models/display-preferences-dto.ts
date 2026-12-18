@@ -12,12 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScrollDirection } from './scroll-direction';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SortOrder } from './sort-order';
 
 /**
  * Defines the display preferences for any item that supports them (usually Folders).
@@ -55,7 +49,10 @@ export interface DisplayPreferencesDto {
      * Gets or sets the custom prefs.
      */
     'CustomPrefs'?: { [key: string]: string | null; };
-    'ScrollDirection'?: ScrollDirection;
+    /**
+     * An enum representing the axis that should be scrolled.
+     */
+    'ScrollDirection'?: string;
     /**
      * Gets or sets a value indicating whether to show backdrops on this item.
      */
@@ -64,7 +61,10 @@ export interface DisplayPreferencesDto {
      * Gets or sets a value indicating whether [remember sorting].
      */
     'RememberSorting'?: boolean;
-    'SortOrder'?: SortOrder;
+    /**
+     * An enum representing the sorting order.
+     */
+    'SortOrder'?: string;
     /**
      * Gets or sets a value indicating whether [show sidebar].
      */
@@ -74,6 +74,4 @@ export interface DisplayPreferencesDto {
      */
     'Client'?: string | null;
 }
-
-
 

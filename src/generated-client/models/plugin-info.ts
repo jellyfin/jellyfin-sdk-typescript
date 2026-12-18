@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginStatus } from './plugin-status';
 
 /**
  * This is a serializable stub class that is used by the api to provide information about installed plugins.
@@ -48,8 +45,9 @@ export interface PluginInfo {
      * Gets or sets a value indicating whether this plugin has a valid image.
      */
     'HasImage'?: boolean;
-    'Status'?: PluginStatus;
+    /**
+     * Plugin load status.
+     */
+    'Status'?: string;
 }
-
-
 

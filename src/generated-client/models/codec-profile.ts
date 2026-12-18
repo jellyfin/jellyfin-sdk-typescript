@@ -14,16 +14,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { CodecType } from './codec-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ProfileCondition } from './profile-condition';
 
 /**
  * Defines the MediaBrowser.Model.Dlna.CodecProfile.
  */
 export interface CodecProfile {
-    'Type'?: CodecType;
+    /**
+     * The codec type of a codec profile.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the list of MediaBrowser.Model.Dlna.ProfileCondition which this profile must meet.
      */
@@ -45,6 +45,4 @@ export interface CodecProfile {
      */
     'SubContainer'?: string | null;
 }
-
-
 

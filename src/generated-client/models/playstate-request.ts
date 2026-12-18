@@ -12,15 +12,15 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaystateCommand } from './playstate-command';
 
 /**
  * A request to change the playstate of a session.
  */
 export interface PlaystateRequest {
-    'Command'?: PlaystateCommand;
+    /**
+     * Enum PlaystateCommand.
+     */
+    'Command'?: string;
     /**
      * Gets or sets the seek position in ticks.
      */
@@ -30,6 +30,4 @@ export interface PlaystateRequest {
      */
     'ControllingUserId'?: string | null;
 }
-
-
 

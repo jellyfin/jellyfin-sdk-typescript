@@ -12,12 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { HardwareAccelerationType } from './hardware-acceleration-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TranscodeReason } from './transcode-reason';
 
 /**
  * Class holding information on a running transcode.
@@ -67,12 +61,13 @@ export interface TranscodingInfo {
      * Gets or sets the audio channels.
      */
     'AudioChannels'?: number | null;
-    'HardwareAccelerationType'?: HardwareAccelerationType;
+    /**
+     * Enum containing hardware acceleration types.
+     */
+    'HardwareAccelerationType'?: string | null;
     /**
      * Gets or sets the transcode reasons.
      */
-    'TranscodeReasons'?: Array<TranscodeReason>;
+    'TranscodeReasons'?: Array<string>;
 }
-
-
 

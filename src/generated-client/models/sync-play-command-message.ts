@@ -15,21 +15,22 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { SendCommand } from './send-command';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Sync play command.
  */
 export interface SyncPlayCommandMessage {
-    'Data'?: SendCommand;
+    /**
+     * Class SendCommand.
+     */
+    'Data'?: SendCommand | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

@@ -20,12 +20,6 @@ import type { BaseItemDto } from './base-item-dto';
 import type { ClientCapabilitiesDto } from './client-capabilities-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { GeneralCommandType } from './general-command-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaType } from './media-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { PlayerStateInfo } from './player-state-info';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -41,12 +35,12 @@ import type { TranscodingInfo } from './transcoding-info';
  * Session info DTO.
  */
 export interface SessionInfoDto {
-    'PlayState'?: PlayerStateInfo;
+    'PlayState'?: PlayerStateInfo | null;
     /**
      * Gets or sets the additional users.
      */
     'AdditionalUsers'?: Array<SessionUserInfo> | null;
-    'Capabilities'?: ClientCapabilitiesDto;
+    'Capabilities'?: ClientCapabilitiesDto | null;
     /**
      * Gets or sets the remote end point.
      */
@@ -54,7 +48,7 @@ export interface SessionInfoDto {
     /**
      * Gets or sets the playable media types.
      */
-    'PlayableMediaTypes'?: Array<MediaType>;
+    'PlayableMediaTypes'?: Array<string>;
     /**
      * Gets or sets the id.
      */
@@ -91,8 +85,8 @@ export interface SessionInfoDto {
      * Gets or sets the type of the device.
      */
     'DeviceType'?: string | null;
-    'NowPlayingItem'?: BaseItemDto;
-    'NowViewingItem'?: BaseItemDto;
+    'NowPlayingItem'?: BaseItemDto | null;
+    'NowViewingItem'?: BaseItemDto | null;
     /**
      * Gets or sets the device id.
      */
@@ -101,7 +95,10 @@ export interface SessionInfoDto {
      * Gets or sets the application version.
      */
     'ApplicationVersion'?: string | null;
-    'TranscodingInfo'?: TranscodingInfo;
+    /**
+     * Class holding information on a running transcode.
+     */
+    'TranscodingInfo'?: TranscodingInfo | null;
     /**
      * Gets or sets a value indicating whether this session is active.
      */
@@ -137,6 +134,6 @@ export interface SessionInfoDto {
     /**
      * Gets or sets the supported commands.
      */
-    'SupportedCommands'?: Array<GeneralCommandType>;
+    'SupportedCommands'?: Array<string>;
 }
 

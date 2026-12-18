@@ -14,19 +14,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DlnaProfileType } from './dlna-profile-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { EncodingContext } from './encoding-context';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaStreamProtocol } from './media-stream-protocol';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ProfileCondition } from './profile-condition';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TranscodeSeekInfo } from './transcode-seek-info';
 
 /**
  * A class for transcoding profile information. Note for client developers: Conditions defined in MediaBrowser.Model.Dlna.CodecProfile has higher priority and can override values defined here.
@@ -36,7 +24,7 @@ export interface TranscodingProfile {
      * Gets or sets the container.
      */
     'Container'?: string;
-    'Type'?: DlnaProfileType;
+    'Type'?: string | null;
     /**
      * Gets or sets the video codec.
      */
@@ -45,7 +33,10 @@ export interface TranscodingProfile {
      * Gets or sets the audio codec.
      */
     'AudioCodec'?: string;
-    'Protocol'?: MediaStreamProtocol;
+    /**
+     * Media streaming protocol. Lowercase for backwards compatibility.
+     */
+    'Protocol'?: string;
     /**
      * Gets or sets a value indicating whether the content length should be estimated.
      */
@@ -54,12 +45,18 @@ export interface TranscodingProfile {
      * Gets or sets a value indicating whether M2TS mode is enabled.
      */
     'EnableMpegtsM2TsMode'?: boolean;
-    'TranscodeSeekInfo'?: TranscodeSeekInfo;
+    /**
+     * The transcode seek info.
+     */
+    'TranscodeSeekInfo'?: string;
     /**
      * Gets or sets a value indicating whether timestamps should be copied.
      */
     'CopyTimestamps'?: boolean;
-    'Context'?: EncodingContext;
+    /**
+     * The encoding context.
+     */
+    'Context'?: string;
     /**
      * Gets or sets a value indicating whether subtitles are allowed in the manifest.
      */
@@ -90,6 +87,4 @@ export interface TranscodingProfile {
      */
     'EnableAudioVbrEncoding'?: boolean;
 }
-
-
 

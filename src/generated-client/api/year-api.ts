@@ -25,19 +25,7 @@ import type { BaseItemDto } from '../models';
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemSortBy } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
-// @ts-ignore
-import type { SortOrder } from '../models';
 /**
  * YearApi - axios parameter creator
  */
@@ -90,23 +78,23 @@ export const YearApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary Get years.
          * @param {number} [startIndex] Skips over a given number of items within the results. Use for paging.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be excluded based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be included based on item type. This allows multiple, comma delimited.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be excluded based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be included based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [userId] User Id.
          * @param {boolean} [recursive] Search recursively.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getYears: async (startIndex?: number, limit?: number, sortOrder?: Array<SortOrder>, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, mediaTypes?: Array<MediaType>, sortBy?: Array<ItemSortBy>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, userId?: string, recursive?: boolean, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getYears: async (startIndex?: number, limit?: number, sortOrder?: Array<string>, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, mediaTypes?: Array<string>, sortBy?: Array<string>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, userId?: string, recursive?: boolean, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Years`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -221,23 +209,23 @@ export const YearApiFp = function(configuration?: Configuration) {
          * @summary Get years.
          * @param {number} [startIndex] Skips over a given number of items within the results. Use for paging.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<SortOrder>} [sortOrder] Sort Order - Ascending,Descending.
+         * @param {Array<string>} [sortOrder] Sort Order - Ascending,Descending.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<BaseItemKind>} [excludeItemTypes] Optional. If specified, results will be excluded based on item type. This allows multiple, comma delimited.
-         * @param {Array<BaseItemKind>} [includeItemTypes] Optional. If specified, results will be included based on item type. This allows multiple, comma delimited.
-         * @param {Array<MediaType>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [excludeItemTypes] Optional. If specified, results will be excluded based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [includeItemTypes] Optional. If specified, results will be included based on item type. This allows multiple, comma delimited.
+         * @param {Array<string>} [mediaTypes] Optional. Filter by MediaType. Allows multiple, comma delimited.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {string} [userId] User Id.
          * @param {boolean} [recursive] Search recursively.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getYears(startIndex?: number, limit?: number, sortOrder?: Array<SortOrder>, parentId?: string, fields?: Array<ItemFields>, excludeItemTypes?: Array<BaseItemKind>, includeItemTypes?: Array<BaseItemKind>, mediaTypes?: Array<MediaType>, sortBy?: Array<ItemSortBy>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, userId?: string, recursive?: boolean, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getYears(startIndex?: number, limit?: number, sortOrder?: Array<string>, parentId?: string, fields?: Array<string>, excludeItemTypes?: Array<string>, includeItemTypes?: Array<string>, mediaTypes?: Array<string>, sortBy?: Array<string>, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, userId?: string, recursive?: boolean, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getYears(startIndex, limit, sortOrder, parentId, fields, excludeItemTypes, includeItemTypes, mediaTypes, sortBy, enableUserData, imageTypeLimit, enableImageTypes, userId, recursive, enableImages, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['YearApi.getYears']?.[localVarOperationServerIndex]?.url;
@@ -307,7 +295,7 @@ export interface YearApiGetYearsRequest {
     /**
      * Sort Order - Ascending,Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * Specify this to localize the search to a specific item or folder. Omit to use the root.
@@ -317,27 +305,27 @@ export interface YearApiGetYearsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. If specified, results will be excluded based on item type. This allows multiple, comma delimited.
      */
-    readonly excludeItemTypes?: Array<BaseItemKind>
+    readonly excludeItemTypes?: Array<string>
 
     /**
      * Optional. If specified, results will be included based on item type. This allows multiple, comma delimited.
      */
-    readonly includeItemTypes?: Array<BaseItemKind>
+    readonly includeItemTypes?: Array<string>
 
     /**
      * Optional. Filter by MediaType. Allows multiple, comma delimited.
      */
-    readonly mediaTypes?: Array<MediaType>
+    readonly mediaTypes?: Array<string>
 
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Include user data.
@@ -352,7 +340,7 @@ export interface YearApiGetYearsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * User Id.

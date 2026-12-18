@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DynamicDayOfWeek } from './dynamic-day-of-week';
 
 /**
  * An entity representing a user\'s access schedule.
@@ -28,7 +25,10 @@ export interface AccessSchedule {
      * Gets the id of the associated user.
      */
     'UserId'?: string;
-    'DayOfWeek'?: DynamicDayOfWeek;
+    /**
+     * An enum that represents a day of the week, weekdays, weekends, or all days.
+     */
+    'DayOfWeek'?: string;
     /**
      * Gets or sets the start hour.
      */
@@ -38,6 +38,4 @@ export interface AccessSchedule {
      */
     'EndHour'?: number;
 }
-
-
 

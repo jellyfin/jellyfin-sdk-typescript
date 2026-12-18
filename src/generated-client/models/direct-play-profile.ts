@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DlnaProfileType } from './dlna-profile-type';
 
 /**
  * Defines the MediaBrowser.Model.Dlna.DirectPlayProfile.
@@ -32,8 +29,6 @@ export interface DirectPlayProfile {
      * Gets or sets the video codec.
      */
     'VideoCodec'?: string | null;
-    'Type'?: DlnaProfileType;
+    'Type'?: string | null;
 }
-
-
 

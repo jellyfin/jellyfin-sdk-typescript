@@ -15,12 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { AccessSchedule } from './access-schedule';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SyncPlayUserAccessType } from './sync-play-user-access-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { UnratedItem } from './unrated-item';
 
 export interface UserPolicy {
     /**
@@ -54,9 +48,12 @@ export interface UserPolicy {
     'MaxParentalSubRating'?: number | null;
     'BlockedTags'?: Array<string> | null;
     'AllowedTags'?: Array<string> | null;
+    /**
+     * @deprecated
+     */
     'EnableUserPreferenceAccess'?: boolean;
     'AccessSchedules'?: Array<AccessSchedule> | null;
-    'BlockUnratedItems'?: Array<UnratedItem> | null;
+    'BlockUnratedItems'?: Array<string> | null;
     'EnableRemoteControlOfOtherUsers'?: boolean;
     'EnableSharedDeviceControl'?: boolean;
     'EnableRemoteAccess'?: boolean;
@@ -90,8 +87,9 @@ export interface UserPolicy {
     'RemoteClientBitrateLimit'?: number;
     'AuthenticationProviderId': string;
     'PasswordResetProviderId': string;
-    'SyncPlayAccess'?: SyncPlayUserAccessType;
+    /**
+     * Enum SyncPlayUserAccessType.
+     */
+    'SyncPlayAccess'?: string;
 }
-
-
 

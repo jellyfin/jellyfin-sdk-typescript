@@ -23,6 +23,9 @@ import type { LyricMetadata } from './lyric-metadata';
  * LyricResponse model.
  */
 export interface LyricDto {
+    /**
+     * LyricMetadata model.
+     */
     'Metadata'?: LyricMetadata;
     /**
      * Gets or sets a collection of individual lyric lines.

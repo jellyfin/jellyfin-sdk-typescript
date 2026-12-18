@@ -29,19 +29,19 @@ export const TrickPlayApiAxiosParamCreator = function (configuration?: Configura
     return {
         /**
          * 
-         * @summary Gets an image tiles playlist for trickplay.
+         * @summary Gets an image tiles playlist for trick play.
          * @param {string} itemId The item id.
          * @param {number} width The width of a single tile.
          * @param {string} [mediaSourceId] The media version id, if using an alternate version.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTrickplayHlsPlaylist: async (itemId: string, width: number, mediaSourceId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTrickPlayHlsPlaylist: async (itemId: string, width: number, mediaSourceId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
-            assertParamExists('getTrickplayHlsPlaylist', 'itemId', itemId)
+            assertParamExists('getTrickPlayHlsPlaylist', 'itemId', itemId)
             // verify required parameter 'width' is not null or undefined
-            assertParamExists('getTrickplayHlsPlaylist', 'width', width)
-            const localVarPath = `/Videos/{itemId}/Trickplay/{width}/tiles.m3u8`
+            assertParamExists('getTrickPlayHlsPlaylist', 'width', width)
+            const localVarPath = `/Videos/{itemId}/TrickPlay/{width}/tiles.m3u8`
                 .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
                 .replace(`{${"width"}}`, encodeURIComponent(String(width)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -75,7 +75,7 @@ export const TrickPlayApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary Gets a trickplay tile image.
+         * @summary Gets a trick play tile image.
          * @param {string} itemId The item id.
          * @param {number} width The width of a single tile.
          * @param {number} index The index of the desired tile.
@@ -83,14 +83,14 @@ export const TrickPlayApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTrickplayTileImage: async (itemId: string, width: number, index: number, mediaSourceId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getTrickPlayTileImage: async (itemId: string, width: number, index: number, mediaSourceId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
-            assertParamExists('getTrickplayTileImage', 'itemId', itemId)
+            assertParamExists('getTrickPlayTileImage', 'itemId', itemId)
             // verify required parameter 'width' is not null or undefined
-            assertParamExists('getTrickplayTileImage', 'width', width)
+            assertParamExists('getTrickPlayTileImage', 'width', width)
             // verify required parameter 'index' is not null or undefined
-            assertParamExists('getTrickplayTileImage', 'index', index)
-            const localVarPath = `/Videos/{itemId}/Trickplay/{width}/{index}.jpg`
+            assertParamExists('getTrickPlayTileImage', 'index', index)
+            const localVarPath = `/Videos/{itemId}/TrickPlay/{width}/{index}.jpg`
                 .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
                 .replace(`{${"width"}}`, encodeURIComponent(String(width)))
                 .replace(`{${"index"}}`, encodeURIComponent(String(index)));
@@ -134,22 +134,22 @@ export const TrickPlayApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary Gets an image tiles playlist for trickplay.
+         * @summary Gets an image tiles playlist for trick play.
          * @param {string} itemId The item id.
          * @param {number} width The width of a single tile.
          * @param {string} [mediaSourceId] The media version id, if using an alternate version.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTrickplayHlsPlaylist(itemId: string, width: number, mediaSourceId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrickplayHlsPlaylist(itemId, width, mediaSourceId, options);
+        async getTrickPlayHlsPlaylist(itemId: string, width: number, mediaSourceId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrickPlayHlsPlaylist(itemId, width, mediaSourceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TrickPlayApi.getTrickplayHlsPlaylist']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['TrickPlayApi.getTrickPlayHlsPlaylist']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
-         * @summary Gets a trickplay tile image.
+         * @summary Gets a trick play tile image.
          * @param {string} itemId The item id.
          * @param {number} width The width of a single tile.
          * @param {number} index The index of the desired tile.
@@ -157,10 +157,10 @@ export const TrickPlayApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getTrickplayTileImage(itemId: string, width: number, index: number, mediaSourceId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrickplayTileImage(itemId, width, index, mediaSourceId, options);
+        async getTrickPlayTileImage(itemId: string, width: number, index: number, mediaSourceId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getTrickPlayTileImage(itemId, width, index, mediaSourceId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['TrickPlayApi.getTrickplayTileImage']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['TrickPlayApi.getTrickPlayTileImage']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -174,31 +174,31 @@ export const TrickPlayApiFactory = function (configuration?: Configuration, base
     return {
         /**
          * 
-         * @summary Gets an image tiles playlist for trickplay.
-         * @param {TrickPlayApiGetTrickplayHlsPlaylistRequest} requestParameters Request parameters.
+         * @summary Gets an image tiles playlist for trick play.
+         * @param {TrickPlayApiGetTrickPlayHlsPlaylistRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTrickplayHlsPlaylist(requestParameters: TrickPlayApiGetTrickplayHlsPlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getTrickplayHlsPlaylist(requestParameters.itemId, requestParameters.width, requestParameters.mediaSourceId, options).then((request) => request(axios, basePath));
+        getTrickPlayHlsPlaylist(requestParameters: TrickPlayApiGetTrickPlayHlsPlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getTrickPlayHlsPlaylist(requestParameters.itemId, requestParameters.width, requestParameters.mediaSourceId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @summary Gets a trickplay tile image.
-         * @param {TrickPlayApiGetTrickplayTileImageRequest} requestParameters Request parameters.
+         * @summary Gets a trick play tile image.
+         * @param {TrickPlayApiGetTrickPlayTileImageRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getTrickplayTileImage(requestParameters: TrickPlayApiGetTrickplayTileImageRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getTrickplayTileImage(requestParameters.itemId, requestParameters.width, requestParameters.index, requestParameters.mediaSourceId, options).then((request) => request(axios, basePath));
+        getTrickPlayTileImage(requestParameters: TrickPlayApiGetTrickPlayTileImageRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
+            return localVarFp.getTrickPlayTileImage(requestParameters.itemId, requestParameters.width, requestParameters.index, requestParameters.mediaSourceId, options).then((request) => request(axios, basePath));
         },
     };
 };
 
 /**
- * Request parameters for getTrickplayHlsPlaylist operation in TrickPlayApi.
+ * Request parameters for getTrickPlayHlsPlaylist operation in TrickPlayApi.
  */
-export interface TrickPlayApiGetTrickplayHlsPlaylistRequest {
+export interface TrickPlayApiGetTrickPlayHlsPlaylistRequest {
     /**
      * The item id.
      */
@@ -216,9 +216,9 @@ export interface TrickPlayApiGetTrickplayHlsPlaylistRequest {
 }
 
 /**
- * Request parameters for getTrickplayTileImage operation in TrickPlayApi.
+ * Request parameters for getTrickPlayTileImage operation in TrickPlayApi.
  */
-export interface TrickPlayApiGetTrickplayTileImageRequest {
+export interface TrickPlayApiGetTrickPlayTileImageRequest {
     /**
      * The item id.
      */
@@ -246,24 +246,24 @@ export interface TrickPlayApiGetTrickplayTileImageRequest {
 export class TrickPlayApi extends BaseAPI {
     /**
      * 
-     * @summary Gets an image tiles playlist for trickplay.
-     * @param {TrickPlayApiGetTrickplayHlsPlaylistRequest} requestParameters Request parameters.
+     * @summary Gets an image tiles playlist for trick play.
+     * @param {TrickPlayApiGetTrickPlayHlsPlaylistRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getTrickplayHlsPlaylist(requestParameters: TrickPlayApiGetTrickplayHlsPlaylistRequest, options?: RawAxiosRequestConfig) {
-        return TrickPlayApiFp(this.configuration).getTrickplayHlsPlaylist(requestParameters.itemId, requestParameters.width, requestParameters.mediaSourceId, options).then((request) => request(this.axios, this.basePath));
+    public getTrickPlayHlsPlaylist(requestParameters: TrickPlayApiGetTrickPlayHlsPlaylistRequest, options?: RawAxiosRequestConfig) {
+        return TrickPlayApiFp(this.configuration).getTrickPlayHlsPlaylist(requestParameters.itemId, requestParameters.width, requestParameters.mediaSourceId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @summary Gets a trickplay tile image.
-     * @param {TrickPlayApiGetTrickplayTileImageRequest} requestParameters Request parameters.
+     * @summary Gets a trick play tile image.
+     * @param {TrickPlayApiGetTrickPlayTileImageRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getTrickplayTileImage(requestParameters: TrickPlayApiGetTrickplayTileImageRequest, options?: RawAxiosRequestConfig) {
-        return TrickPlayApiFp(this.configuration).getTrickplayTileImage(requestParameters.itemId, requestParameters.width, requestParameters.index, requestParameters.mediaSourceId, options).then((request) => request(this.axios, this.basePath));
+    public getTrickPlayTileImage(requestParameters: TrickPlayApiGetTrickPlayTileImageRequest, options?: RawAxiosRequestConfig) {
+        return TrickPlayApiFp(this.configuration).getTrickPlayTileImage(requestParameters.itemId, requestParameters.width, requestParameters.index, requestParameters.mediaSourceId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

@@ -14,17 +14,16 @@
 
 
 /**
- * Enum VideoType.
+ * Contains information about the system time.
  */
-
-export const VideoType = {
-    VideoFile: 'VideoFile',
-    Iso: 'Iso',
-    Dvd: 'Dvd',
-    BluRay: 'BluRay'
-} as const;
-
-export type VideoType = typeof VideoType[keyof typeof VideoType];
-
-
+export interface SystemTimeDto {
+    /**
+     * Gets or sets the receival time.
+     */
+    'ReceiveTime'?: string;
+    /**
+     * Gets or sets the response time.
+     */
+    'RespondTime'?: string;
+}
 

@@ -25,12 +25,6 @@ import type { BaseItemDto } from '../models';
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemFilter } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * PersonApi - axios parameter creator
@@ -88,12 +82,12 @@ export const PersonApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [nameStartsWith] Optional. Filter by items whose name starts with the given input string.
          * @param {string} [nameLessThan] Optional. Filter by items whose name will appear before this value when sorted alphabetically.
          * @param {string} [nameStartsWithOrGreater] Optional. Filter by items whose name will appear after this value when sorted alphabetically.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not. userId is required.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {Array<string>} [excludePersonTypes] Optional. If specified results will be filtered to exclude those containing the specified PersonType. Allows multiple, comma-delimited.
          * @param {Array<string>} [personTypes] Optional. If specified results will be filtered to include only those containing the specified PersonType. Allows multiple, comma-delimited.
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific library. Omit to use the root.
@@ -103,7 +97,7 @@ export const PersonApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPersons: async (startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getPersons: async (startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<string>, filters?: Array<string>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Persons`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -234,12 +228,12 @@ export const PersonApiFp = function(configuration?: Configuration) {
          * @param {string} [nameStartsWith] Optional. Filter by items whose name starts with the given input string.
          * @param {string} [nameLessThan] Optional. Filter by items whose name will appear before this value when sorted alphabetically.
          * @param {string} [nameStartsWithOrGreater] Optional. Filter by items whose name will appear after this value when sorted alphabetically.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
          * @param {boolean} [isFavorite] Optional filter by items that are marked as favorite, or not. userId is required.
          * @param {boolean} [enableUserData] Optional, include user data.
          * @param {number} [imageTypeLimit] Optional, the max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {Array<string>} [excludePersonTypes] Optional. If specified results will be filtered to exclude those containing the specified PersonType. Allows multiple, comma-delimited.
          * @param {Array<string>} [personTypes] Optional. If specified results will be filtered to include only those containing the specified PersonType. Allows multiple, comma-delimited.
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific library. Omit to use the root.
@@ -249,7 +243,7 @@ export const PersonApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPersons(startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getPersons(startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<string>, filters?: Array<string>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPersons(startIndex, limit, searchTerm, nameStartsWith, nameLessThan, nameStartsWithOrGreater, fields, filters, isFavorite, enableUserData, imageTypeLimit, enableImageTypes, excludePersonTypes, personTypes, parentId, appearsInItemId, userId, enableImages, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PersonApi.getPersons']?.[localVarOperationServerIndex]?.url;
@@ -339,12 +333,12 @@ export interface PersonApiGetPersonsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Specify additional filters to apply.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional filter by items that are marked as favorite, or not. userId is required.
@@ -364,7 +358,7 @@ export interface PersonApiGetPersonsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 
     /**
      * Optional. If specified results will be filtered to exclude those containing the specified PersonType. Allows multiple, comma-delimited.

@@ -23,10 +23,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * InstantMixApi - axios parameter creator
@@ -39,15 +35,15 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getInstantMixFromAlbum: async (itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromAlbum: async (itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromAlbum', 'itemId', itemId)
             const localVarPath = `/Albums/{itemId}/InstantMix`
@@ -111,15 +107,15 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getInstantMixFromArtists: async (itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromArtists: async (itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromArtists', 'itemId', itemId)
             const localVarPath = `/Artists/{itemId}/InstantMix`
@@ -183,15 +179,15 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getInstantMixFromItem: async (itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromItem: async (itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/InstantMix`
@@ -255,16 +251,16 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} id The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        getInstantMixFromMusicGenreById: async (id: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromMusicGenreById: async (id: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getInstantMixFromMusicGenreById', 'id', id)
             const localVarPath = `/MusicGenres/InstantMix`;
@@ -331,16 +327,16 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} name The genre name.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        getInstantMixFromMusicGenreByName: async (name: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromMusicGenreByName: async (name: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getInstantMixFromMusicGenreByName', 'name', name)
             const localVarPath = `/MusicGenres/{name}/InstantMix`
@@ -404,15 +400,15 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getInstantMixFromPlaylist: async (itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromPlaylist: async (itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromPlaylist', 'itemId', itemId)
             const localVarPath = `/Playlists/{itemId}/InstantMix`
@@ -476,15 +472,15 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getInstantMixFromSong: async (itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getInstantMixFromSong: async (itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromSong', 'itemId', itemId)
             const localVarPath = `/Songs/{itemId}/InstantMix`
@@ -557,15 +553,15 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getInstantMixFromAlbum(itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromAlbum(itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromAlbum(itemId, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromAlbum']?.[localVarOperationServerIndex]?.url;
@@ -577,15 +573,15 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getInstantMixFromArtists(itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromArtists(itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromArtists(itemId, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromArtists']?.[localVarOperationServerIndex]?.url;
@@ -597,15 +593,15 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getInstantMixFromItem(itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromItem(itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromItem(itemId, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromItem']?.[localVarOperationServerIndex]?.url;
@@ -617,16 +613,16 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} id The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async getInstantMixFromMusicGenreById(id: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromMusicGenreById(id: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromMusicGenreById(id, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromMusicGenreById']?.[localVarOperationServerIndex]?.url;
@@ -638,16 +634,16 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} name The genre name.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @deprecated
          * @throws {RequiredError}
          */
-        async getInstantMixFromMusicGenreByName(name: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromMusicGenreByName(name: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromMusicGenreByName(name, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromMusicGenreByName']?.[localVarOperationServerIndex]?.url;
@@ -659,15 +655,15 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getInstantMixFromPlaylist(itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromPlaylist(itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromPlaylist(itemId, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromPlaylist']?.[localVarOperationServerIndex]?.url;
@@ -679,15 +675,15 @@ export const InstantMixApiFp = function(configuration?: Configuration) {
          * @param {string} itemId The item id.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getInstantMixFromSong(itemId: string, userId?: string, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getInstantMixFromSong(itemId: string, userId?: string, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getInstantMixFromSong(itemId, userId, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['InstantMixApi.getInstantMixFromSong']?.[localVarOperationServerIndex]?.url;
@@ -799,7 +795,7 @@ export interface InstantMixApiGetInstantMixFromAlbumRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -819,7 +815,7 @@ export interface InstantMixApiGetInstantMixFromAlbumRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -844,7 +840,7 @@ export interface InstantMixApiGetInstantMixFromArtistsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -864,7 +860,7 @@ export interface InstantMixApiGetInstantMixFromArtistsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -889,7 +885,7 @@ export interface InstantMixApiGetInstantMixFromItemRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -909,7 +905,7 @@ export interface InstantMixApiGetInstantMixFromItemRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -934,7 +930,7 @@ export interface InstantMixApiGetInstantMixFromMusicGenreByIdRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -954,7 +950,7 @@ export interface InstantMixApiGetInstantMixFromMusicGenreByIdRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -979,7 +975,7 @@ export interface InstantMixApiGetInstantMixFromMusicGenreByNameRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -999,7 +995,7 @@ export interface InstantMixApiGetInstantMixFromMusicGenreByNameRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -1024,7 +1020,7 @@ export interface InstantMixApiGetInstantMixFromPlaylistRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -1044,7 +1040,7 @@ export interface InstantMixApiGetInstantMixFromPlaylistRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**
@@ -1069,7 +1065,7 @@ export interface InstantMixApiGetInstantMixFromSongRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -1089,7 +1085,7 @@ export interface InstantMixApiGetInstantMixFromSongRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**

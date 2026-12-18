@@ -14,13 +14,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DayOfWeek } from './day-of-week';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DayPattern } from './day-pattern';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { KeepUntil } from './keep-until';
+import type { Null } from './null';
 
 /**
  * Class SeriesTimerInfoDto.
@@ -108,7 +102,7 @@ export interface SeriesTimerInfoDto {
      * Gets or sets a value indicating whether this instance is post padding required.
      */
     'IsPostPaddingRequired'?: boolean;
-    'KeepUntil'?: KeepUntil;
+    'KeepUntil'?: string | null;
     /**
      * Gets or sets a value indicating whether [record any time].
      */
@@ -126,12 +120,15 @@ export interface SeriesTimerInfoDto {
     /**
      * Gets or sets the days.
      */
-    'Days'?: Array<DayOfWeek> | null;
-    'DayPattern'?: DayPattern;
+    'Days'?: Array<string> | null;
+    /**
+     * The day pattern of a recurring timer.
+     */
+    'DayPattern'?: string | null;
     /**
      * Gets or sets the image tags.
      */
-    'ImageTags'?: { [key: string]: string | null; } | null;
+    'ImageTags'?: { [key: string]: string | null; };
     /**
      * Gets or sets the parent thumb item id.
      */
@@ -149,6 +146,4 @@ export interface SeriesTimerInfoDto {
      */
     'ParentPrimaryImageTag'?: string | null;
 }
-
-
 

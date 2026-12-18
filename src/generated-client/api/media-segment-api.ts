@@ -23,8 +23,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { MediaSegmentDtoQueryResult } from '../models';
 // @ts-ignore
-import type { MediaSegmentType } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 /**
  * MediaSegmentApi - axios parameter creator
@@ -35,11 +33,11 @@ export const MediaSegmentApiAxiosParamCreator = function (configuration?: Config
          * 
          * @summary Gets all media segments based on an itemId.
          * @param {string} itemId The ItemId.
-         * @param {Array<MediaSegmentType>} [includeSegmentTypes] Optional filter of requested segment types.
+         * @param {Array<string>} [includeSegmentTypes] Optional filter of requested segment types.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getItemSegments: async (itemId: string, includeSegmentTypes?: Array<MediaSegmentType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getItemSegments: async (itemId: string, includeSegmentTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemSegments', 'itemId', itemId)
             const localVarPath = `/MediaSegments/{itemId}`
@@ -86,11 +84,11 @@ export const MediaSegmentApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets all media segments based on an itemId.
          * @param {string} itemId The ItemId.
-         * @param {Array<MediaSegmentType>} [includeSegmentTypes] Optional filter of requested segment types.
+         * @param {Array<string>} [includeSegmentTypes] Optional filter of requested segment types.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getItemSegments(itemId: string, includeSegmentTypes?: Array<MediaSegmentType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MediaSegmentDtoQueryResult>> {
+        async getItemSegments(itemId: string, includeSegmentTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MediaSegmentDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getItemSegments(itemId, includeSegmentTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MediaSegmentApi.getItemSegments']?.[localVarOperationServerIndex]?.url;
@@ -130,7 +128,7 @@ export interface MediaSegmentApiGetItemSegmentsRequest {
     /**
      * Optional filter of requested segment types.
      */
-    readonly includeSegmentTypes?: Array<MediaSegmentType>
+    readonly includeSegmentTypes?: Array<string>
 }
 
 /**

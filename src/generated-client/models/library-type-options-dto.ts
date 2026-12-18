@@ -17,9 +17,6 @@
 import type { ImageOption } from './image-option';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ImageType } from './image-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { LibraryOptionInfoDto } from './library-option-info-dto';
 
 /**
@@ -45,7 +42,7 @@ export interface LibraryTypeOptionsDto {
     /**
      * Gets or sets the supported image types.
      */
-    'SupportedImageTypes'?: Array<ImageType>;
+    'SupportedImageTypes'?: Array<string>;
     /**
      * Gets or sets the default image options.
      */

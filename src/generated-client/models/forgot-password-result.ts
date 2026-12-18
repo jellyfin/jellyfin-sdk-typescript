@@ -12,12 +12,9 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ForgotPasswordAction } from './forgot-password-action';
 
 export interface ForgotPasswordResult {
-    'Action'?: ForgotPasswordAction;
+    'Action'?: string | null;
     /**
      * Gets or sets the pin file.
      */
@@ -27,6 +24,4 @@ export interface ForgotPasswordResult {
      */
     'PinExpirationDate'?: string | null;
 }
-
-
 

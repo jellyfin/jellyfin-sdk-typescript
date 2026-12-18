@@ -12,6 +12,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { Null } from './null';
 
 export interface SongInfo {
     /**
@@ -37,7 +40,7 @@ export interface SongInfo {
     /**
      * Gets or sets the provider ids.
      */
-    'ProviderIds'?: { [key: string]: string | null; } | null;
+    'ProviderIds'?: { [key: string]: string | null; };
     /**
      * Gets or sets the year.
      */

@@ -20,6 +20,6 @@ import type { LibraryOptions } from './library-options';
  * Add virtual folder dto.
  */
 export interface AddVirtualFolderDto {
-    'LibraryOptions'?: LibraryOptions;
+    'LibraryOptions'?: LibraryOptions | null;
 }
 

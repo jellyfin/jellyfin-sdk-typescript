@@ -14,18 +14,12 @@
 
 
 /**
- * An enum representing a subtitle playback mode.
+ * The metadata configuration DTO for API use.
  */
-
-export const SubtitlePlaybackMode = {
-    Default: 'Default',
-    Always: 'Always',
-    OnlyForced: 'OnlyForced',
-    None: 'None',
-    Smart: 'Smart'
-} as const;
-
-export type SubtitlePlaybackMode = typeof SubtitlePlaybackMode[keyof typeof SubtitlePlaybackMode];
-
-
+export interface MetadataConfigurationDto {
+    /**
+     * Gets or sets a value indicating whether to use file creation time for date added.
+     */
+    'UseFileCreationTimeForDateAdded'?: boolean;
+}
 

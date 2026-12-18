@@ -12,20 +12,18 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupStateType } from './group-state-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaybackRequestType } from './playback-request-type';
 
 /**
  * Class GroupStateUpdate.
  */
 export interface GroupStateUpdate {
-    'State'?: GroupStateType;
-    'Reason'?: PlaybackRequestType;
+    /**
+     * Enum GroupState.
+     */
+    'State'?: string;
+    /**
+     * Enum PlaybackRequestType.
+     */
+    'Reason'?: string;
 }
-
-
 

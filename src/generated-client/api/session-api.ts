@@ -21,27 +21,17 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
 import type { ClientCapabilitiesDto } from '../models';
 // @ts-ignore
 import type { GeneralCommand } from '../models';
 // @ts-ignore
-import type { GeneralCommandType } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
 import type { MessageCommand } from '../models';
-// @ts-ignore
-import type { PlayCommand } from '../models';
 // @ts-ignore
 import type { PlaybackProgressInfo } from '../models';
 // @ts-ignore
 import type { PlaybackStartInfo } from '../models';
 // @ts-ignore
 import type { PlaybackStopInfo } from '../models';
-// @ts-ignore
-import type { PlaystateCommand } from '../models';
 // @ts-ignore
 import type { SessionInfoDto } from '../models';
 /**
@@ -94,13 +84,13 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Instructs a session to browse to an item or view.
          * @param {string} sessionId The session Id.
-         * @param {BaseItemKind} itemType The type of item to browse to.
+         * @param {string} itemType The type of item to browse to.
          * @param {string} itemId The Id of the item.
          * @param {string} itemName The name of the item.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        displayContent: async (sessionId: string, itemType: BaseItemKind, itemId: string, itemName: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        displayContent: async (sessionId: string, itemType: string, itemId: string, itemName: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('displayContent', 'sessionId', sessionId)
             // verify required parameter 'itemType' is not null or undefined
@@ -240,7 +230,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Instructs a session to play an item.
          * @param {string} sessionId The session id.
-         * @param {PlayCommand} playCommand The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.
+         * @param {string} playCommand The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.
          * @param {Array<string>} itemIds The ids of the items to play, comma delimited.
          * @param {number} [startPositionTicks] The starting position of the first item.
          * @param {string} [mediaSourceId] Optional. The media source id.
@@ -250,7 +240,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        play: async (sessionId: string, playCommand: PlayCommand, itemIds: Array<string>, startPositionTicks?: number, mediaSourceId?: string, audioStreamIndex?: number, subtitleStreamIndex?: number, startIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        play: async (sessionId: string, playCommand: string, itemIds: Array<string>, startPositionTicks?: number, mediaSourceId?: string, audioStreamIndex?: number, subtitleStreamIndex?: number, startIndex?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('play', 'sessionId', sessionId)
             // verify required parameter 'playCommand' is not null or undefined
@@ -274,7 +264,9 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
             if (playCommand !== undefined) {
-                localVarQueryParameter['playCommand'] = playCommand;
+                for (const [key, value] of Object.entries(playCommand)) {
+                    localVarQueryParameter[key] = value;
+                }
             }
 
             if (itemIds) {
@@ -316,14 +308,14 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Updates capabilities for a device.
          * @param {string} [id] The session id.
-         * @param {Array<MediaType>} [playableMediaTypes] A list of playable media types, comma delimited. Audio, Video, Book, Photo.
-         * @param {Array<GeneralCommandType>} [supportedCommands] A list of supported remote control commands, comma delimited.
+         * @param {Array<string>} [playableMediaTypes] A list of playable media types, comma delimited. Audio, Video, Book, Photo.
+         * @param {Array<string>} [supportedCommands] A list of supported remote control commands, comma delimited.
          * @param {boolean} [supportsMediaControl] Determines whether media can be played remotely..
          * @param {boolean} [supportsPersistentIdentifier] Determines whether the device supports a unique identifier.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        postCapabilities: async (id?: string, playableMediaTypes?: Array<MediaType>, supportedCommands?: Array<GeneralCommandType>, supportsMediaControl?: boolean, supportsPersistentIdentifier?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        postCapabilities: async (id?: string, playableMediaTypes?: Array<string>, supportedCommands?: Array<string>, supportsMediaControl?: boolean, supportsPersistentIdentifier?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Sessions/Capabilities`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -686,11 +678,11 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a general command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommandType} command The command to send.
+         * @param {string | null} command The command to send.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        sendGeneralCommand: async (sessionId: string, command: GeneralCommandType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        sendGeneralCommand: async (sessionId: string, command: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('sendGeneralCommand', 'sessionId', sessionId)
             // verify required parameter 'command' is not null or undefined
@@ -769,13 +761,13 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a playstate command to a client.
          * @param {string} sessionId The session id.
-         * @param {PlaystateCommand} command The MediaBrowser.Model.Session.PlaystateCommand.
+         * @param {string} command The MediaBrowser.Model.Session.PlaystateCommand.
          * @param {number} [seekPositionTicks] The optional position ticks.
          * @param {string} [controllingUserId] The optional controlling user id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        sendPlaystateCommand: async (sessionId: string, command: PlaystateCommand, seekPositionTicks?: number, controllingUserId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        sendPlaystateCommand: async (sessionId: string, command: string, seekPositionTicks?: number, controllingUserId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('sendPlaystateCommand', 'sessionId', sessionId)
             // verify required parameter 'command' is not null or undefined
@@ -820,11 +812,11 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Issues a system command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommandType} command The command to send.
+         * @param {string | null} command The command to send.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        sendSystemCommand: async (sessionId: string, command: GeneralCommandType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        sendSystemCommand: async (sessionId: string, command: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sessionId' is not null or undefined
             assertParamExists('sendSystemCommand', 'sessionId', sessionId)
             // verify required parameter 'command' is not null or undefined
@@ -884,13 +876,13 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Instructs a session to browse to an item or view.
          * @param {string} sessionId The session Id.
-         * @param {BaseItemKind} itemType The type of item to browse to.
+         * @param {string} itemType The type of item to browse to.
          * @param {string} itemId The Id of the item.
          * @param {string} itemName The name of the item.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async displayContent(sessionId: string, itemType: BaseItemKind, itemId: string, itemName: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async displayContent(sessionId: string, itemType: string, itemId: string, itemName: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.displayContent(sessionId, itemType, itemId, itemName, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.displayContent']?.[localVarOperationServerIndex]?.url;
@@ -928,7 +920,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Instructs a session to play an item.
          * @param {string} sessionId The session id.
-         * @param {PlayCommand} playCommand The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.
+         * @param {string} playCommand The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.
          * @param {Array<string>} itemIds The ids of the items to play, comma delimited.
          * @param {number} [startPositionTicks] The starting position of the first item.
          * @param {string} [mediaSourceId] Optional. The media source id.
@@ -938,7 +930,7 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async play(sessionId: string, playCommand: PlayCommand, itemIds: Array<string>, startPositionTicks?: number, mediaSourceId?: string, audioStreamIndex?: number, subtitleStreamIndex?: number, startIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async play(sessionId: string, playCommand: string, itemIds: Array<string>, startPositionTicks?: number, mediaSourceId?: string, audioStreamIndex?: number, subtitleStreamIndex?: number, startIndex?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.play(sessionId, playCommand, itemIds, startPositionTicks, mediaSourceId, audioStreamIndex, subtitleStreamIndex, startIndex, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.play']?.[localVarOperationServerIndex]?.url;
@@ -948,14 +940,14 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Updates capabilities for a device.
          * @param {string} [id] The session id.
-         * @param {Array<MediaType>} [playableMediaTypes] A list of playable media types, comma delimited. Audio, Video, Book, Photo.
-         * @param {Array<GeneralCommandType>} [supportedCommands] A list of supported remote control commands, comma delimited.
+         * @param {Array<string>} [playableMediaTypes] A list of playable media types, comma delimited. Audio, Video, Book, Photo.
+         * @param {Array<string>} [supportedCommands] A list of supported remote control commands, comma delimited.
          * @param {boolean} [supportsMediaControl] Determines whether media can be played remotely..
          * @param {boolean} [supportsPersistentIdentifier] Determines whether the device supports a unique identifier.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async postCapabilities(id?: string, playableMediaTypes?: Array<MediaType>, supportedCommands?: Array<GeneralCommandType>, supportsMediaControl?: boolean, supportsPersistentIdentifier?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async postCapabilities(id?: string, playableMediaTypes?: Array<string>, supportedCommands?: Array<string>, supportsMediaControl?: boolean, supportsPersistentIdentifier?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postCapabilities(id, playableMediaTypes, supportedCommands, supportsMediaControl, supportsPersistentIdentifier, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.postCapabilities']?.[localVarOperationServerIndex]?.url;
@@ -1072,11 +1064,11 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a general command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommandType} command The command to send.
+         * @param {string | null} command The command to send.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async sendGeneralCommand(sessionId: string, command: GeneralCommandType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async sendGeneralCommand(sessionId: string, command: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.sendGeneralCommand(sessionId, command, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.sendGeneralCommand']?.[localVarOperationServerIndex]?.url;
@@ -1100,13 +1092,13 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a playstate command to a client.
          * @param {string} sessionId The session id.
-         * @param {PlaystateCommand} command The MediaBrowser.Model.Session.PlaystateCommand.
+         * @param {string} command The MediaBrowser.Model.Session.PlaystateCommand.
          * @param {number} [seekPositionTicks] The optional position ticks.
          * @param {string} [controllingUserId] The optional controlling user id.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async sendPlaystateCommand(sessionId: string, command: PlaystateCommand, seekPositionTicks?: number, controllingUserId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async sendPlaystateCommand(sessionId: string, command: string, seekPositionTicks?: number, controllingUserId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.sendPlaystateCommand(sessionId, command, seekPositionTicks, controllingUserId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.sendPlaystateCommand']?.[localVarOperationServerIndex]?.url;
@@ -1116,11 +1108,11 @@ export const SessionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Issues a system command to a client.
          * @param {string} sessionId The session id.
-         * @param {GeneralCommandType} command The command to send.
+         * @param {string | null} command The command to send.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async sendSystemCommand(sessionId: string, command: GeneralCommandType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async sendSystemCommand(sessionId: string, command: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.sendSystemCommand(sessionId, command, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SessionApi.sendSystemCommand']?.[localVarOperationServerIndex]?.url;
@@ -1344,7 +1336,7 @@ export interface SessionApiDisplayContentRequest {
     /**
      * The type of item to browse to.
      */
-    readonly itemType: BaseItemKind
+    readonly itemType: string
 
     /**
      * The Id of the item.
@@ -1399,7 +1391,7 @@ export interface SessionApiPlayRequest {
     /**
      * The type of play command to issue (PlayNow, PlayNext, PlayLast). Clients who have not yet implemented play next and play last may play now.
      */
-    readonly playCommand: PlayCommand
+    readonly playCommand: string
 
     /**
      * The ids of the items to play, comma delimited.
@@ -1444,12 +1436,12 @@ export interface SessionApiPostCapabilitiesRequest {
     /**
      * A list of playable media types, comma delimited. Audio, Video, Book, Photo.
      */
-    readonly playableMediaTypes?: Array<MediaType>
+    readonly playableMediaTypes?: Array<string>
 
     /**
      * A list of supported remote control commands, comma delimited.
      */
-    readonly supportedCommands?: Array<GeneralCommandType>
+    readonly supportedCommands?: Array<string>
 
     /**
      * Determines whether media can be played remotely..
@@ -1564,7 +1556,7 @@ export interface SessionApiSendGeneralCommandRequest {
     /**
      * The command to send.
      */
-    readonly command: GeneralCommandType
+    readonly command: string | null
 }
 
 /**
@@ -1594,7 +1586,7 @@ export interface SessionApiSendPlaystateCommandRequest {
     /**
      * The MediaBrowser.Model.Session.PlaystateCommand.
      */
-    readonly command: PlaystateCommand
+    readonly command: string
 
     /**
      * The optional position ticks.
@@ -1619,7 +1611,7 @@ export interface SessionApiSendSystemCommandRequest {
     /**
      * The command to send.
      */
-    readonly command: GeneralCommandType
+    readonly command: string | null
 }
 
 /**

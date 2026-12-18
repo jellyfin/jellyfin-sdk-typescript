@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupQueueMode } from './group-queue-mode';
 
 /**
  * Class QueueRequestDto.
@@ -24,8 +21,9 @@ export interface QueueRequestDto {
      * Gets or sets the items to enqueue.
      */
     'ItemIds'?: Array<string>;
-    'Mode'?: GroupQueueMode;
+    /**
+     * Enum GroupQueueMode.
+     */
+    'Mode'?: string;
 }
-
-
 

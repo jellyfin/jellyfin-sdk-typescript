@@ -12,21 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { AudioSpatialFormat } from './audio-spatial-format';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaStreamType } from './media-stream-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SubtitleDeliveryMethod } from './subtitle-delivery-method';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { VideoRange } from './video-range';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { VideoRangeType } from './video-range-type';
 
 /**
  * Class MediaStream.
@@ -113,13 +98,22 @@ export interface MediaStream {
      */
     'Title'?: string | null;
     'Hdr10PlusPresentFlag'?: boolean | null;
-    'VideoRange'?: VideoRange;
-    'VideoRangeType'?: VideoRangeType;
+    /**
+     * An enum representing video ranges.
+     */
+    'VideoRange'?: string;
+    /**
+     * An enum representing types of video ranges.
+     */
+    'VideoRangeType'?: string;
     /**
      * Gets the video dovi title.
      */
     'VideoDoViTitle'?: string | null;
-    'AudioSpatialFormat'?: AudioSpatialFormat;
+    /**
+     * An enum representing formats of spatial audio.
+     */
+    'AudioSpatialFormat'?: string;
     'LocalizedUndefined'?: string | null;
     'LocalizedDefault'?: string | null;
     'LocalizedForced'?: string | null;
@@ -202,7 +196,10 @@ export interface MediaStream {
      * Gets or sets the profile.
      */
     'Profile'?: string | null;
-    'Type'?: MediaStreamType;
+    /**
+     * Enum MediaStreamType.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the aspect ratio.
      */
@@ -219,7 +216,10 @@ export interface MediaStream {
      * Gets or sets a value indicating whether this instance is external.
      */
     'IsExternal'?: boolean;
-    'DeliveryMethod'?: SubtitleDeliveryMethod;
+    /**
+     * Delivery method to use during playback of a specific subtitle format.
+     */
+    'DeliveryMethod'?: string | null;
     /**
      * Gets or sets the delivery URL.
      */
@@ -249,7 +249,13 @@ export interface MediaStream {
      * Gets or sets whether this instance is anamorphic.
      */
     'IsAnamorphic'?: boolean | null;
+    /**
+     * Gets or sets DirectPlay errors.
+     */
+    'DirectPlayErrors'?: Array<string>;
+    /**
+     * Gets a value indicating whether this instance is compatible with the device.
+     */
+    'SupportsDirectPlay'?: boolean | null;
 }
-
-
 

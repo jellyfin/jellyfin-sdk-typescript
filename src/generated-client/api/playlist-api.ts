@@ -25,12 +25,6 @@ import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
 import type { CreatePlaylistDto } from '../models';
 // @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
-// @ts-ignore
 import type { PlaylistCreationResult } from '../models';
 // @ts-ignore
 import type { PlaylistDto } from '../models';
@@ -105,12 +99,12 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [name] The playlist name.
          * @param {Array<string>} [ids] The item ids.
          * @param {string} [userId] The user id.
-         * @param {MediaType} [mediaType] The media type.
+         * @param {string} [mediaType] The media type.
          * @param {CreatePlaylistDto} [createPlaylistDto] The create playlist payload.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createPlaylist: async (name?: string, ids?: Array<string>, userId?: string, mediaType?: MediaType, createPlaylistDto?: CreatePlaylistDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createPlaylist: async (name?: string, ids?: Array<string>, userId?: string, mediaType?: string, createPlaylistDto?: CreatePlaylistDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Playlists`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -199,15 +193,15 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
          * @param {string} [userId] User id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPlaylistItems: async (playlistId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getPlaylistItems: async (playlistId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('getPlaylistItems', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}/Items`
@@ -594,12 +588,12 @@ export const PlaylistApiFp = function(configuration?: Configuration) {
          * @param {string} [name] The playlist name.
          * @param {Array<string>} [ids] The item ids.
          * @param {string} [userId] The user id.
-         * @param {MediaType} [mediaType] The media type.
+         * @param {string} [mediaType] The media type.
          * @param {CreatePlaylistDto} [createPlaylistDto] The create playlist payload.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createPlaylist(name?: string, ids?: Array<string>, userId?: string, mediaType?: MediaType, createPlaylistDto?: CreatePlaylistDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlaylistCreationResult>> {
+        async createPlaylist(name?: string, ids?: Array<string>, userId?: string, mediaType?: string, createPlaylistDto?: CreatePlaylistDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlaylistCreationResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createPlaylist(name, ids, userId, mediaType, createPlaylistDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PlaylistApi.createPlaylist']?.[localVarOperationServerIndex]?.url;
@@ -625,15 +619,15 @@ export const PlaylistApiFp = function(configuration?: Configuration) {
          * @param {string} [userId] User id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {boolean} [enableImages] Optional. Include image information in output.
          * @param {boolean} [enableUserData] Optional. Include user data.
          * @param {number} [imageTypeLimit] Optional. The max number of images to return, per image type.
-         * @param {Array<ImageType>} [enableImageTypes] Optional. The image types to include in the output.
+         * @param {Array<string>} [enableImageTypes] Optional. The image types to include in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPlaylistItems(playlistId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<ItemFields>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getPlaylistItems(playlistId: string, userId?: string, startIndex?: number, limit?: number, fields?: Array<string>, enableImages?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPlaylistItems(playlistId, userId, startIndex, limit, fields, enableImages, enableUserData, imageTypeLimit, enableImageTypes, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PlaylistApi.getPlaylistItems']?.[localVarOperationServerIndex]?.url;
@@ -907,7 +901,7 @@ export interface PlaylistApiCreatePlaylistRequest {
     /**
      * The media type.
      */
-    readonly mediaType?: MediaType
+    readonly mediaType?: string
 
     /**
      * The create playlist payload.
@@ -952,7 +946,7 @@ export interface PlaylistApiGetPlaylistItemsRequest {
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Include image information in output.
@@ -972,7 +966,7 @@ export interface PlaylistApiGetPlaylistItemsRequest {
     /**
      * Optional. The image types to include in the output.
      */
-    readonly enableImageTypes?: Array<ImageType>
+    readonly enableImageTypes?: Array<string>
 }
 
 /**

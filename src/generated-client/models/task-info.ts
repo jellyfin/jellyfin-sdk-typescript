@@ -17,9 +17,6 @@
 import type { TaskResult } from './task-result';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { TaskState } from './task-state';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { TaskTriggerInfo } from './task-trigger-info';
 
 /**
@@ -30,7 +27,10 @@ export interface TaskInfo {
      * Gets or sets the name.
      */
     'Name'?: string | null;
-    'State'?: TaskState;
+    /**
+     * Enum TaskState.
+     */
+    'State'?: string;
     /**
      * Gets or sets the progress.
      */
@@ -39,7 +39,10 @@ export interface TaskInfo {
      * Gets or sets the id.
      */
     'Id'?: string | null;
-    'LastExecutionResult'?: TaskResult;
+    /**
+     * Class TaskExecutionInfo.
+     */
+    'LastExecutionResult'?: TaskResult | null;
     /**
      * Gets or sets the triggers.
      */
@@ -61,6 +64,4 @@ export interface TaskInfo {
      */
     'Key'?: string | null;
 }
-
-
 

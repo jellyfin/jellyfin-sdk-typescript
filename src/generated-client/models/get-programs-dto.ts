@@ -12,18 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ImageType } from './image-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ItemFields } from './item-fields';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ItemSortBy } from './item-sort-by';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SortOrder } from './sort-order';
 
 /**
  * Get programs dto.
@@ -92,11 +80,11 @@ export interface GetProgramsDto {
     /**
      * Gets or sets specify one or more sort orders, comma delimited. Options: Name, StartDate.
      */
-    'SortBy'?: Array<ItemSortBy> | null;
+    'SortBy'?: Array<string> | null;
     /**
      * Gets or sets sort order.
      */
-    'SortOrder'?: Array<SortOrder> | null;
+    'SortOrder'?: Array<string> | null;
     /**
      * Gets or sets the genres to return guide information for.
      */
@@ -120,7 +108,7 @@ export interface GetProgramsDto {
     /**
      * Gets or sets the image types to include in the output.
      */
-    'EnableImageTypes'?: Array<ImageType> | null;
+    'EnableImageTypes'?: Array<string> | null;
     /**
      * Gets or sets include user data.
      */
@@ -136,6 +124,6 @@ export interface GetProgramsDto {
     /**
      * Gets or sets specify additional fields of information to return in the output.
      */
-    'Fields'?: Array<ItemFields> | null;
+    'Fields'?: Array<string> | null;
 }
 

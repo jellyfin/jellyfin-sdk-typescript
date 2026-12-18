@@ -36,6 +36,9 @@ export interface BackupManifestDto {
      * Gets or sets the path to the backup on the system.
      */
     'Path': string;
+    /**
+     * Defines the optional contents of the backup archive.
+     */
     'Options': BackupOptionsDto;
 }
 

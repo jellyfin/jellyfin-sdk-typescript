@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ExternalIdMediaType } from './external-id-media-type';
 
 /**
  * Represents the external id information for serialization to the client.
@@ -28,8 +25,9 @@ export interface ExternalIdInfo {
      * Gets or sets the unique key for this id. This key should be unique across all providers.
      */
     'Key'?: string;
-    'Type'?: ExternalIdMediaType;
+    /**
+     * The specific media type of an MediaBrowser.Model.Providers.ExternalIdInfo.
+     */
+    'Type'?: string | null;
 }
-
-
 

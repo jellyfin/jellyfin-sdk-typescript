@@ -23,6 +23,9 @@ import type { LibraryStorageDto } from './library-storage-dto';
  * Contains informations about the systems storage.
  */
 export interface SystemStorageDto {
+    /**
+     * Contains information about a specific folder.
+     */
     'ProgramDataFolder': FolderStorageDto;
     'WebFolder': FolderStorageDto;
     'ImageCacheFolder': FolderStorageDto;

@@ -15,9 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DeviceProfile } from './device-profile';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaProtocol } from './media-protocol';
 
 /**
  * Open live stream dto.
@@ -71,10 +68,10 @@ export interface OpenLiveStreamDto {
      * Gets or sets a value indicating whether always burn in subtitles when transcoding.
      */
     'AlwaysBurnInSubtitleWhenTranscoding'?: boolean | null;
-    'DeviceProfile'?: DeviceProfile;
+    'DeviceProfile'?: DeviceProfile | null;
     /**
      * Gets or sets the device play protocols.
      */
-    'DirectPlayProtocols'?: Array<MediaProtocol>;
+    'DirectPlayProtocols'?: Array<string>;
 }
 

@@ -12,6 +12,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { Null } from './null';
 
 /**
  * The lookup info for trailers.
@@ -40,7 +43,7 @@ export interface TrailerInfo {
     /**
      * Gets or sets the provider ids.
      */
-    'ProviderIds'?: { [key: string]: string | null; } | null;
+    'ProviderIds'?: { [key: string]: string | null; };
     /**
      * Gets or sets the year.
      */

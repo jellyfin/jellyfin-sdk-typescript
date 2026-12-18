@@ -23,8 +23,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
-import type { CollectionType } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { SpecialViewOptionDto } from '../models';
@@ -76,12 +74,12 @@ export const UserViewApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Get user views.
          * @param {string} [userId] User id.
          * @param {boolean} [includeExternalContent] Whether or not to include external views such as channels or live tv.
-         * @param {Array<CollectionType>} [presetViews] Preset views.
+         * @param {Array<string>} [presetViews] Preset views.
          * @param {boolean} [includeHidden] Whether or not to include hidden content.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getUserViews: async (userId?: string, includeExternalContent?: boolean, presetViews?: Array<CollectionType>, includeHidden?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getUserViews: async (userId?: string, includeExternalContent?: boolean, presetViews?: Array<string>, includeHidden?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/UserViews`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -151,12 +149,12 @@ export const UserViewApiFp = function(configuration?: Configuration) {
          * @summary Get user views.
          * @param {string} [userId] User id.
          * @param {boolean} [includeExternalContent] Whether or not to include external views such as channels or live tv.
-         * @param {Array<CollectionType>} [presetViews] Preset views.
+         * @param {Array<string>} [presetViews] Preset views.
          * @param {boolean} [includeHidden] Whether or not to include hidden content.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getUserViews(userId?: string, includeExternalContent?: boolean, presetViews?: Array<CollectionType>, includeHidden?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getUserViews(userId?: string, includeExternalContent?: boolean, presetViews?: Array<string>, includeHidden?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getUserViews(userId, includeExternalContent, presetViews, includeHidden, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['UserViewApi.getUserViews']?.[localVarOperationServerIndex]?.url;
@@ -221,7 +219,7 @@ export interface UserViewApiGetUserViewsRequest {
     /**
      * Preset views.
      */
-    readonly presetViews?: Array<CollectionType>
+    readonly presetViews?: Array<string>
 
     /**
      * Whether or not to include hidden content.

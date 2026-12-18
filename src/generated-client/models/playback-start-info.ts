@@ -17,16 +17,7 @@
 import type { BaseItemDto } from './base-item-dto';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { PlayMethod } from './play-method';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaybackOrder } from './playback-order';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { QueueItem } from './queue-item';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { RepeatMode } from './repeat-mode';
 
 /**
  * Class PlaybackStartInfo.
@@ -36,7 +27,7 @@ export interface PlaybackStartInfo {
      * Gets or sets a value indicating whether this instance can seek.
      */
     'CanSeek'?: boolean;
-    'Item'?: BaseItemDto;
+    'Item'?: BaseItemDto | null;
     /**
      * Gets or sets the item identifier.
      */
@@ -76,7 +67,10 @@ export interface PlaybackStartInfo {
     'VolumeLevel'?: number | null;
     'Brightness'?: number | null;
     'AspectRatio'?: string | null;
-    'PlayMethod'?: PlayMethod;
+    /**
+     * The play method.
+     */
+    'PlayMethod'?: string;
     /**
      * Gets or sets the live stream identifier.
      */
@@ -85,11 +79,15 @@ export interface PlaybackStartInfo {
      * Gets or sets the play session identifier.
      */
     'PlaySessionId'?: string | null;
-    'RepeatMode'?: RepeatMode;
-    'PlaybackOrder'?: PlaybackOrder;
+    /**
+     * The repeat mode of a play queue.
+     */
+    'RepeatMode'?: string;
+    /**
+     * Enum PlaybackOrder.
+     */
+    'PlaybackOrder'?: string;
     'NowPlayingQueue'?: Array<QueueItem> | null;
     'PlaylistItemId'?: string | null;
 }
-
-
 

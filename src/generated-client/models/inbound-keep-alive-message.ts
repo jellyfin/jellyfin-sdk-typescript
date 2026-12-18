@@ -12,16 +12,14 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Keep alive websocket messages.
  */
 export interface InboundKeepAliveMessage {
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

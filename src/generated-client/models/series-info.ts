@@ -12,6 +12,9 @@
  */
 
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { Null } from './null';
 
 /**
  * The lookup info for series.
@@ -40,7 +43,7 @@ export interface SeriesInfo {
     /**
      * Gets or sets the provider ids.
      */
-    'ProviderIds'?: { [key: string]: string | null; } | null;
+    'ProviderIds'?: { [key: string]: string | null; };
     /**
      * Gets or sets the year.
      */
@@ -49,5 +52,9 @@ export interface SeriesInfo {
     'ParentIndexNumber'?: number | null;
     'PremiereDate'?: string | null;
     'IsAutomated'?: boolean;
+    /**
+     * Gets or sets the canned display order group.
+     */
+    'DisplayOrder'?: string | null;
 }
 

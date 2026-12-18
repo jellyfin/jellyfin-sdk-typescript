@@ -70,8 +70,11 @@ export interface UserDto {
      * Gets or sets the last activity date.
      */
     'LastActivityDate'?: string | null;
-    'Configuration'?: UserConfiguration;
-    'Policy'?: UserPolicy;
+    /**
+     * Class UserConfiguration.
+     */
+    'Configuration'?: UserConfiguration | null;
+    'Policy'?: UserPolicy | null;
     /**
      * Gets or sets the primary image aspect ratio.
      */

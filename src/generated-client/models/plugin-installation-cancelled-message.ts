@@ -15,21 +15,19 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { InstallationInfo } from './installation-info';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Plugin installation cancelled message.
  */
 export interface PluginInstallationCancelledMessage {
-    'Data'?: InstallationInfo;
+    'Data'?: InstallationInfo | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SendCommandType } from './send-command-type';
 
 /**
  * Class SendCommand.
@@ -36,12 +33,13 @@ export interface SendCommand {
      * Gets the position ticks.
      */
     'PositionTicks'?: number | null;
-    'Command'?: SendCommandType;
+    /**
+     * Enum SendCommandType.
+     */
+    'Command'?: string;
     /**
      * Gets the UTC time when this command has been emitted.
      */
     'EmittedAt'?: string;
 }
-
-
 

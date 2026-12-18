@@ -15,12 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { BaseItemDto } from './base-item-dto';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { KeepUntil } from './keep-until';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { RecordingStatus } from './recording-status';
 
 export interface TimerInfoDto {
     /**
@@ -105,8 +99,8 @@ export interface TimerInfoDto {
      * Gets or sets a value indicating whether this instance is post padding required.
      */
     'IsPostPaddingRequired'?: boolean;
-    'KeepUntil'?: KeepUntil;
-    'Status'?: RecordingStatus;
+    'KeepUntil'?: string | null;
+    'Status'?: string | null;
     /**
      * Gets or sets the series timer identifier.
      */
@@ -119,8 +113,6 @@ export interface TimerInfoDto {
      * Gets or sets the run time ticks.
      */
     'RunTimeTicks'?: number | null;
-    'ProgramInfo'?: BaseItemDto;
+    'ProgramInfo'?: BaseItemDto | null;
 }
-
-
 

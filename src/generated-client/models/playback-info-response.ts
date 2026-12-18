@@ -15,9 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { MediaSourceInfo } from './media-source-info';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaybackErrorCode } from './playback-error-code';
 
 /**
  * Class PlaybackInfoResponse.
@@ -31,8 +28,9 @@ export interface PlaybackInfoResponse {
      * Gets or sets the play session identifier.
      */
     'PlaySessionId'?: string | null;
-    'ErrorCode'?: PlaybackErrorCode;
+    /**
+     * The playback error code.
+     */
+    'ErrorCode'?: string | null;
 }
-
-
 

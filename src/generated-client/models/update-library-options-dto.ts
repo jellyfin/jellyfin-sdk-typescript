@@ -24,6 +24,6 @@ export interface UpdateLibraryOptionsDto {
      * Gets or sets the library item id.
      */
     'Id'?: string;
-    'LibraryOptions'?: LibraryOptions;
+    'LibraryOptions'?: LibraryOptions | null;
 }
 

@@ -12,30 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ActivityLogEntryStartMessage } from './activity-log-entry-start-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ActivityLogEntryStopMessage } from './activity-log-entry-stop-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { InboundKeepAliveMessage } from './inbound-keep-alive-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScheduledTasksInfoStartMessage } from './scheduled-tasks-info-start-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScheduledTasksInfoStopMessage } from './scheduled-tasks-info-stop-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionsStartMessage } from './sessions-start-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionsStopMessage } from './sessions-stop-message';
 
 /**
  * @type InboundWebSocketMessage

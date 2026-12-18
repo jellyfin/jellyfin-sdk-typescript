@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { MediaType } from './media-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { PlaylistUserPermissions } from './playlist-user-permissions';
 
 /**
@@ -35,7 +32,10 @@ export interface CreatePlaylistDto {
      * Gets or sets the user id.
      */
     'UserId'?: string | null;
-    'MediaType'?: MediaType;
+    /**
+     * Media types.
+     */
+    'MediaType'?: string | null;
     /**
      * Gets or sets the playlist users.
      */
@@ -45,6 +45,4 @@ export interface CreatePlaylistDto {
      */
     'IsPublic'?: boolean;
 }
-
-
 

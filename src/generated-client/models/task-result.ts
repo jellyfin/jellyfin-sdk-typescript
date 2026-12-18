@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TaskCompletionStatus } from './task-completion-status';
 
 /**
  * Class TaskExecutionInfo.
@@ -28,7 +25,10 @@ export interface TaskResult {
      * Gets or sets the end time UTC.
      */
     'EndTimeUtc'?: string;
-    'Status'?: TaskCompletionStatus;
+    /**
+     * Enum TaskCompletionStatus.
+     */
+    'Status'?: string;
     /**
      * Gets or sets the name.
      */
@@ -50,6 +50,4 @@ export interface TaskResult {
      */
     'LongErrorMessage'?: string | null;
 }
-
-
 

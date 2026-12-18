@@ -12,15 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlayMethod } from './play-method';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaybackOrder } from './playback-order';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { RepeatMode } from './repeat-mode';
 
 export interface PlayerStateInfo {
     /**
@@ -55,14 +46,21 @@ export interface PlayerStateInfo {
      * Gets or sets the now playing media version identifier.
      */
     'MediaSourceId'?: string | null;
-    'PlayMethod'?: PlayMethod;
-    'RepeatMode'?: RepeatMode;
-    'PlaybackOrder'?: PlaybackOrder;
+    /**
+     * The play method.
+     */
+    'PlayMethod'?: string | null;
+    /**
+     * The repeat mode of a play queue.
+     */
+    'RepeatMode'?: string;
+    /**
+     * Enum PlaybackOrder.
+     */
+    'PlaybackOrder'?: string;
     /**
      * Gets or sets the now playing live stream identifier.
      */
     'LiveStreamId'?: string | null;
 }
-
-
 

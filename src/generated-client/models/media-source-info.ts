@@ -14,39 +14,30 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { IsoType } from './iso-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { MediaAttachment } from './media-attachment';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaProtocol } from './media-protocol';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaSourceType } from './media-source-type';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { MediaStream } from './media-stream';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { MediaStreamProtocol } from './media-stream-protocol';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TransportStreamTimestamp } from './transport-stream-timestamp';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { Video3DFormat } from './video3-dformat';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { VideoType } from './video-type';
+import type { Null } from './null';
 
 export interface MediaSourceInfo {
-    'Protocol'?: MediaProtocol;
+    /**
+     * The protocol used to access a media source.
+     */
+    'Protocol'?: string;
     'Id'?: string | null;
     'Path'?: string | null;
     'EncoderPath'?: string | null;
-    'EncoderProtocol'?: MediaProtocol;
-    'Type'?: MediaSourceType;
+    /**
+     * The protocol used to access a media source.
+     */
+    'EncoderProtocol'?: string | null;
+    /**
+     * The type of a media source.
+     */
+    'Type'?: string;
     'Container'?: string | null;
     'Size'?: number | null;
     'Name'?: string | null;
@@ -72,24 +63,37 @@ export interface MediaSourceInfo {
     'BufferMs'?: number | null;
     'RequiresLooping'?: boolean;
     'SupportsProbing'?: boolean;
-    'VideoType'?: VideoType;
-    'IsoType'?: IsoType;
-    'Video3DFormat'?: Video3DFormat;
+    /**
+     * Enum VideoType.
+     */
+    'VideoType'?: string | null;
+    /**
+     * Enum IsoType.
+     */
+    'IsoType'?: string | null;
+    /**
+     * The 3D video layout format.
+     */
+    'Video3DFormat'?: string | null;
     'MediaStreams'?: Array<MediaStream> | null;
     'MediaAttachments'?: Array<MediaAttachment> | null;
     'Formats'?: Array<string> | null;
     'Bitrate'?: number | null;
     'FallbackMaxStreamingBitrate'?: number | null;
-    'Timestamp'?: TransportStreamTimestamp;
-    'RequiredHttpHeaders'?: { [key: string]: string | null; } | null;
+    /**
+     * The type of timestamps used in a transport stream.
+     */
+    'Timestamp'?: string | null;
+    'RequiredHttpHeaders'?: { [key: string]: string | null; };
     'TranscodingUrl'?: string | null;
-    'TranscodingSubProtocol'?: MediaStreamProtocol;
+    /**
+     * Media streaming protocol. Lowercase for backwards compatibility.
+     */
+    'TranscodingSubProtocol'?: string;
     'TranscodingContainer'?: string | null;
     'AnalyzeDurationMs'?: number | null;
     'DefaultAudioStreamIndex'?: number | null;
     'DefaultSubtitleStreamIndex'?: number | null;
     'HasSegments'?: boolean;
 }
-
-
 

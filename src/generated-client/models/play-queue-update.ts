@@ -14,22 +14,16 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { GroupRepeatMode } from './group-repeat-mode';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupShuffleMode } from './group-shuffle-mode';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlayQueueUpdateReason } from './play-queue-update-reason';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { SyncPlayQueueItem } from './sync-play-queue-item';
 
 /**
  * Class PlayQueueUpdate.
  */
 export interface PlayQueueUpdate {
-    'Reason'?: PlayQueueUpdateReason;
+    /**
+     * Enum PlayQueueUpdateReason.
+     */
+    'Reason'?: string;
     /**
      * Gets the UTC time of the last change to the playing queue.
      */
@@ -50,9 +44,13 @@ export interface PlayQueueUpdate {
      * Gets a value indicating whether the current item is playing.
      */
     'IsPlaying'?: boolean;
-    'ShuffleMode'?: GroupShuffleMode;
-    'RepeatMode'?: GroupRepeatMode;
+    /**
+     * Enum GroupShuffleMode.
+     */
+    'ShuffleMode'?: string;
+    /**
+     * Enum GroupRepeatMode.
+     */
+    'RepeatMode'?: string;
 }
-
-
 

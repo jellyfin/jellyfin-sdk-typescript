@@ -21,8 +21,6 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
 import type { RecommendationDto } from '../models';
 /**
  * MovieApi - axios parameter creator
@@ -34,13 +32,13 @@ export const MovieApiAxiosParamCreator = function (configuration?: Configuration
          * @summary Gets movie recommendations.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. The fields to return.
+         * @param {Array<string>} [fields] Optional. The fields to return.
          * @param {number} [categoryLimit] The max number of categories to return.
          * @param {number} [itemLimit] The max number of items to return per category.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getMovieRecommendations: async (userId?: string, parentId?: string, fields?: Array<ItemFields>, categoryLimit?: number, itemLimit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getMovieRecommendations: async (userId?: string, parentId?: string, fields?: Array<string>, categoryLimit?: number, itemLimit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Movies/Recommendations`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -101,13 +99,13 @@ export const MovieApiFp = function(configuration?: Configuration) {
          * @summary Gets movie recommendations.
          * @param {string} [userId] Optional. Filter by user id, and attach user data.
          * @param {string} [parentId] Specify this to localize the search to a specific item or folder. Omit to use the root.
-         * @param {Array<ItemFields>} [fields] Optional. The fields to return.
+         * @param {Array<string>} [fields] Optional. The fields to return.
          * @param {number} [categoryLimit] The max number of categories to return.
          * @param {number} [itemLimit] The max number of items to return per category.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getMovieRecommendations(userId?: string, parentId?: string, fields?: Array<ItemFields>, categoryLimit?: number, itemLimit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RecommendationDto>>> {
+        async getMovieRecommendations(userId?: string, parentId?: string, fields?: Array<string>, categoryLimit?: number, itemLimit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RecommendationDto>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getMovieRecommendations(userId, parentId, fields, categoryLimit, itemLimit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['MovieApi.getMovieRecommendations']?.[localVarOperationServerIndex]?.url;
@@ -152,7 +150,7 @@ export interface MovieApiGetMovieRecommendationsRequest {
     /**
      * Optional. The fields to return.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * The max number of categories to return.

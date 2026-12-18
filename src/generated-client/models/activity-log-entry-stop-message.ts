@@ -12,16 +12,14 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Activity log entry stop message.
  */
 export interface ActivityLogEntryStopMessage {
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

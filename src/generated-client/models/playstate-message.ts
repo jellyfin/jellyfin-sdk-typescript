@@ -15,21 +15,22 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { PlaystateRequest } from './playstate-request';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Playstate message.
  */
 export interface PlaystateMessage {
-    'Data'?: PlaystateRequest;
+    /**
+     * A request to change the playstate of a session.
+     */
+    'Data'?: PlaystateRequest | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

@@ -15,9 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { GroupInfoDto } from './group-info-dto';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupUpdateType } from './group-update-type';
 
 export interface SyncPlayGroupJoinedUpdate {
     /**
@@ -25,8 +22,9 @@ export interface SyncPlayGroupJoinedUpdate {
      */
     'GroupId'?: string;
     'Data'?: GroupInfoDto;
-    'Type'?: GroupUpdateType;
+    /**
+     * Enum GroupUpdateType.
+     */
+    'Type'?: string;
 }
-
-
 

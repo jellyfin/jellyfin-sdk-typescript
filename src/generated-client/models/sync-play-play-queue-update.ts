@@ -14,9 +14,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { GroupUpdateType } from './group-update-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { PlayQueueUpdate } from './play-queue-update';
 
 export interface SyncPlayPlayQueueUpdate {
@@ -24,9 +21,13 @@ export interface SyncPlayPlayQueueUpdate {
      * Gets the group identifier.
      */
     'GroupId'?: string;
+    /**
+     * Class PlayQueueUpdate.
+     */
     'Data'?: PlayQueueUpdate;
-    'Type'?: GroupUpdateType;
+    /**
+     * Enum GroupUpdateType.
+     */
+    'Type'?: string;
 }
-
-
 

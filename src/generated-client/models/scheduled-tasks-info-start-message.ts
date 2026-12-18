@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Scheduled tasks info start message. Data is the timing data encoded as \"$initialDelay,$interval\" in ms.
@@ -24,8 +21,9 @@ export interface ScheduledTasksInfoStartMessage {
      * Gets or sets the data.
      */
     'Data'?: string | null;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

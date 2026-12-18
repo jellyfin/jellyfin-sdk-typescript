@@ -12,19 +12,11 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ProfileConditionType } from './profile-condition-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ProfileConditionValue } from './profile-condition-value';
 
 export interface ProfileCondition {
-    'Condition'?: ProfileConditionType;
-    'Property'?: ProfileConditionValue;
+    'Condition'?: string | null;
+    'Property'?: string | null;
     'Value'?: string | null;
     'IsRequired'?: boolean;
 }
-
-
 

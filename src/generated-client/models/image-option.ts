@@ -12,12 +12,12 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ImageType } from './image-type';
 
 export interface ImageOption {
-    'Type'?: ImageType;
+    /**
+     * Enum ImageType.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the limit.
      */
@@ -27,6 +27,4 @@ export interface ImageOption {
      */
     'MinWidth'?: number;
 }
-
-
 

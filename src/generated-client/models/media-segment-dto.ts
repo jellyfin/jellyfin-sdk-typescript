@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaSegmentType } from './media-segment-type';
 
 /**
  * Api model for MediaSegment\'s.
@@ -28,7 +25,10 @@ export interface MediaSegmentDto {
      * Gets or sets the id of the associated item.
      */
     'ItemId'?: string;
-    'Type'?: MediaSegmentType;
+    /**
+     * Defines the types of content an individual Jellyfin.Database.Implementations.Entities.MediaSegment represents.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the start of the segment.
      */
@@ -38,6 +38,4 @@ export interface MediaSegmentDto {
      */
     'EndTicks'?: number;
 }
-
-
 

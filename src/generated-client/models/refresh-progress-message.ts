@@ -14,7 +14,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { SessionMessageType } from './session-message-type';
+import type { Null } from './null';
 
 /**
  * Refresh progress message.
@@ -23,13 +23,14 @@ export interface RefreshProgressMessage {
     /**
      * Gets or sets the data.
      */
-    'Data'?: { [key: string]: string | null; } | null;
+    'Data'?: { [key: string]: string | null; };
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

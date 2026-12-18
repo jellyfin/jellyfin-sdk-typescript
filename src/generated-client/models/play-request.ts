@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlayCommand } from './play-command';
 
 /**
  * Class PlayRequest.
@@ -28,7 +25,10 @@ export interface PlayRequest {
      * Gets or sets the start position ticks that the first item should be played at.
      */
     'StartPositionTicks'?: number | null;
-    'PlayCommand'?: PlayCommand;
+    /**
+     * Enum PlayCommand.
+     */
+    'PlayCommand'?: string;
     /**
      * Gets or sets the controlling user identifier.
      */
@@ -38,6 +38,4 @@ export interface PlayRequest {
     'MediaSourceId'?: string | null;
     'StartIndex'?: number | null;
 }
-
-
 

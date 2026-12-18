@@ -15,12 +15,6 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { DeviceProfile } from './device-profile';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GeneralCommandType } from './general-command-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MediaType } from './media-type';
 
 /**
  * Client capabilities dto.
@@ -29,11 +23,11 @@ export interface ClientCapabilitiesDto {
     /**
      * Gets or sets the list of playable media types.
      */
-    'PlayableMediaTypes'?: Array<MediaType>;
+    'PlayableMediaTypes'?: Array<string>;
     /**
      * Gets or sets the list of supported commands.
      */
-    'SupportedCommands'?: Array<GeneralCommandType>;
+    'SupportedCommands'?: Array<string>;
     /**
      * Gets or sets a value indicating whether session supports media control.
      */
@@ -42,7 +36,10 @@ export interface ClientCapabilitiesDto {
      * Gets or sets a value indicating whether session supports a persistent identifier.
      */
     'SupportsPersistentIdentifier'?: boolean;
-    'DeviceProfile'?: DeviceProfile;
+    /**
+     * A MediaBrowser.Model.Dlna.DeviceProfile represents a set of metadata which determines which content a certain device is able to play.   Specifically, it defines the supported <see cref=\"P:MediaBrowser.Model.Dlna.DeviceProfile.ContainerProfiles\">containers</see> and <see cref=\"P:MediaBrowser.Model.Dlna.DeviceProfile.CodecProfiles\">codecs</see> (video and/or audio, including codec profiles and levels) the device is able to direct play (without transcoding or remuxing), as well as which <see cref=\"P:MediaBrowser.Model.Dlna.DeviceProfile.TranscodingProfiles\">containers/codecs to transcode to</see> in case it isn\'t.
+     */
+    'DeviceProfile'?: DeviceProfile | null;
     /**
      * Gets or sets the app store url.
      */

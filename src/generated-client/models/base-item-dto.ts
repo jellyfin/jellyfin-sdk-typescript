@@ -14,40 +14,13 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { BaseItemDtoImageBlurHashes } from './base-item-dto-image-blur-hashes';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { BaseItemKind } from './base-item-kind';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { BaseItemPerson } from './base-item-person';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ChannelType } from './channel-type';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { ChapterInfo } from './chapter-info';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { CollectionType } from './collection-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DayOfWeek } from './day-of-week';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { ExternalUrl } from './external-url';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ExtraType } from './extra-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ImageOrientation } from './image-orientation';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { IsoType } from './iso-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { LocationType } from './location-type';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { MediaSourceInfo } from './media-source-info';
@@ -56,34 +29,16 @@ import type { MediaSourceInfo } from './media-source-info';
 import type { MediaStream } from './media-stream';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { MediaType } from './media-type';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { MediaUrl } from './media-url';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { MetadataField } from './metadata-field';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { NameGuidPair } from './name-guid-pair';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { PlayAccess } from './play-access';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ProgramAudio } from './program-audio';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TrickplayInfoDto } from './trickplay-info-dto';
+import type { Null } from './null';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { UserItemDataDto } from './user-item-data-dto';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { Video3DFormat } from './video3-dformat';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { VideoType } from './video-type';
 
 /**
  * This is strictly used as a data transfer object from the api layer. This holds information about a BaseItem in a format that is convenient for the client.
@@ -119,7 +74,10 @@ export interface BaseItemDto {
      */
     'DateCreated'?: string | null;
     'DateLastMediaAdded'?: string | null;
-    'ExtraType'?: ExtraType;
+    /**
+     * The type of extra media associated with an item.
+     */
+    'ExtraType'?: string | null;
     'AirsBeforeSeasonNumber'?: number | null;
     'AirsAfterSeasonNumber'?: number | null;
     'AirsBeforeEpisodeNumber'?: number | null;
@@ -135,7 +93,10 @@ export interface BaseItemDto {
      */
     'SortName'?: string | null;
     'ForcedSortName'?: string | null;
-    'Video3DFormat'?: Video3DFormat;
+    /**
+     * The 3D video layout format.
+     */
+    'Video3DFormat'?: string | null;
     /**
      * Gets or sets the premiere date.
      */
@@ -195,7 +156,10 @@ export interface BaseItemDto {
      * Gets or sets the run time ticks.
      */
     'RunTimeTicks'?: number | null;
-    'PlayAccess'?: PlayAccess;
+    /**
+     * The play access of an item.
+     */
+    'PlayAccess'?: string | null;
     /**
      * Gets or sets the aspect ratio.
      */
@@ -232,7 +196,7 @@ export interface BaseItemDto {
     /**
      * Gets or sets the provider ids.
      */
-    'ProviderIds'?: { [key: string]: string | null; } | null;
+    'ProviderIds'?: { [key: string]: string | null; };
     /**
      * Gets or sets a value indicating whether this instance is HD.
      */
@@ -245,7 +209,10 @@ export interface BaseItemDto {
      * Gets or sets the parent id.
      */
     'ParentId'?: string | null;
-    'Type'?: BaseItemKind;
+    /**
+     * The base item kind.
+     */
+    'Type'?: string;
     /**
      * Gets or sets the people.
      */
@@ -271,7 +238,10 @@ export interface BaseItemDto {
      * Gets or sets the local trailer count.
      */
     'LocalTrailerCount'?: number | null;
-    'UserData'?: UserItemDataDto;
+    /**
+     * Class UserItemDataDto.
+     */
+    'UserData'?: UserItemDataDto | null;
     /**
      * Gets or sets the recursive item count.
      */
@@ -311,7 +281,7 @@ export interface BaseItemDto {
     /**
      * Gets or sets the air days.
      */
-    'AirDays'?: Array<DayOfWeek> | null;
+    'AirDays'?: Array<string> | null;
     /**
      * Gets or sets the tags.
      */
@@ -332,7 +302,10 @@ export interface BaseItemDto {
      * Gets or sets the album.
      */
     'Album'?: string | null;
-    'CollectionType'?: CollectionType;
+    /**
+     * Collection type.
+     */
+    'CollectionType'?: string | null;
     /**
      * Gets or sets the display order.
      */
@@ -365,7 +338,10 @@ export interface BaseItemDto {
      * Gets or sets the media streams.
      */
     'MediaStreams'?: Array<MediaStream> | null;
-    'VideoType'?: VideoType;
+    /**
+     * Enum VideoType.
+     */
+    'VideoType'?: string | null;
     /**
      * Gets or sets the part count.
      */
@@ -374,7 +350,7 @@ export interface BaseItemDto {
     /**
      * Gets or sets the image tags.
      */
-    'ImageTags'?: { [key: string]: string | null; } | null;
+    'ImageTags'?: { [key: string]: string | null; };
     /**
      * Gets or sets the backdrop image tags.
      */
@@ -399,7 +375,10 @@ export interface BaseItemDto {
      * Gets or sets the series thumb image tag.
      */
     'SeriesThumbImageTag'?: string | null;
-    'ImageBlurHashes'?: BaseItemDtoImageBlurHashes | null;
+    /**
+     * Gets or sets the blurhashes for the image tags. Maps image type to dictionary mapping image tag to blurhash value.
+     */
+    'ImageBlurHashes'?: Null;
     /**
      * Gets or sets the series studio.
      */
@@ -427,10 +406,19 @@ export interface BaseItemDto {
     /**
      * Gets or sets the trickplay manifest.
      */
-    'Trickplay'?: { [key: string]: { [key: string]: TrickplayInfoDto; } | null; } | null;
-    'LocationType'?: LocationType;
-    'IsoType'?: IsoType;
-    'MediaType'?: MediaType;
+    'Trickplay'?: { [key: string]: { [key: string]: TrickplayInfoDto; }; };
+    /**
+     * Enum LocationType.
+     */
+    'LocationType'?: string | null;
+    /**
+     * Enum IsoType.
+     */
+    'IsoType'?: string | null;
+    /**
+     * Media types.
+     */
+    'MediaType'?: string;
     /**
      * Gets or sets the end date.
      */
@@ -438,7 +426,7 @@ export interface BaseItemDto {
     /**
      * Gets or sets the locked fields.
      */
-    'LockedFields'?: Array<MetadataField> | null;
+    'LockedFields'?: Array<string> | null;
     /**
      * Gets or sets the trailer count.
      */
@@ -480,7 +468,7 @@ export interface BaseItemDto {
     'Software'?: string | null;
     'ExposureTime'?: number | null;
     'FocalLength'?: number | null;
-    'ImageOrientation'?: ImageOrientation;
+    'ImageOrientation'?: string | null;
     'Aperture'?: number | null;
     'ShutterSpeed'?: number | null;
     'Latitude'?: number | null;
@@ -515,8 +503,15 @@ export interface BaseItemDto {
      * Gets or sets the episode title.
      */
     'EpisodeTitle'?: string | null;
-    'ChannelType'?: ChannelType;
-    'Audio'?: ProgramAudio;
+    /**
+     * Enum ChannelType.
+     */
+    'ChannelType'?: string | null;
+    /**
+     * Gets or sets the number of streams currently open on the channel, including playback and active recordings.
+     */
+    'ActiveStreamCount'?: number | null;
+    'Audio'?: string | null;
     /**
      * Gets or sets a value indicating whether this instance is movie.
      */
@@ -557,9 +552,7 @@ export interface BaseItemDto {
      * Gets or sets the gain required for audio normalization. This field is inherited from music album normalization gain.
      */
     'AlbumNormalizationGain'?: number | null;
-    'CurrentProgram'?: BaseItemDto;
+    'CurrentProgram'?: BaseItemDto | null;
     'OriginalLanguage'?: string | null;
 }
-
-
 

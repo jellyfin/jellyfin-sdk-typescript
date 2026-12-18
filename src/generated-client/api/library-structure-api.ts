@@ -23,8 +23,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AddVirtualFolderDto } from '../models';
 // @ts-ignore
-import type { CollectionTypeOptions } from '../models';
-// @ts-ignore
 import type { MediaPathDto } from '../models';
 // @ts-ignore
 import type { ProblemDetails } from '../models';
@@ -86,14 +84,14 @@ export const LibraryStructureApiAxiosParamCreator = function (configuration?: Co
          * 
          * @summary Adds a virtual folder.
          * @param {string} [name] The name of the virtual folder.
-         * @param {CollectionTypeOptions} [collectionType] The type of the collection.
+         * @param {string} [collectionType] The type of the collection.
          * @param {Array<string>} [paths] The paths of the virtual folder.
          * @param {boolean} [refreshLibrary] Whether to refresh the library.
          * @param {AddVirtualFolderDto} [addVirtualFolderDto] The library options.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        addVirtualFolder: async (name?: string, collectionType?: CollectionTypeOptions, paths?: Array<string>, refreshLibrary?: boolean, addVirtualFolderDto?: AddVirtualFolderDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        addVirtualFolder: async (name?: string, collectionType?: string, paths?: Array<string>, refreshLibrary?: boolean, addVirtualFolderDto?: AddVirtualFolderDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Library/VirtualFolders`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -411,14 +409,14 @@ export const LibraryStructureApiFp = function(configuration?: Configuration) {
          * 
          * @summary Adds a virtual folder.
          * @param {string} [name] The name of the virtual folder.
-         * @param {CollectionTypeOptions} [collectionType] The type of the collection.
+         * @param {string} [collectionType] The type of the collection.
          * @param {Array<string>} [paths] The paths of the virtual folder.
          * @param {boolean} [refreshLibrary] Whether to refresh the library.
          * @param {AddVirtualFolderDto} [addVirtualFolderDto] The library options.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async addVirtualFolder(name?: string, collectionType?: CollectionTypeOptions, paths?: Array<string>, refreshLibrary?: boolean, addVirtualFolderDto?: AddVirtualFolderDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async addVirtualFolder(name?: string, collectionType?: string, paths?: Array<string>, refreshLibrary?: boolean, addVirtualFolderDto?: AddVirtualFolderDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.addVirtualFolder(name, collectionType, paths, refreshLibrary, addVirtualFolderDto, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LibraryStructureApi.addVirtualFolder']?.[localVarOperationServerIndex]?.url;
@@ -624,7 +622,7 @@ export interface LibraryStructureApiAddVirtualFolderRequest {
     /**
      * The type of the collection.
      */
-    readonly collectionType?: CollectionTypeOptions
+    readonly collectionType?: string
 
     /**
      * The paths of the virtual folder.

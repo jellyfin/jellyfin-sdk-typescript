@@ -12,16 +12,14 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupShuffleMode } from './group-shuffle-mode';
 
 /**
  * Class SetShuffleModeRequestDto.
  */
 export interface SetShuffleModeRequestDto {
-    'Mode'?: GroupShuffleMode;
+    /**
+     * Enum GroupShuffleMode.
+     */
+    'Mode'?: string;
 }
-
-
 

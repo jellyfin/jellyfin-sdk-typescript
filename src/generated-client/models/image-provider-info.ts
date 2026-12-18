@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ImageType } from './image-type';
 
 /**
  * Class ImageProviderInfo.
@@ -27,6 +24,6 @@ export interface ImageProviderInfo {
     /**
      * Gets the supported image types.
      */
-    'SupportedImages'?: Array<ImageType>;
+    'SupportedImages'?: Array<string>;
 }
 

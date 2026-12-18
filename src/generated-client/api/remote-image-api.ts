@@ -23,8 +23,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { ImageProviderInfo } from '../models';
 // @ts-ignore
-import type { ImageType } from '../models';
-// @ts-ignore
 import type { ProblemDetails } from '../models';
 // @ts-ignore
 import type { RemoteImageResult } from '../models';
@@ -37,12 +35,12 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
          * 
          * @summary Downloads a remote image for an item.
          * @param {string} itemId Item Id.
-         * @param {ImageType} type The image type.
+         * @param {string} type The image type.
          * @param {string} [imageUrl] The image url.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        downloadRemoteImage: async (itemId: string, type: ImageType, imageUrl?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        downloadRemoteImage: async (itemId: string, type: string, imageUrl?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('downloadRemoteImage', 'itemId', itemId)
             // verify required parameter 'type' is not null or undefined
@@ -123,7 +121,7 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
          * 
          * @summary Gets available remote images for an item.
          * @param {string} itemId Item Id.
-         * @param {ImageType} [type] The image type.
+         * @param {string} [type] The image type.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [providerName] Optional. The image provider to use.
@@ -131,7 +129,7 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getRemoteImages: async (itemId: string, type?: ImageType, startIndex?: number, limit?: number, providerName?: string, includeAllLanguages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getRemoteImages: async (itemId: string, type?: string, startIndex?: number, limit?: number, providerName?: string, includeAllLanguages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getRemoteImages', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/RemoteImages`
@@ -194,12 +192,12 @@ export const RemoteImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Downloads a remote image for an item.
          * @param {string} itemId Item Id.
-         * @param {ImageType} type The image type.
+         * @param {string} type The image type.
          * @param {string} [imageUrl] The image url.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async downloadRemoteImage(itemId: string, type: ImageType, imageUrl?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async downloadRemoteImage(itemId: string, type: string, imageUrl?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.downloadRemoteImage(itemId, type, imageUrl, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RemoteImageApi.downloadRemoteImage']?.[localVarOperationServerIndex]?.url;
@@ -222,7 +220,7 @@ export const RemoteImageApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets available remote images for an item.
          * @param {string} itemId Item Id.
-         * @param {ImageType} [type] The image type.
+         * @param {string} [type] The image type.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
          * @param {string} [providerName] Optional. The image provider to use.
@@ -230,7 +228,7 @@ export const RemoteImageApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getRemoteImages(itemId: string, type?: ImageType, startIndex?: number, limit?: number, providerName?: string, includeAllLanguages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RemoteImageResult>> {
+        async getRemoteImages(itemId: string, type?: string, startIndex?: number, limit?: number, providerName?: string, includeAllLanguages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<RemoteImageResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getRemoteImages(itemId, type, startIndex, limit, providerName, includeAllLanguages, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['RemoteImageApi.getRemoteImages']?.[localVarOperationServerIndex]?.url;
@@ -290,7 +288,7 @@ export interface RemoteImageApiDownloadRemoteImageRequest {
     /**
      * The image type.
      */
-    readonly type: ImageType
+    readonly type: string
 
     /**
      * The image url.
@@ -320,7 +318,7 @@ export interface RemoteImageApiGetRemoteImagesRequest {
     /**
      * The image type.
      */
-    readonly type?: ImageType
+    readonly type?: string
 
     /**
      * Optional. The record index to start at. All items with a lower index will be dropped from the results.

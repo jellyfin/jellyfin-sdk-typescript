@@ -12,35 +12,11 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DeinterlaceMethod } from './deinterlace-method';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { DownMixStereoAlgorithms } from './down-mix-stereo-algorithms';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { EncoderPreset } from './encoder-preset';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { HardwareAccelerationType } from './hardware-acceleration-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { HlsAudioSeekStrategy } from './hls-audio-seek-strategy';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TonemappingAlgorithm } from './tonemapping-algorithm';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TonemappingMode } from './tonemapping-mode';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TonemappingRange } from './tonemapping-range';
 
 /**
- * Class EncodingOptions.
+ * The encoding options DTO for API use.
  */
-export interface EncodingOptions {
+export interface EncodingOptionsDto {
     /**
      * Gets or sets the thread count used for encoding.
      */
@@ -65,7 +41,10 @@ export interface EncodingOptions {
      * Gets or sets the audio boost applied when downmixing audio.
      */
     'DownMixAudioBoost'?: number;
-    'DownMixStereoAlgorithm'?: DownMixStereoAlgorithms;
+    /**
+     * An enum representing an algorithm to downmix surround sound to stereo.
+     */
+    'DownMixStereoAlgorithm'?: string;
     /**
      * Gets or sets the maximum size of the muxing queue.
      */
@@ -86,7 +65,10 @@ export interface EncodingOptions {
      * Gets or sets seconds for which segments should be kept before being deleted.
      */
     'SegmentKeepSeconds'?: number;
-    'HardwareAccelerationType'?: HardwareAccelerationType;
+    /**
+     * Enum containing hardware acceleration types.
+     */
+    'HardwareAccelerationType'?: string;
     /**
      * Gets or sets the FFmpeg path as set by the user via the UI.
      */
@@ -115,9 +97,18 @@ export interface EncodingOptions {
      * Gets or sets a value indicating whether videotoolbox tonemapping is enabled.
      */
     'EnableVideoToolboxTonemapping'?: boolean;
-    'TonemappingAlgorithm'?: TonemappingAlgorithm;
-    'TonemappingMode'?: TonemappingMode;
-    'TonemappingRange'?: TonemappingRange;
+    /**
+     * Enum containing tonemapping algorithms.
+     */
+    'TonemappingAlgorithm'?: string;
+    /**
+     * Enum containing tonemapping modes.
+     */
+    'TonemappingMode'?: string;
+    /**
+     * Enum containing tonemapping ranges.
+     */
+    'TonemappingRange'?: string;
     /**
      * Gets or sets the tone-mapping desaturation.
      */
@@ -146,12 +137,18 @@ export interface EncodingOptions {
      * Gets or sets the H265 CRF.
      */
     'H265Crf'?: number;
-    'EncoderPreset'?: EncoderPreset;
+    /**
+     * Enum containing encoder presets.
+     */
+    'EncoderPreset'?: string;
     /**
      * Gets or sets a value indicating whether the framerate is doubled when deinterlacing.
      */
     'DeinterlaceDoubleRate'?: boolean;
-    'DeinterlaceMethod'?: DeinterlaceMethod;
+    /**
+     * Enum containing deinterlace methods.
+     */
+    'DeinterlaceMethod'?: string;
     /**
      * Gets or sets a value indicating whether 10bit HEVC decoding is enabled.
      */
@@ -212,8 +209,9 @@ export interface EncodingOptions {
      * Gets or sets the file extensions on-demand metadata based keyframe extraction is enabled for.
      */
     'AllowOnDemandMetadataBasedKeyframeExtractionForExtensions'?: Array<string> | null;
-    'HlsAudioSeekStrategy'?: HlsAudioSeekStrategy;
+    /**
+     * An enum representing the options to seek the input audio stream when transcoding HLS segments.
+     */
+    'HlsAudioSeekStrategy'?: string;
 }
-
-
 

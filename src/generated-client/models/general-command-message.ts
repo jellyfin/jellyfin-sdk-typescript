@@ -15,21 +15,19 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { GeneralCommand } from './general-command';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * General command websocket message.
  */
 export interface GeneralCommandMessage {
-    'Data'?: GeneralCommand;
+    'Data'?: GeneralCommand | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

@@ -22,10 +22,6 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
 import type { BaseItemDtoQueryResult } from '../models';
-// @ts-ignore
-import type { BaseItemKind } from '../models';
-// @ts-ignore
-import type { MediaType } from '../models';
 /**
  * SuggestionApi - axios parameter creator
  */
@@ -35,15 +31,15 @@ export const SuggestionApiAxiosParamCreator = function (configuration?: Configur
          * 
          * @summary Gets suggestions.
          * @param {string} [userId] The user id.
-         * @param {Array<MediaType>} [mediaType] The media types.
-         * @param {Array<BaseItemKind>} [type] The type.
+         * @param {Array<string>} [mediaType] The media types.
+         * @param {Array<string>} [type] The type.
          * @param {number} [startIndex] Optional. The start index.
          * @param {number} [limit] Optional. The limit.
          * @param {boolean} [enableTotalRecordCount] Whether to enable the total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSuggestions: async (userId?: string, mediaType?: Array<MediaType>, type?: Array<BaseItemKind>, startIndex?: number, limit?: number, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSuggestions: async (userId?: string, mediaType?: Array<string>, type?: Array<string>, startIndex?: number, limit?: number, enableTotalRecordCount?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Items/Suggestions`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -107,15 +103,15 @@ export const SuggestionApiFp = function(configuration?: Configuration) {
          * 
          * @summary Gets suggestions.
          * @param {string} [userId] The user id.
-         * @param {Array<MediaType>} [mediaType] The media types.
-         * @param {Array<BaseItemKind>} [type] The type.
+         * @param {Array<string>} [mediaType] The media types.
+         * @param {Array<string>} [type] The type.
          * @param {number} [startIndex] Optional. The start index.
          * @param {number} [limit] Optional. The limit.
          * @param {boolean} [enableTotalRecordCount] Whether to enable the total record count.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSuggestions(userId?: string, mediaType?: Array<MediaType>, type?: Array<BaseItemKind>, startIndex?: number, limit?: number, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getSuggestions(userId?: string, mediaType?: Array<string>, type?: Array<string>, startIndex?: number, limit?: number, enableTotalRecordCount?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSuggestions(userId, mediaType, type, startIndex, limit, enableTotalRecordCount, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SuggestionApi.getSuggestions']?.[localVarOperationServerIndex]?.url;
@@ -155,12 +151,12 @@ export interface SuggestionApiGetSuggestionsRequest {
     /**
      * The media types.
      */
-    readonly mediaType?: Array<MediaType>
+    readonly mediaType?: Array<string>
 
     /**
      * The type.
      */
-    readonly type?: Array<BaseItemKind>
+    readonly type?: Array<string>
 
     /**
      * Optional. The start index.

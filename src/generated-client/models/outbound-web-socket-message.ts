@@ -14,94 +14,10 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { ActivityLogEntryMessage } from './activity-log-entry-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ForceKeepAliveMessage } from './force-keep-alive-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GeneralCommandMessage } from './general-command-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { GroupUpdate } from './group-update';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { LibraryChangedMessage } from './library-changed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { OutboundKeepAliveMessage } from './outbound-keep-alive-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlayMessage } from './play-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PlaystateMessage } from './playstate-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallationCancelledMessage } from './plugin-installation-cancelled-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallationCompletedMessage } from './plugin-installation-completed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallationFailedMessage } from './plugin-installation-failed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginInstallingMessage } from './plugin-installing-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { PluginUninstalledMessage } from './plugin-uninstalled-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { RefreshProgressMessage } from './refresh-progress-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { RestartRequiredMessage } from './restart-required-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScheduledTaskEndedMessage } from './scheduled-task-ended-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ScheduledTasksInfoMessage } from './scheduled-tasks-info-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SeriesTimerCancelledMessage } from './series-timer-cancelled-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SeriesTimerCreatedMessage } from './series-timer-created-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ServerRestartingMessage } from './server-restarting-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ServerShuttingDownMessage } from './server-shutting-down-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionsMessage } from './sessions-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SyncPlayCommandMessage } from './sync-play-command-message';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { SyncPlayGroupUpdateMessage } from './sync-play-group-update-message';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { TimerCancelledMessage } from './timer-cancelled-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { TimerCreatedMessage } from './timer-created-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { UserDataChangedMessage } from './user-data-changed-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { UserDeletedMessage } from './user-deleted-message';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { UserUpdatedMessage } from './user-updated-message';
+import type { UserDto } from './user-dto';
 
 /**
  * @type OutboundWebSocketMessage

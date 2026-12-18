@@ -12,15 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ChannelItemSortField } from './channel-item-sort-field';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ChannelMediaContentType } from './channel-media-content-type';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { ChannelMediaType } from './channel-media-type';
 
 export interface ChannelFeatures {
     /**
@@ -38,11 +29,11 @@ export interface ChannelFeatures {
     /**
      * Gets or sets the media types.
      */
-    'MediaTypes'?: Array<ChannelMediaType>;
+    'MediaTypes'?: Array<string>;
     /**
      * Gets or sets the content types.
      */
-    'ContentTypes'?: Array<ChannelMediaContentType>;
+    'ContentTypes'?: Array<string>;
     /**
      * Gets or sets the maximum number of records the channel allows retrieving at a time.
      */
@@ -54,7 +45,7 @@ export interface ChannelFeatures {
     /**
      * Gets or sets the default sort orders.
      */
-    'DefaultSortFields'?: Array<ChannelItemSortField>;
+    'DefaultSortFields'?: Array<string>;
     /**
      * Gets or sets a value indicating whether a sort ascending/descending toggle is supported.
      */

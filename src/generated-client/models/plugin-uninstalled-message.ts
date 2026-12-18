@@ -15,21 +15,19 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { PluginInfo } from './plugin-info';
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SessionMessageType } from './session-message-type';
 
 /**
  * Plugin uninstalled message.
  */
 export interface PluginUninstalledMessage {
-    'Data'?: PluginInfo;
+    'Data'?: PluginInfo | null;
     /**
      * Gets or sets the message id.
      */
     'MessageId'?: string;
-    'MessageType'?: SessionMessageType;
+    /**
+     * The different kinds of messages that are used in the WebSocket api.
+     */
+    'MessageType'?: string | null;
 }
-
-
 

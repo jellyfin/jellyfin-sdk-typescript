@@ -24,14 +24,6 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 import type { BaseItemDtoQueryResult } from '../models';
 // @ts-ignore
 import type { ChannelFeatures } from '../models';
-// @ts-ignore
-import type { ItemFields } from '../models';
-// @ts-ignore
-import type { ItemFilter } from '../models';
-// @ts-ignore
-import type { ItemSortBy } from '../models';
-// @ts-ignore
-import type { SortOrder } from '../models';
 /**
  * ChannelApi - axios parameter creator
  */
@@ -115,14 +107,14 @@ export const ChannelApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [userId] Optional. User Id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending,Descending.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending,Descending.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getChannelItems: async (channelId: string, folderId?: string, userId?: string, startIndex?: number, limit?: number, sortOrder?: Array<SortOrder>, filters?: Array<ItemFilter>, sortBy?: Array<ItemSortBy>, fields?: Array<ItemFields>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getChannelItems: async (channelId: string, folderId?: string, userId?: string, startIndex?: number, limit?: number, sortOrder?: Array<string>, filters?: Array<string>, sortBy?: Array<string>, fields?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'channelId' is not null or undefined
             assertParamExists('getChannelItems', 'channelId', channelId)
             const localVarPath = `/Channels/{channelId}/Items`
@@ -253,13 +245,13 @@ export const ChannelApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [userId] Optional. User Id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {Array<string>} [channelIds] Optional. Specify one or more channel id\&#39;s, comma delimited.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLatestChannelItems: async (userId?: string, startIndex?: number, limit?: number, filters?: Array<ItemFilter>, fields?: Array<ItemFields>, channelIds?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLatestChannelItems: async (userId?: string, startIndex?: number, limit?: number, filters?: Array<string>, fields?: Array<string>, channelIds?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Channels/Items/Latest`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -352,14 +344,14 @@ export const ChannelApiFp = function(configuration?: Configuration) {
          * @param {string} [userId] Optional. User Id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<SortOrder>} [sortOrder] Optional. Sort Order - Ascending,Descending.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
-         * @param {Array<ItemSortBy>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [sortOrder] Optional. Sort Order - Ascending,Descending.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [sortBy] Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getChannelItems(channelId: string, folderId?: string, userId?: string, startIndex?: number, limit?: number, sortOrder?: Array<SortOrder>, filters?: Array<ItemFilter>, sortBy?: Array<ItemSortBy>, fields?: Array<ItemFields>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getChannelItems(channelId: string, folderId?: string, userId?: string, startIndex?: number, limit?: number, sortOrder?: Array<string>, filters?: Array<string>, sortBy?: Array<string>, fields?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getChannelItems(channelId, folderId, userId, startIndex, limit, sortOrder, filters, sortBy, fields, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ChannelApi.getChannelItems']?.[localVarOperationServerIndex]?.url;
@@ -389,13 +381,13 @@ export const ChannelApiFp = function(configuration?: Configuration) {
          * @param {string} [userId] Optional. User Id.
          * @param {number} [startIndex] Optional. The record index to start at. All items with a lower index will be dropped from the results.
          * @param {number} [limit] Optional. The maximum number of records to return.
-         * @param {Array<ItemFilter>} [filters] Optional. Specify additional filters to apply.
-         * @param {Array<ItemFields>} [fields] Optional. Specify additional fields of information to return in the output.
+         * @param {Array<string>} [filters] Optional. Specify additional filters to apply.
+         * @param {Array<string>} [fields] Optional. Specify additional fields of information to return in the output.
          * @param {Array<string>} [channelIds] Optional. Specify one or more channel id\&#39;s, comma delimited.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLatestChannelItems(userId?: string, startIndex?: number, limit?: number, filters?: Array<ItemFilter>, fields?: Array<ItemFields>, channelIds?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+        async getLatestChannelItems(userId?: string, startIndex?: number, limit?: number, filters?: Array<string>, fields?: Array<string>, channelIds?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLatestChannelItems(userId, startIndex, limit, filters, fields, channelIds, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ChannelApi.getLatestChannelItems']?.[localVarOperationServerIndex]?.url;
@@ -504,22 +496,22 @@ export interface ChannelApiGetChannelItemsRequest {
     /**
      * Optional. Sort Order - Ascending,Descending.
      */
-    readonly sortOrder?: Array<SortOrder>
+    readonly sortOrder?: Array<string>
 
     /**
      * Optional. Specify additional filters to apply.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional. Specify one or more sort orders, comma delimited. Options: Album, AlbumArtist, Artist, Budget, CommunityRating, CriticRating, DateCreated, DatePlayed, PlayCount, PremiereDate, ProductionYear, SortName, Random, Revenue, Runtime.
      */
-    readonly sortBy?: Array<ItemSortBy>
+    readonly sortBy?: Array<string>
 
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 }
 
 /**
@@ -579,12 +571,12 @@ export interface ChannelApiGetLatestChannelItemsRequest {
     /**
      * Optional. Specify additional filters to apply.
      */
-    readonly filters?: Array<ItemFilter>
+    readonly filters?: Array<string>
 
     /**
      * Optional. Specify additional fields of information to return in the output.
      */
-    readonly fields?: Array<ItemFields>
+    readonly fields?: Array<string>
 
     /**
      * Optional. Specify one or more channel id\&#39;s, comma delimited.

@@ -12,9 +12,6 @@
  */
 
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { SubtitlePlaybackMode } from './subtitle-playback-mode';
 
 /**
  * Class UserConfiguration.
@@ -34,7 +31,10 @@ export interface UserConfiguration {
     'SubtitleLanguagePreference'?: string | null;
     'DisplayMissingEpisodes'?: boolean;
     'GroupedFolders'?: Array<string>;
-    'SubtitleMode'?: SubtitlePlaybackMode;
+    /**
+     * An enum representing a subtitle playback mode.
+     */
+    'SubtitleMode'?: string;
     'DisplayCollectionsView'?: boolean;
     'EnableLocalPassword'?: boolean;
     'OrderedViews'?: Array<string>;
@@ -49,6 +49,4 @@ export interface UserConfiguration {
      */
     'CastReceiverId'?: string | null;
 }
-
-
 
