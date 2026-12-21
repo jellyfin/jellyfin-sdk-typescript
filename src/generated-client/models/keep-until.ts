@@ -18,7 +18,7 @@ export const KeepUntil = {
     UntilDeleted: 'UntilDeleted',
     UntilSpaceNeeded: 'UntilSpaceNeeded',
     UntilWatched: 'UntilWatched',
-    UntilDate: 'UntilDate'
+    UntilDate: 'UntilDate',
 } as const;
 
 export type KeepUntil = typeof KeepUntil[keyof typeof KeepUntil];

@@ -34,7 +34,7 @@ export const PlaybackRequestType = {
     SetRepeatMode: 'SetRepeatMode',
     SetShuffleMode: 'SetShuffleMode',
     Ping: 'Ping',
-    IgnoreWait: 'IgnoreWait'
+    IgnoreWait: 'IgnoreWait',
 } as const;
 
 export type PlaybackRequestType = typeof PlaybackRequestType[keyof typeof PlaybackRequestType];

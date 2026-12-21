@@ -19,7 +19,7 @@
 
 export const GroupQueueMode = {
     Queue: 'Queue',
-    QueueNext: 'QueueNext'
+    QueueNext: 'QueueNext',
 } as const;
 
 export type GroupQueueMode = typeof GroupQueueMode[keyof typeof GroupQueueMode];

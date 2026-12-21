@@ -25,7 +25,7 @@ export const CollectionTypeOptions = {
     Homevideos: 'homevideos',
     Boxsets: 'boxsets',
     Books: 'books',
-    Mixed: 'mixed'
+    Mixed: 'mixed',
 } as const;
 
 export type CollectionTypeOptions = typeof CollectionTypeOptions[keyof typeof CollectionTypeOptions];

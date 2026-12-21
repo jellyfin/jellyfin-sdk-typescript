@@ -43,7 +43,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteUserItemRating', 'itemId', itemId)
             const localVarPath = `/UserItems/{itemId}/Rating`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -85,7 +85,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemUserData', 'itemId', itemId)
             const localVarPath = `/UserItems/{itemId}/UserData`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -127,7 +127,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('markFavoriteItem', 'itemId', itemId)
             const localVarPath = `/UserFavoriteItems/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -170,7 +170,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('markPlayedItem', 'itemId', itemId)
             const localVarPath = `/UserPlayedItems/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -218,7 +218,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('markUnplayedItem', 'itemId', itemId)
             const localVarPath = `/UserPlayedItems/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -260,7 +260,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('unmarkFavoriteItem', 'itemId', itemId)
             const localVarPath = `/UserFavoriteItems/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -305,7 +305,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'updateUserItemDataDto' is not null or undefined
             assertParamExists('updateItemUserData', 'updateUserItemDataDto', updateUserItemDataDto)
             const localVarPath = `/UserItems/{itemId}/UserData`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -350,7 +350,7 @@ export const UserDataApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('updateUserItemRating', 'itemId', itemId)
             const localVarPath = `/UserItems/{itemId}/Rating`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

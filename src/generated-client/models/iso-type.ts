@@ -19,7 +19,7 @@
 
 export const IsoType = {
     Dvd: 'Dvd',
-    BluRay: 'BluRay'
+    BluRay: 'BluRay',
 } as const;
 
 export type IsoType = typeof IsoType[keyof typeof IsoType];

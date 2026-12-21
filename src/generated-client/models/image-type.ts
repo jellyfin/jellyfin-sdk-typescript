@@ -30,7 +30,7 @@ export const ImageType = {
     Menu: 'Menu',
     Chapter: 'Chapter',
     BoxRear: 'BoxRear',
-    Profile: 'Profile'
+    Profile: 'Profile',
 } as const;
 
 export type ImageType = typeof ImageType[keyof typeof ImageType];

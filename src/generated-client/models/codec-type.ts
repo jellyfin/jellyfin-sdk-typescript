@@ -20,7 +20,7 @@
 export const CodecType = {
     Video: 'Video',
     VideoAudio: 'VideoAudio',
-    Audio: 'Audio'
+    Audio: 'Audio',
 } as const;
 
 export type CodecType = typeof CodecType[keyof typeof CodecType];

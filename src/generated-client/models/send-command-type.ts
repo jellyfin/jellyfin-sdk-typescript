@@ -21,7 +21,7 @@ export const SendCommandType = {
     Unpause: 'Unpause',
     Pause: 'Pause',
     Stop: 'Stop',
-    Seek: 'Seek'
+    Seek: 'Seek',
 } as const;
 
 export type SendCommandType = typeof SendCommandType[keyof typeof SendCommandType];

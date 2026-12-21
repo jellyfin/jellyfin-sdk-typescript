@@ -20,7 +20,7 @@ export const ProgramAudio = {
     Dolby: 'Dolby',
     DolbyDigital: 'DolbyDigital',
     Thx: 'Thx',
-    Atmos: 'Atmos'
+    Atmos: 'Atmos',
 } as const;
 
 export type ProgramAudio = typeof ProgramAudio[keyof typeof ProgramAudio];

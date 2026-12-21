@@ -312,7 +312,7 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'key' is not null or undefined
             assertParamExists('getNamedConfiguration', 'key', key)
             const localVarPath = `/System/Configuration/{key}`
-                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+                .replace('{key}', encodeURIComponent(String(key)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -749,7 +749,7 @@ export const SystemApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'body' is not null or undefined
             assertParamExists('updateNamedConfiguration', 'body', body)
             const localVarPath = `/System/Configuration/{key}`
-                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+                .replace('{key}', encodeURIComponent(String(key)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

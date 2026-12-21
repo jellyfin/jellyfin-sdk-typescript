@@ -48,7 +48,7 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
             // verify required parameter 'type' is not null or undefined
             assertParamExists('downloadRemoteImage', 'type', type)
             const localVarPath = `/Items/{itemId}/RemoteImages/Download`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -93,7 +93,7 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getRemoteImageProviders', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/RemoteImages/Providers`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -135,7 +135,7 @@ export const RemoteImageApiAxiosParamCreator = function (configuration?: Configu
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getRemoteImages', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/RemoteImages`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

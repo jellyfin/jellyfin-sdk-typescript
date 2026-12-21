@@ -26,7 +26,7 @@ export const PlaystateCommand = {
     Seek: 'Seek',
     Rewind: 'Rewind',
     FastForward: 'FastForward',
-    PlayPause: 'PlayPause'
+    PlayPause: 'PlayPause',
 } as const;
 
 export type PlaystateCommand = typeof PlaystateCommand[keyof typeof PlaystateCommand];

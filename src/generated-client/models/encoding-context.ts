@@ -19,7 +19,7 @@
 
 export const EncodingContext = {
     Streaming: 'Streaming',
-    Static: 'Static'
+    Static: 'Static',
 } as const;
 
 export type EncodingContext = typeof EncodingContext[keyof typeof EncodingContext];

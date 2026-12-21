@@ -27,7 +27,7 @@ export const PlayQueueUpdateReason = {
     NextItem: 'NextItem',
     PreviousItem: 'PreviousItem',
     RepeatMode: 'RepeatMode',
-    ShuffleMode: 'ShuffleMode'
+    ShuffleMode: 'ShuffleMode',
 } as const;
 
 export type PlayQueueUpdateReason = typeof PlayQueueUpdateReason[keyof typeof PlayQueueUpdateReason];

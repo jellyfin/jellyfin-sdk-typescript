@@ -23,7 +23,7 @@ export const MediaStreamType = {
     Subtitle: 'Subtitle',
     EmbeddedImage: 'EmbeddedImage',
     Data: 'Data',
-    Lyric: 'Lyric'
+    Lyric: 'Lyric',
 } as const;
 
 export type MediaStreamType = typeof MediaStreamType[keyof typeof MediaStreamType];

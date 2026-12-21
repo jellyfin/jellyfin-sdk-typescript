@@ -47,7 +47,7 @@ export const ItemSortBy = {
     DateLastContentAdded: 'DateLastContentAdded',
     SeriesDatePlayed: 'SeriesDatePlayed',
     ParentIndexNumber: 'ParentIndexNumber',
-    IndexNumber: 'IndexNumber'
+    IndexNumber: 'IndexNumber',
 } as const;
 
 export type ItemSortBy = typeof ItemSortBy[keyof typeof ItemSortBy];

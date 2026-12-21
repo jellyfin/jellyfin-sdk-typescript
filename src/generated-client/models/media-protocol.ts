@@ -21,7 +21,7 @@ export const MediaProtocol = {
     Rtsp: 'Rtsp',
     Udp: 'Udp',
     Rtp: 'Rtp',
-    Ftp: 'Ftp'
+    Ftp: 'Ftp',
 } as const;
 
 export type MediaProtocol = typeof MediaProtocol[keyof typeof MediaProtocol];

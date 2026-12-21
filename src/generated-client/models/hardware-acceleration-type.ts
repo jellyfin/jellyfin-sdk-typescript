@@ -25,7 +25,7 @@ export const HardwareAccelerationType = {
     V4l2m2m: 'v4l2m2m',
     Vaapi: 'vaapi',
     Videotoolbox: 'videotoolbox',
-    Rkmpp: 'rkmpp'
+    Rkmpp: 'rkmpp',
 } as const;
 
 export type HardwareAccelerationType = typeof HardwareAccelerationType[keyof typeof HardwareAccelerationType];

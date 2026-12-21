@@ -21,7 +21,7 @@ export const LogLevel = {
     Warning: 'Warning',
     Error: 'Error',
     Critical: 'Critical',
-    None: 'None'
+    None: 'None',
 } as const;
 
 export type LogLevel = typeof LogLevel[keyof typeof LogLevel];

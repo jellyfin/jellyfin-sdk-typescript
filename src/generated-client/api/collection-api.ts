@@ -41,7 +41,7 @@ export const CollectionApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'ids' is not null or undefined
             assertParamExists('addToCollection', 'ids', ids)
             const localVarPath = `/Collections/{collectionId}/Items`
-                .replace(`{${"collectionId"}}`, encodeURIComponent(String(collectionId)));
+                .replace('{collectionId}', encodeURIComponent(String(collectionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -138,7 +138,7 @@ export const CollectionApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'ids' is not null or undefined
             assertParamExists('removeFromCollection', 'ids', ids)
             const localVarPath = `/Collections/{collectionId}/Items`
-                .replace(`{${"collectionId"}}`, encodeURIComponent(String(collectionId)));
+                .replace('{collectionId}', encodeURIComponent(String(collectionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

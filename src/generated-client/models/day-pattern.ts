@@ -20,7 +20,7 @@
 export const DayPattern = {
     Daily: 'Daily',
     Weekdays: 'Weekdays',
-    Weekends: 'Weekends'
+    Weekends: 'Weekends',
 } as const;
 
 export type DayPattern = typeof DayPattern[keyof typeof DayPattern];

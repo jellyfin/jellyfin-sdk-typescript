@@ -26,7 +26,7 @@ export const ExtraType = {
     ThemeSong: 'ThemeSong',
     ThemeVideo: 'ThemeVideo',
     Featurette: 'Featurette',
-    Short: 'Short'
+    Short: 'Short',
 } as const;
 
 export type ExtraType = typeof ExtraType[keyof typeof ExtraType];

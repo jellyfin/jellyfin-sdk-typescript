@@ -21,7 +21,7 @@ export const TaskCompletionStatus = {
     Completed: 'Completed',
     Failed: 'Failed',
     Cancelled: 'Cancelled',
-    Aborted: 'Aborted'
+    Aborted: 'Aborted',
 } as const;
 
 export type TaskCompletionStatus = typeof TaskCompletionStatus[keyof typeof TaskCompletionStatus];

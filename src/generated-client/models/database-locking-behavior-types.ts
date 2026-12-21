@@ -20,7 +20,7 @@
 export const DatabaseLockingBehaviorTypes = {
     NoLock: 'NoLock',
     Pessimistic: 'Pessimistic',
-    Optimistic: 'Optimistic'
+    Optimistic: 'Optimistic',
 } as const;
 
 export type DatabaseLockingBehaviorTypes = typeof DatabaseLockingBehaviorTypes[keyof typeof DatabaseLockingBehaviorTypes];

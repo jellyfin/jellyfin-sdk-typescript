@@ -22,7 +22,7 @@ export const ChannelMediaContentType = {
     Episode: 'Episode',
     Song: 'Song',
     MovieExtra: 'MovieExtra',
-    TvExtra: 'TvExtra'
+    TvExtra: 'TvExtra',
 } as const;
 
 export type ChannelMediaContentType = typeof ChannelMediaContentType[keyof typeof ChannelMediaContentType];

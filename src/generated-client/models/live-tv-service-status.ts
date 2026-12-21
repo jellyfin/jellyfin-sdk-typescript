@@ -19,7 +19,7 @@
 
 export const LiveTvServiceStatus = {
     Ok: 'Ok',
-    Unavailable: 'Unavailable'
+    Unavailable: 'Unavailable',
 } as const;
 
 export type LiveTvServiceStatus = typeof LiveTvServiceStatus[keyof typeof LiveTvServiceStatus];

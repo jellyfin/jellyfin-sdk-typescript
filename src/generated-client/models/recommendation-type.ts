@@ -20,7 +20,7 @@ export const RecommendationType = {
     HasDirectorFromRecentlyPlayed: 'HasDirectorFromRecentlyPlayed',
     HasActorFromRecentlyPlayed: 'HasActorFromRecentlyPlayed',
     HasLikedDirector: 'HasLikedDirector',
-    HasLikedActor: 'HasLikedActor'
+    HasLikedActor: 'HasLikedActor',
 } as const;
 
 export type RecommendationType = typeof RecommendationType[keyof typeof RecommendationType];

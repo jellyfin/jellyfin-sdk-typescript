@@ -21,7 +21,7 @@ export const VideoType = {
     VideoFile: 'VideoFile',
     Iso: 'Iso',
     Dvd: 'Dvd',
-    BluRay: 'BluRay'
+    BluRay: 'BluRay',
 } as const;
 
 export type VideoType = typeof VideoType[keyof typeof VideoType];

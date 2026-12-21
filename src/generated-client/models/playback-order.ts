@@ -19,7 +19,7 @@
 
 export const PlaybackOrder = {
     Default: 'Default',
-    Shuffle: 'Shuffle'
+    Shuffle: 'Shuffle',
 } as const;
 
 export type PlaybackOrder = typeof PlaybackOrder[keyof typeof PlaybackOrder];

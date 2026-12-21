@@ -44,7 +44,7 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteAlternateSources', 'itemId', itemId)
             const localVarPath = `/Videos/{itemId}/AlternateSources`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -82,7 +82,7 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getAdditionalPart', 'itemId', itemId)
             const localVarPath = `/Videos/{itemId}/AdditionalParts`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -129,9 +129,9 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'index' is not null or undefined
             assertParamExists('getAttachment', 'index', index)
             const localVarPath = `/Videos/{videoId}/{mediaSourceId}/Attachments/{index}`
-                .replace(`{${"videoId"}}`, encodeURIComponent(String(videoId)))
-                .replace(`{${"mediaSourceId"}}`, encodeURIComponent(String(mediaSourceId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)));
+                .replace('{videoId}', encodeURIComponent(String(videoId)))
+                .replace('{mediaSourceId}', encodeURIComponent(String(mediaSourceId)))
+                .replace('{index}', encodeURIComponent(String(index)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -215,7 +215,7 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getVideoStream', 'itemId', itemId)
             const localVarPath = `/Videos/{itemId}/stream`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -501,8 +501,8 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'container' is not null or undefined
             assertParamExists('getVideoStreamByContainer', 'container', container)
             const localVarPath = `/Videos/{itemId}/stream.{container}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"container"}}`, encodeURIComponent(String(container)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{container}', encodeURIComponent(String(container)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -782,7 +782,7 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headVideoStream', 'itemId', itemId)
             const localVarPath = `/Videos/{itemId}/stream`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1068,8 +1068,8 @@ export const VideoApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'container' is not null or undefined
             assertParamExists('headVideoStreamByContainer', 'container', container)
             const localVarPath = `/Videos/{itemId}/stream.{container}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"container"}}`, encodeURIComponent(String(container)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{container}', encodeURIComponent(String(container)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

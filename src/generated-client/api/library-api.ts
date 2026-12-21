@@ -76,7 +76,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -152,7 +152,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getAncestors', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Ancestors`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -193,7 +193,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getDownload', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Download`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -230,7 +230,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getFile', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/File`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -268,7 +268,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getIntros', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Intros`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -310,7 +310,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -355,7 +355,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemCollections', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Collections`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1064,7 +1064,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getLocalTrailers', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/LocalTrailers`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1326,7 +1326,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarAlbums', 'itemId', itemId)
             const localVarPath = `/Albums/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1383,7 +1383,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarArtists', 'itemId', itemId)
             const localVarPath = `/Artists/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1440,7 +1440,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarItems', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1497,7 +1497,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarMovies', 'itemId', itemId)
             const localVarPath = `/Movies/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1554,7 +1554,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarShows', 'itemId', itemId)
             const localVarPath = `/Shows/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1611,7 +1611,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSimilarTrailers', 'itemId', itemId)
             const localVarPath = `/Trailers/{itemId}/Similar`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1665,7 +1665,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSpecialFeatures', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/SpecialFeatures`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1710,7 +1710,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeMedia', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeMedia`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1767,7 +1767,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeSongs', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeSongs`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1824,7 +1824,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getThemeVideos', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ThemeVideos`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2082,7 +2082,7 @@ export const LibraryApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('refreshItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Refresh`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

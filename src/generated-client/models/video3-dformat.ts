@@ -19,7 +19,7 @@ export const Video3DFormat = {
     FullSideBySide: 'FullSideBySide',
     FullTopAndBottom: 'FullTopAndBottom',
     HalfTopAndBottom: 'HalfTopAndBottom',
-    Mvc: 'MVC'
+    Mvc: 'MVC',
 } as const;
 
 export type Video3DFormat = typeof Video3DFormat[keyof typeof Video3DFormat];

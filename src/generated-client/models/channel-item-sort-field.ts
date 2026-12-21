@@ -21,7 +21,7 @@ export const ChannelItemSortField = {
     DateCreated: 'DateCreated',
     Runtime: 'Runtime',
     PlayCount: 'PlayCount',
-    CommunityPlayCount: 'CommunityPlayCount'
+    CommunityPlayCount: 'CommunityPlayCount',
 } as const;
 
 export type ChannelItemSortField = typeof ChannelItemSortField[keyof typeof ChannelItemSortField];

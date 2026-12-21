@@ -20,7 +20,7 @@
 export const RepeatMode = {
     RepeatNone: 'RepeatNone',
     RepeatAll: 'RepeatAll',
-    RepeatOne: 'RepeatOne'
+    RepeatOne: 'RepeatOne',
 } as const;
 
 export type RepeatMode = typeof RepeatMode[keyof typeof RepeatMode];

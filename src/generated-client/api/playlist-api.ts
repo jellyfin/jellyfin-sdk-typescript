@@ -61,7 +61,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('addItemToPlaylist', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}/Items`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -166,7 +166,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('getPlaylist', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -211,7 +211,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('getPlaylistItems', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}/Items`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -283,8 +283,8 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('getPlaylistUser', 'userId', userId)
             const localVarPath = `/Playlists/{playlistId}/Users/{userId}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)))
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -321,7 +321,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('getPlaylistUsers', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}/Users`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -364,9 +364,9 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'newIndex' is not null or undefined
             assertParamExists('moveItem', 'newIndex', newIndex)
             const localVarPath = `/Playlists/{playlistId}/Items/{itemId}/Move/{newIndex}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)))
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"newIndex"}}`, encodeURIComponent(String(newIndex)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)))
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{newIndex}', encodeURIComponent(String(newIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -404,7 +404,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'playlistId' is not null or undefined
             assertParamExists('removeItemFromPlaylist', 'playlistId', playlistId)
             const localVarPath = `/Playlists/{playlistId}/Items`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -448,8 +448,8 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('removeUserFromPlaylist', 'userId', userId)
             const localVarPath = `/Playlists/{playlistId}/Users/{userId}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)))
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -489,7 +489,7 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'updatePlaylistDto' is not null or undefined
             assertParamExists('updatePlaylist', 'updatePlaylistDto', updatePlaylistDto)
             const localVarPath = `/Playlists/{playlistId}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -534,8 +534,8 @@ export const PlaylistApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'updatePlaylistUserDto' is not null or undefined
             assertParamExists('updatePlaylistUser', 'updatePlaylistUserDto', updatePlaylistUserDto)
             const localVarPath = `/Playlists/{playlistId}/Users/{userId}`
-                .replace(`{${"playlistId"}}`, encodeURIComponent(String(playlistId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{playlistId}', encodeURIComponent(String(playlistId)))
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

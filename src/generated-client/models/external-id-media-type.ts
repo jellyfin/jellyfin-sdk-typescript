@@ -31,7 +31,7 @@ export const ExternalIdMediaType = {
     Series: 'Series',
     Track: 'Track',
     Book: 'Book',
-    Recording: 'Recording'
+    Recording: 'Recording',
 } as const;
 
 export type ExternalIdMediaType = typeof ExternalIdMediaType[keyof typeof ExternalIdMediaType];

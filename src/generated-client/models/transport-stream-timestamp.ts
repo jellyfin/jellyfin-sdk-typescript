@@ -20,7 +20,7 @@
 export const TransportStreamTimestamp = {
     None: 'None',
     Zero: 'Zero',
-    Valid: 'Valid'
+    Valid: 'Valid',
 } as const;
 
 export type TransportStreamTimestamp = typeof TransportStreamTimestamp[keyof typeof TransportStreamTimestamp];

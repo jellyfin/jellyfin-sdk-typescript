@@ -479,7 +479,7 @@ export const AuthenticationApiAxiosParamCreator = function (configuration?: Conf
             // verify required parameter 'key' is not null or undefined
             assertParamExists('revokeKey', 'key', key)
             const localVarPath = `/Auth/Keys/{key}`
-                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+                .replace('{key}', encodeURIComponent(String(key)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

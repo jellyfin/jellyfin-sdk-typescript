@@ -42,7 +42,7 @@ export const TranscodeReason = {
     VideoRangeTypeNotSupported: 'VideoRangeTypeNotSupported',
     VideoCodecTagNotSupported: 'VideoCodecTagNotSupported',
     StreamCountExceedsLimit: 'StreamCountExceedsLimit',
-    VideoRotationNotSupported: 'VideoRotationNotSupported'
+    VideoRotationNotSupported: 'VideoRotationNotSupported',
 } as const;
 
 export type TranscodeReason = typeof TranscodeReason[keyof typeof TranscodeReason];
