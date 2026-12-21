@@ -20,7 +20,7 @@
 export const GroupRepeatMode = {
     RepeatOne: 'RepeatOne',
     RepeatAll: 'RepeatAll',
-    RepeatNone: 'RepeatNone'
+    RepeatNone: 'RepeatNone',
 } as const;
 
 export type GroupRepeatMode = typeof GroupRepeatMode[keyof typeof GroupRepeatMode];

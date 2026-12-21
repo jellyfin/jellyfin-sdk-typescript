@@ -22,7 +22,7 @@ export const TonemappingMode = {
     Max: 'max',
     Rgb: 'rgb',
     Lum: 'lum',
-    Itp: 'itp'
+    Itp: 'itp',
 } as const;
 
 export type TonemappingMode = typeof TonemappingMode[keyof typeof TonemappingMode];

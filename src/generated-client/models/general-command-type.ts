@@ -60,7 +60,7 @@ export const GeneralCommandType = {
     ToggleOsdMenu: 'ToggleOsdMenu',
     Play: 'Play',
     SetMaxStreamingBitrate: 'SetMaxStreamingBitrate',
-    SetPlaybackOrder: 'SetPlaybackOrder'
+    SetPlaybackOrder: 'SetPlaybackOrder',
 } as const;
 
 export type GeneralCommandType = typeof GeneralCommandType[keyof typeof GeneralCommandType];

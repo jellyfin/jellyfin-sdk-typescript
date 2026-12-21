@@ -23,7 +23,7 @@ export const ImageFormat = {
     Jpg: 'Jpg',
     Png: 'Png',
     Webp: 'Webp',
-    Svg: 'Svg'
+    Svg: 'Svg',
 } as const;
 
 export type ImageFormat = typeof ImageFormat[keyof typeof ImageFormat];

@@ -20,7 +20,7 @@
 export const VideoRange = {
     Unknown: 'Unknown',
     Sdr: 'SDR',
-    Hdr: 'HDR'
+    Hdr: 'HDR',
 } as const;
 
 export type VideoRange = typeof VideoRange[keyof typeof VideoRange];

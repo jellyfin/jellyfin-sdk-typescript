@@ -46,7 +46,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'packageId' is not null or undefined
             assertParamExists('cancelPackageInstallation', 'packageId', packageId)
             const localVarPath = `/Packages/Installing/{packageId}`
-                .replace(`{${"packageId"}}`, encodeURIComponent(String(packageId)));
+                .replace('{packageId}', encodeURIComponent(String(packageId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -86,8 +86,8 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'version' is not null or undefined
             assertParamExists('disablePlugin', 'version', version)
             const localVarPath = `/Plugins/{pluginId}/{version}/Disable`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)))
-                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)))
+                .replace('{version}', encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -127,8 +127,8 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'version' is not null or undefined
             assertParamExists('enablePlugin', 'version', version)
             const localVarPath = `/Plugins/{pluginId}/{version}/Enable`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)))
-                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)))
+                .replace('{version}', encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -239,7 +239,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getPackageInfo', 'name', name)
             const localVarPath = `/Packages/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -313,7 +313,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'pluginId' is not null or undefined
             assertParamExists('getPluginConfiguration', 'pluginId', pluginId)
             const localVarPath = `/Plugins/{pluginId}/Configuration`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -353,8 +353,8 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'version' is not null or undefined
             assertParamExists('getPluginImage', 'version', version)
             const localVarPath = `/Plugins/{pluginId}/{version}/Image`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)))
-                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)))
+                .replace('{version}', encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -391,7 +391,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'pluginId' is not null or undefined
             assertParamExists('getPluginManifest', 'pluginId', pluginId)
             const localVarPath = `/Plugins/{pluginId}/Manifest`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -497,7 +497,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'name' is not null or undefined
             assertParamExists('installPackage', 'name', name)
             const localVarPath = `/Packages/Installed/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -584,7 +584,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'pluginId' is not null or undefined
             assertParamExists('uninstallPlugin', 'pluginId', pluginId)
             const localVarPath = `/Plugins/{pluginId}`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -624,8 +624,8 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'version' is not null or undefined
             assertParamExists('uninstallPluginByVersion', 'version', version)
             const localVarPath = `/Plugins/{pluginId}/{version}`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)))
-                .replace(`{${"version"}}`, encodeURIComponent(String(version)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)))
+                .replace('{version}', encodeURIComponent(String(version)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -662,7 +662,7 @@ export const PluginApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'pluginId' is not null or undefined
             assertParamExists('updatePluginConfiguration', 'pluginId', pluginId)
             const localVarPath = `/Plugins/{pluginId}/Configuration`
-                .replace(`{${"pluginId"}}`, encodeURIComponent(String(pluginId)));
+                .replace('{pluginId}', encodeURIComponent(String(pluginId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

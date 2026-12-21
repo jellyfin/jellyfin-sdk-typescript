@@ -21,7 +21,7 @@ export const EmbeddedSubtitleOptions = {
     AllowAll: 'AllowAll',
     AllowText: 'AllowText',
     AllowImage: 'AllowImage',
-    AllowNone: 'AllowNone'
+    AllowNone: 'AllowNone',
 } as const;
 
 export type EmbeddedSubtitleOptions = typeof EmbeddedSubtitleOptions[keyof typeof EmbeddedSubtitleOptions];

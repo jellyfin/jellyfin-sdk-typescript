@@ -20,7 +20,7 @@
 export const SyncPlayUserAccessType = {
     CreateAndJoinGroups: 'CreateAndJoinGroups',
     JoinGroups: 'JoinGroups',
-    None: 'None'
+    None: 'None',
 } as const;
 
 export type SyncPlayUserAccessType = typeof SyncPlayUserAccessType[keyof typeof SyncPlayUserAccessType];

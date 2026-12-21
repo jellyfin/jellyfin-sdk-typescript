@@ -54,7 +54,7 @@ export const BaseItemKind = {
     UserRootFolder: 'UserRootFolder',
     UserView: 'UserView',
     Video: 'Video',
-    Year: 'Year'
+    Year: 'Year',
 } as const;
 
 export type BaseItemKind = typeof BaseItemKind[keyof typeof BaseItemKind];

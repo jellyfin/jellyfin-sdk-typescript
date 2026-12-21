@@ -30,7 +30,7 @@ export const VideoRangeType = {
     DoviWithHdr10Plus: 'DOVIWithHDR10Plus',
     DoviWithElhdr10Plus: 'DOVIWithELHDR10Plus',
     DoviInvalid: 'DOVIInvalid',
-    Hdr10Plus: 'HDR10Plus'
+    Hdr10Plus: 'HDR10Plus',
 } as const;
 
 export type VideoRangeType = typeof VideoRangeType[keyof typeof VideoRangeType];

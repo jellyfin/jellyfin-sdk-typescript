@@ -23,7 +23,7 @@ export const MediaSegmentType = {
     Preview: 'Preview',
     Recap: 'Recap',
     Outro: 'Outro',
-    Intro: 'Intro'
+    Intro: 'Intro',
 } as const;
 
 export type MediaSegmentType = typeof MediaSegmentType[keyof typeof MediaSegmentType];

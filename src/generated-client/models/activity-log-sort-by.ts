@@ -24,7 +24,7 @@ export const ActivityLogSortBy = {
     Type: 'Type',
     DateCreated: 'DateCreated',
     Username: 'Username',
-    LogSeverity: 'LogSeverity'
+    LogSeverity: 'LogSeverity',
 } as const;
 
 export type ActivityLogSortBy = typeof ActivityLogSortBy[keyof typeof ActivityLogSortBy];

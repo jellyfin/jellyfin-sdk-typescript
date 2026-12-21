@@ -19,7 +19,7 @@
 
 export const ChannelType = {
     Tv: 'TV',
-    Radio: 'Radio'
+    Radio: 'Radio',
 } as const;
 
 export type ChannelType = typeof ChannelType[keyof typeof ChannelType];

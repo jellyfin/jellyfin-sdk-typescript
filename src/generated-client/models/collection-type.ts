@@ -30,7 +30,7 @@ export const CollectionType = {
     Photos: 'photos',
     Livetv: 'livetv',
     Playlists: 'playlists',
-    Folders: 'folders'
+    Folders: 'folders',
 } as const;
 
 export type CollectionType = typeof CollectionType[keyof typeof CollectionType];

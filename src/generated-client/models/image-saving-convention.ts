@@ -19,7 +19,7 @@
 
 export const ImageSavingConvention = {
     Legacy: 'Legacy',
-    Compatible: 'Compatible'
+    Compatible: 'Compatible',
 } as const;
 
 export type ImageSavingConvention = typeof ImageSavingConvention[keyof typeof ImageSavingConvention];

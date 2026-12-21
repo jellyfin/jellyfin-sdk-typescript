@@ -19,7 +19,7 @@
 
 export const DeinterlaceMethod = {
     Yadif: 'yadif',
-    Bwdif: 'bwdif'
+    Bwdif: 'bwdif',
 } as const;
 
 export type DeinterlaceMethod = typeof DeinterlaceMethod[keyof typeof DeinterlaceMethod];

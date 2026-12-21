@@ -19,7 +19,7 @@
 
 export const TranscodeSeekInfo = {
     Auto: 'Auto',
-    Bytes: 'Bytes'
+    Bytes: 'Bytes',
 } as const;
 
 export type TranscodeSeekInfo = typeof TranscodeSeekInfo[keyof typeof TranscodeSeekInfo];

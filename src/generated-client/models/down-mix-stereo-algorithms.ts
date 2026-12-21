@@ -22,7 +22,7 @@ export const DownMixStereoAlgorithms = {
     Dave750: 'Dave750',
     NightmodeDialogue: 'NightmodeDialogue',
     Rfc7845: 'Rfc7845',
-    Ac4: 'Ac4'
+    Ac4: 'Ac4',
 } as const;
 
 export type DownMixStereoAlgorithms = typeof DownMixStereoAlgorithms[keyof typeof DownMixStereoAlgorithms];

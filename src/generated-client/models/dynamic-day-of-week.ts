@@ -27,7 +27,7 @@ export const DynamicDayOfWeek = {
     Saturday: 'Saturday',
     Everyday: 'Everyday',
     Weekday: 'Weekday',
-    Weekend: 'Weekend'
+    Weekend: 'Weekend',
 } as const;
 
 export type DynamicDayOfWeek = typeof DynamicDayOfWeek[keyof typeof DynamicDayOfWeek];

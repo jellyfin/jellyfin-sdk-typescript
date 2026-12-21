@@ -18,7 +18,7 @@ export const MetadataRefreshMode = {
     None: 'None',
     ValidationOnly: 'ValidationOnly',
     Default: 'Default',
-    FullRefresh: 'FullRefresh'
+    FullRefresh: 'FullRefresh',
 } as const;
 
 export type MetadataRefreshMode = typeof MetadataRefreshMode[keyof typeof MetadataRefreshMode];

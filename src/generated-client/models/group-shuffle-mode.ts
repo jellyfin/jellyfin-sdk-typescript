@@ -19,7 +19,7 @@
 
 export const GroupShuffleMode = {
     Sorted: 'Sorted',
-    Shuffle: 'Shuffle'
+    Shuffle: 'Shuffle',
 } as const;
 
 export type GroupShuffleMode = typeof GroupShuffleMode[keyof typeof GroupShuffleMode];

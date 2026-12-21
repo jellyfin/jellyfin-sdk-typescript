@@ -20,7 +20,7 @@
 export const PlayMethod = {
     Transcode: 'Transcode',
     DirectStream: 'DirectStream',
-    DirectPlay: 'DirectPlay'
+    DirectPlay: 'DirectPlay',
 } as const;
 
 export type PlayMethod = typeof PlayMethod[keyof typeof PlayMethod];

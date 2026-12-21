@@ -81,7 +81,7 @@ export const ChannelApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'channelId' is not null or undefined
             assertParamExists('getChannelFeatures', 'channelId', channelId)
             const localVarPath = `/Channels/{channelId}/Features`
-                .replace(`{${"channelId"}}`, encodeURIComponent(String(channelId)));
+                .replace('{channelId}', encodeURIComponent(String(channelId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -126,7 +126,7 @@ export const ChannelApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'channelId' is not null or undefined
             assertParamExists('getChannelItems', 'channelId', channelId)
             const localVarPath = `/Channels/{channelId}/Items`
-                .replace(`{${"channelId"}}`, encodeURIComponent(String(channelId)));
+                .replace('{channelId}', encodeURIComponent(String(channelId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

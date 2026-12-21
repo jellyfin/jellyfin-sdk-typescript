@@ -19,7 +19,7 @@
 
 export const RatingType = {
     Score: 'Score',
-    Likes: 'Likes'
+    Likes: 'Likes',
 } as const;
 
 export type RatingType = typeof RatingType[keyof typeof RatingType];

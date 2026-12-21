@@ -43,7 +43,7 @@ export const PersonKind = {
     CoverArtist: 'CoverArtist',
     Editor: 'Editor',
     Translator: 'Translator',
-    Narrator: 'Narrator'
+    Narrator: 'Narrator',
 } as const;
 
 export type PersonKind = typeof PersonKind[keyof typeof PersonKind];

@@ -19,7 +19,7 @@
 
 export const TrickplayScanBehavior = {
     Blocking: 'Blocking',
-    NonBlocking: 'NonBlocking'
+    NonBlocking: 'NonBlocking',
 } as const;
 
 export type TrickplayScanBehavior = typeof TrickplayScanBehavior[keyof typeof TrickplayScanBehavior];

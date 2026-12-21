@@ -22,7 +22,7 @@ export const SubtitleDeliveryMethod = {
     Embed: 'Embed',
     External: 'External',
     Hls: 'Hls',
-    Drop: 'Drop'
+    Drop: 'Drop',
 } as const;
 
 export type SubtitleDeliveryMethod = typeof SubtitleDeliveryMethod[keyof typeof SubtitleDeliveryMethod];

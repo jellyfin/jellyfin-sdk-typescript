@@ -25,7 +25,7 @@ export const TonemappingAlgorithm = {
     Reinhard: 'reinhard',
     Hable: 'hable',
     Mobius: 'mobius',
-    Bt2390: 'bt2390'
+    Bt2390: 'bt2390',
 } as const;
 
 export type TonemappingAlgorithm = typeof TonemappingAlgorithm[keyof typeof TonemappingAlgorithm];

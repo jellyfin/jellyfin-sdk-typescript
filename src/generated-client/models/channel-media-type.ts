@@ -17,7 +17,7 @@
 export const ChannelMediaType = {
     Audio: 'Audio',
     Video: 'Video',
-    Photo: 'Photo'
+    Photo: 'Photo',
 } as const;
 
 export type ChannelMediaType = typeof ChannelMediaType[keyof typeof ChannelMediaType];

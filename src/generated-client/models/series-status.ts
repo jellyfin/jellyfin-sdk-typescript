@@ -20,7 +20,7 @@
 export const SeriesStatus = {
     Continuing: 'Continuing',
     Ended: 'Ended',
-    Unreleased: 'Unreleased'
+    Unreleased: 'Unreleased',
 } as const;
 
 export type SeriesStatus = typeof SeriesStatus[keyof typeof SeriesStatus];

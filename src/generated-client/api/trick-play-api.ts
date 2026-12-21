@@ -42,8 +42,8 @@ export const TrickPlayApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'width' is not null or undefined
             assertParamExists('getTrickplayHlsPlaylist', 'width', width)
             const localVarPath = `/Videos/{itemId}/Trickplay/{width}/tiles.m3u8`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"width"}}`, encodeURIComponent(String(width)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{width}', encodeURIComponent(String(width)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -91,9 +91,9 @@ export const TrickPlayApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'index' is not null or undefined
             assertParamExists('getTrickplayTileImage', 'index', index)
             const localVarPath = `/Videos/{itemId}/Trickplay/{width}/{index}.jpg`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"width"}}`, encodeURIComponent(String(width)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{width}', encodeURIComponent(String(width)))
+                .replace('{index}', encodeURIComponent(String(index)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

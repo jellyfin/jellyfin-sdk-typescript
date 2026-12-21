@@ -47,8 +47,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'index' is not null or undefined
             assertParamExists('deleteSubtitle', 'index', index)
             const localVarPath = `/Videos/{itemId}/Subtitles/{index}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{index}', encodeURIComponent(String(index)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -88,8 +88,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'subtitleId' is not null or undefined
             assertParamExists('downloadRemoteSubtitles', 'subtitleId', subtitleId)
             const localVarPath = `/Items/{itemId}/RemoteSearch/Subtitles/{subtitleId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"subtitleId"}}`, encodeURIComponent(String(subtitleId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{subtitleId}', encodeURIComponent(String(subtitleId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -126,7 +126,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getFallbackFont', 'name', name)
             const localVarPath = `/FallbackFont/Fonts/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -196,7 +196,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'subtitleId' is not null or undefined
             assertParamExists('getRemoteSubtitles', 'subtitleId', subtitleId)
             const localVarPath = `/Providers/Subtitles/Subtitles/{subtitleId}`
-                .replace(`{${"subtitleId"}}`, encodeURIComponent(String(subtitleId)));
+                .replace('{subtitleId}', encodeURIComponent(String(subtitleId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -250,10 +250,10 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'routeFormat' is not null or undefined
             assertParamExists('getSubtitle', 'routeFormat', routeFormat)
             const localVarPath = `/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/Stream.{routeFormat}`
-                .replace(`{${"routeItemId"}}`, encodeURIComponent(String(routeItemId)))
-                .replace(`{${"routeMediaSourceId"}}`, encodeURIComponent(String(routeMediaSourceId)))
-                .replace(`{${"routeIndex"}}`, encodeURIComponent(String(routeIndex)))
-                .replace(`{${"routeFormat"}}`, encodeURIComponent(String(routeFormat)));
+                .replace('{routeItemId}', encodeURIComponent(String(routeItemId)))
+                .replace('{routeMediaSourceId}', encodeURIComponent(String(routeMediaSourceId)))
+                .replace('{routeIndex}', encodeURIComponent(String(routeIndex)))
+                .replace('{routeFormat}', encodeURIComponent(String(routeFormat)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -328,9 +328,9 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'segmentLength' is not null or undefined
             assertParamExists('getSubtitlePlaylist', 'segmentLength', segmentLength)
             const localVarPath = `/Videos/{itemId}/{mediaSourceId}/Subtitles/{index}/subtitles.m3u8`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)))
-                .replace(`{${"mediaSourceId"}}`, encodeURIComponent(String(mediaSourceId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{index}', encodeURIComponent(String(index)))
+                .replace('{mediaSourceId}', encodeURIComponent(String(mediaSourceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -391,11 +391,11 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'routeFormat' is not null or undefined
             assertParamExists('getSubtitleWithTicks', 'routeFormat', routeFormat)
             const localVarPath = `/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/Stream.{routeFormat}`
-                .replace(`{${"routeItemId"}}`, encodeURIComponent(String(routeItemId)))
-                .replace(`{${"routeMediaSourceId"}}`, encodeURIComponent(String(routeMediaSourceId)))
-                .replace(`{${"routeIndex"}}`, encodeURIComponent(String(routeIndex)))
-                .replace(`{${"routeStartPositionTicks"}}`, encodeURIComponent(String(routeStartPositionTicks)))
-                .replace(`{${"routeFormat"}}`, encodeURIComponent(String(routeFormat)));
+                .replace('{routeItemId}', encodeURIComponent(String(routeItemId)))
+                .replace('{routeMediaSourceId}', encodeURIComponent(String(routeMediaSourceId)))
+                .replace('{routeIndex}', encodeURIComponent(String(routeIndex)))
+                .replace('{routeStartPositionTicks}', encodeURIComponent(String(routeStartPositionTicks)))
+                .replace('{routeFormat}', encodeURIComponent(String(routeFormat)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -465,8 +465,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'language' is not null or undefined
             assertParamExists('searchRemoteSubtitles', 'language', language)
             const localVarPath = `/Items/{itemId}/RemoteSearch/Subtitles/{language}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"language"}}`, encodeURIComponent(String(language)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{language}', encodeURIComponent(String(language)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -510,7 +510,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'uploadSubtitleDto' is not null or undefined
             assertParamExists('uploadSubtitle', 'uploadSubtitleDto', uploadSubtitleDto)
             const localVarPath = `/Videos/{itemId}/Subtitles`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

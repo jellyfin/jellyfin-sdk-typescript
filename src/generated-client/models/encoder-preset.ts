@@ -28,7 +28,7 @@ export const EncoderPreset = {
     Faster: 'faster',
     Veryfast: 'veryfast',
     Superfast: 'superfast',
-    Ultrafast: 'ultrafast'
+    Ultrafast: 'ultrafast',
 } as const;
 
 export type EncoderPreset = typeof EncoderPreset[keyof typeof EncoderPreset];

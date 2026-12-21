@@ -26,7 +26,7 @@ export const MetadataField = {
     Name: 'Name',
     Overview: 'Overview',
     Runtime: 'Runtime',
-    OfficialRating: 'OfficialRating'
+    OfficialRating: 'OfficialRating',
 } as const;
 
 export type MetadataField = typeof MetadataField[keyof typeof MetadataField];

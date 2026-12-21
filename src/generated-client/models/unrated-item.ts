@@ -26,7 +26,7 @@ export const UnratedItem = {
     LiveTvChannel: 'LiveTvChannel',
     LiveTvProgram: 'LiveTvProgram',
     ChannelContent: 'ChannelContent',
-    Other: 'Other'
+    Other: 'Other',
 } as const;
 
 export type UnratedItem = typeof UnratedItem[keyof typeof UnratedItem];

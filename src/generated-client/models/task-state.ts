@@ -20,7 +20,7 @@
 export const TaskState = {
     Idle: 'Idle',
     Cancelling: 'Cancelling',
-    Running: 'Running'
+    Running: 'Running',
 } as const;
 
 export type TaskState = typeof TaskState[keyof typeof TaskState];

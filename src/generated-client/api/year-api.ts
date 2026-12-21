@@ -55,7 +55,7 @@ export const YearApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'year' is not null or undefined
             assertParamExists('getYear', 'year', year)
             const localVarPath = `/Years/{year}`
-                .replace(`{${"year"}}`, encodeURIComponent(String(year)));
+                .replace('{year}', encodeURIComponent(String(year)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

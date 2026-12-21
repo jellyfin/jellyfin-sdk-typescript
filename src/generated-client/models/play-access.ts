@@ -19,7 +19,7 @@
 
 export const PlayAccess = {
     Full: 'Full',
-    None: 'None'
+    None: 'None',
 } as const;
 
 export type PlayAccess = typeof PlayAccess[keyof typeof PlayAccess];

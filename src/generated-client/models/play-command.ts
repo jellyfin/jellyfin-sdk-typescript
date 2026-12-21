@@ -22,7 +22,7 @@ export const PlayCommand = {
     PlayNext: 'PlayNext',
     PlayLast: 'PlayLast',
     PlayInstantMix: 'PlayInstantMix',
-    PlayShuffle: 'PlayShuffle'
+    PlayShuffle: 'PlayShuffle',
 } as const;
 
 export type PlayCommand = typeof PlayCommand[keyof typeof PlayCommand];

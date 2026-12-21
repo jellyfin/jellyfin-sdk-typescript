@@ -25,7 +25,7 @@ export const PluginStatus = {
     Superceded: 'Superceded',
     Malfunctioned: 'Malfunctioned',
     NotSupported: 'NotSupported',
-    Disabled: 'Disabled'
+    Disabled: 'Disabled',
 } as const;
 
 export type PluginStatus = typeof PluginStatus[keyof typeof PluginStatus];

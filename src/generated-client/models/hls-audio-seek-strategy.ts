@@ -19,7 +19,7 @@
 
 export const HlsAudioSeekStrategy = {
     TrimCopiedAudio: 'TrimCopiedAudio',
-    TranscodeAudio: 'TranscodeAudio'
+    TranscodeAudio: 'TranscodeAudio',
 } as const;
 
 export type HlsAudioSeekStrategy = typeof HlsAudioSeekStrategy[keyof typeof HlsAudioSeekStrategy];

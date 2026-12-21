@@ -81,8 +81,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('deleteItemImage', 'imageType', imageType)
             const localVarPath = `/Items/{itemId}/Images/{imageType}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -129,9 +129,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('deleteItemImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -226,9 +226,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getArtistImage', 'imageIndex', imageIndex)
             const localVarPath = `/Artists/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -336,8 +336,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('getGenreImage', 'imageType', imageType)
             const localVarPath = `/Genres/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -451,9 +451,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getGenreImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Genres/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -561,8 +561,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('getItemImage', 'imageType', imageType)
             const localVarPath = `/Items/{itemId}/Images/{imageType}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -688,15 +688,15 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getItemImage2', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}/{tag}/{format}/{maxWidth}/{maxHeight}/{percentPlayed}/{unplayedCount}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"maxWidth"}}`, encodeURIComponent(String(maxWidth)))
-                .replace(`{${"maxHeight"}}`, encodeURIComponent(String(maxHeight)))
-                .replace(`{${"tag"}}`, encodeURIComponent(String(tag)))
-                .replace(`{${"format"}}`, encodeURIComponent(String(format)))
-                .replace(`{${"percentPlayed"}}`, encodeURIComponent(String(percentPlayed)))
-                .replace(`{${"unplayedCount"}}`, encodeURIComponent(String(unplayedCount)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{maxWidth}', encodeURIComponent(String(maxWidth)))
+                .replace('{maxHeight}', encodeURIComponent(String(maxHeight)))
+                .replace('{tag}', encodeURIComponent(String(tag)))
+                .replace('{format}', encodeURIComponent(String(format)))
+                .replace('{percentPlayed}', encodeURIComponent(String(percentPlayed)))
+                .replace('{unplayedCount}', encodeURIComponent(String(unplayedCount)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -782,9 +782,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getItemImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -874,7 +874,7 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getItemImageInfos', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/Images`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -929,8 +929,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('getMusicGenreImage', 'imageType', imageType)
             const localVarPath = `/MusicGenres/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1044,9 +1044,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getMusicGenreImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/MusicGenres/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1154,8 +1154,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('getPersonImage', 'imageType', imageType)
             const localVarPath = `/Persons/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1269,9 +1269,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getPersonImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Persons/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1419,8 +1419,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('getStudioImage', 'imageType', imageType)
             const localVarPath = `/Studios/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1534,9 +1534,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('getStudioImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Studios/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1691,9 +1691,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headArtistImage', 'imageIndex', imageIndex)
             const localVarPath = `/Artists/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1801,8 +1801,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('headGenreImage', 'imageType', imageType)
             const localVarPath = `/Genres/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1916,9 +1916,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headGenreImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Genres/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2026,8 +2026,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('headItemImage', 'imageType', imageType)
             const localVarPath = `/Items/{itemId}/Images/{imageType}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2153,15 +2153,15 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headItemImage2', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}/{tag}/{format}/{maxWidth}/{maxHeight}/{percentPlayed}/{unplayedCount}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"maxWidth"}}`, encodeURIComponent(String(maxWidth)))
-                .replace(`{${"maxHeight"}}`, encodeURIComponent(String(maxHeight)))
-                .replace(`{${"tag"}}`, encodeURIComponent(String(tag)))
-                .replace(`{${"format"}}`, encodeURIComponent(String(format)))
-                .replace(`{${"percentPlayed"}}`, encodeURIComponent(String(percentPlayed)))
-                .replace(`{${"unplayedCount"}}`, encodeURIComponent(String(unplayedCount)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{maxWidth}', encodeURIComponent(String(maxWidth)))
+                .replace('{maxHeight}', encodeURIComponent(String(maxHeight)))
+                .replace('{tag}', encodeURIComponent(String(tag)))
+                .replace('{format}', encodeURIComponent(String(format)))
+                .replace('{percentPlayed}', encodeURIComponent(String(percentPlayed)))
+                .replace('{unplayedCount}', encodeURIComponent(String(unplayedCount)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2247,9 +2247,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headItemImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2357,8 +2357,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('headMusicGenreImage', 'imageType', imageType)
             const localVarPath = `/MusicGenres/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2472,9 +2472,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headMusicGenreImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/MusicGenres/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2582,8 +2582,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('headPersonImage', 'imageType', imageType)
             const localVarPath = `/Persons/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2697,9 +2697,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headPersonImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Persons/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2807,8 +2807,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('headStudioImage', 'imageType', imageType)
             const localVarPath = `/Studios/{name}/Images/{imageType}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2922,9 +2922,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('headStudioImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Studios/{name}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{name}', encodeURIComponent(String(name)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3104,8 +3104,8 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageType' is not null or undefined
             assertParamExists('setItemImage', 'imageType', imageType)
             const localVarPath = `/Items/{itemId}/Images/{imageType}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3151,9 +3151,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'imageIndex' is not null or undefined
             assertParamExists('setItemImageByIndex', 'imageIndex', imageIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3201,9 +3201,9 @@ export const ImageApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'newIndex' is not null or undefined
             assertParamExists('updateItemImageIndex', 'newIndex', newIndex)
             const localVarPath = `/Items/{itemId}/Images/{imageType}/{imageIndex}/Index`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"imageType"}}`, encodeURIComponent(String(imageType)))
-                .replace(`{${"imageIndex"}}`, encodeURIComponent(String(imageIndex)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{imageType}', encodeURIComponent(String(imageType)))
+                .replace('{imageIndex}', encodeURIComponent(String(imageIndex)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

@@ -51,7 +51,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromAlbum', 'itemId', itemId)
             const localVarPath = `/Albums/{itemId}/InstantMix`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -123,7 +123,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromArtists', 'itemId', itemId)
             const localVarPath = `/Artists/{itemId}/InstantMix`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -195,7 +195,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromItem', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/InstantMix`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -344,7 +344,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getInstantMixFromMusicGenreByName', 'name', name)
             const localVarPath = `/MusicGenres/{name}/InstantMix`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -416,7 +416,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromPlaylist', 'itemId', itemId)
             const localVarPath = `/Playlists/{itemId}/InstantMix`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -488,7 +488,7 @@ export const InstantMixApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getInstantMixFromSong', 'itemId', itemId)
             const localVarPath = `/Songs/{itemId}/InstantMix`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

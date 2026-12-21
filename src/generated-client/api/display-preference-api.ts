@@ -42,7 +42,7 @@ export const DisplayPreferenceApiAxiosParamCreator = function (configuration?: C
             // verify required parameter 'client' is not null or undefined
             assertParamExists('getDisplayPreferences', 'client', client)
             const localVarPath = `/DisplayPreferences/{displayPreferencesId}`
-                .replace(`{${"displayPreferencesId"}}`, encodeURIComponent(String(displayPreferencesId)));
+                .replace('{displayPreferencesId}', encodeURIComponent(String(displayPreferencesId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -94,7 +94,7 @@ export const DisplayPreferenceApiAxiosParamCreator = function (configuration?: C
             // verify required parameter 'displayPreferencesDto' is not null or undefined
             assertParamExists('updateDisplayPreferences', 'displayPreferencesDto', displayPreferencesDto)
             const localVarPath = `/DisplayPreferences/{displayPreferencesId}`
-                .replace(`{${"displayPreferencesId"}}`, encodeURIComponent(String(displayPreferencesId)));
+                .replace('{displayPreferencesId}', encodeURIComponent(String(displayPreferencesId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

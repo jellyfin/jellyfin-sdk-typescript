@@ -19,7 +19,7 @@
 
 export const MediaStreamProtocol = {
     Http: 'http',
-    Hls: 'hls'
+    Hls: 'hls',
 } as const;
 
 export type MediaStreamProtocol = typeof MediaStreamProtocol[keyof typeof MediaStreamProtocol];

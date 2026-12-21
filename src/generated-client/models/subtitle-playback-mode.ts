@@ -22,7 +22,7 @@ export const SubtitlePlaybackMode = {
     Always: 'Always',
     OnlyForced: 'OnlyForced',
     None: 'None',
-    Smart: 'Smart'
+    Smart: 'Smart',
 } as const;
 
 export type SubtitlePlaybackMode = typeof SubtitlePlaybackMode[keyof typeof SubtitlePlaybackMode];

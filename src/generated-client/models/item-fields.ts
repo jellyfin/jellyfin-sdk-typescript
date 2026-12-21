@@ -66,7 +66,7 @@ export const ItemFields = {
     ExtraIds: 'ExtraIds',
     LocalTrailerCount: 'LocalTrailerCount',
     IsHd: 'IsHD',
-    SpecialFeatureCount: 'SpecialFeatureCount'
+    SpecialFeatureCount: 'SpecialFeatureCount',
 } as const;
 
 export type ItemFields = typeof ItemFields[keyof typeof ItemFields];

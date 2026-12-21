@@ -26,7 +26,7 @@ export const GroupUpdateType = {
     PlayQueue: 'PlayQueue',
     NotInGroup: 'NotInGroup',
     GroupDoesNotExist: 'GroupDoesNotExist',
-    LibraryAccessDenied: 'LibraryAccessDenied'
+    LibraryAccessDenied: 'LibraryAccessDenied',
 } as const;
 
 export type GroupUpdateType = typeof GroupUpdateType[keyof typeof GroupUpdateType];
