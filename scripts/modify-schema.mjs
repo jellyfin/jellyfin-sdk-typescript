@@ -15,6 +15,16 @@ import fs from 'fs/promises';
 			return value.allOf[0];
 		}
 
+		// remove OpenAPI 3.1 reference siblings
+		if (value?.$ref) {
+			return { $ref: value.$ref };
+		}
+
+		// add deprecation notices to enum values
+		if (value?.const && value.deprecated) {
+			value.description = `@deprecated ${value.description ?? ''}`.trim();
+		}
+
 		return value;
 	});
 
