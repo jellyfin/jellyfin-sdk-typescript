@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * General command websocket message.
  */
 export interface GeneralCommandMessage {
-    'Data'?: GeneralCommand;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: GeneralCommand | null;
     /**
      * Gets or sets the message id.
      */

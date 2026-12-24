@@ -18,9 +18,18 @@
  */
 
 export const TransportStreamTimestamp = {
+    /**
+    * The stream contains no timestamps.
+    */
     None: 'None',
+    /**
+    * The stream contains zero-value timestamps.
+    */
     Zero: 'Zero',
-    Valid: 'Valid'
+    /**
+    * The stream contains valid timestamps.
+    */
+    Valid: 'Valid',
 } as const;
 
 export type TransportStreamTimestamp = typeof TransportStreamTimestamp[keyof typeof TransportStreamTimestamp];

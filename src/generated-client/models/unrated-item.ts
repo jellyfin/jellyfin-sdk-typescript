@@ -18,15 +18,42 @@
  */
 
 export const UnratedItem = {
+    /**
+    * A movie.
+    */
     Movie: 'Movie',
+    /**
+    * A trailer.
+    */
     Trailer: 'Trailer',
+    /**
+    * A series.
+    */
     Series: 'Series',
+    /**
+    * Music.
+    */
     Music: 'Music',
+    /**
+    * A book.
+    */
     Book: 'Book',
+    /**
+    * A live TV channel.
+    */
     LiveTvChannel: 'LiveTvChannel',
+    /**
+    * A live TV program.
+    */
     LiveTvProgram: 'LiveTvProgram',
+    /**
+    * Channel content.
+    */
     ChannelContent: 'ChannelContent',
-    Other: 'Other'
+    /**
+    * Another type, not covered by the other fields.
+    */
+    Other: 'Other',
 } as const;
 
 export type UnratedItem = typeof UnratedItem[keyof typeof UnratedItem];

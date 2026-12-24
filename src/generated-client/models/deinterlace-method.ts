@@ -18,8 +18,14 @@
  */
 
 export const DeinterlaceMethod = {
+    /**
+    * YADIF.
+    */
     Yadif: 'yadif',
-    Bwdif: 'bwdif'
+    /**
+    * BWDIF.
+    */
+    Bwdif: 'bwdif',
 } as const;
 
 export type DeinterlaceMethod = typeof DeinterlaceMethod[keyof typeof DeinterlaceMethod];

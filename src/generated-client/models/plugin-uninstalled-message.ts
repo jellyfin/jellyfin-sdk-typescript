@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Plugin uninstalled message.
  */
 export interface PluginUninstalledMessage {
-    'Data'?: PluginInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: PluginInfo | null;
     /**
      * Gets or sets the message id.
      */

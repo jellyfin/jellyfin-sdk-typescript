@@ -18,11 +18,26 @@
  */
 
 export const SubtitleDeliveryMethod = {
+    /**
+    * Burn the subtitles in the video track.
+    */
     Encode: 'Encode',
+    /**
+    * Embed the subtitles in the file or stream.
+    */
     Embed: 'Embed',
+    /**
+    * Serve the subtitles as an external file.
+    */
     External: 'External',
+    /**
+    * Serve the subtitles as a separate HLS stream.
+    */
     Hls: 'Hls',
-    Drop: 'Drop'
+    /**
+    * Drop the subtitle.
+    */
+    Drop: 'Drop',
 } as const;
 
 export type SubtitleDeliveryMethod = typeof SubtitleDeliveryMethod[keyof typeof SubtitleDeliveryMethod];

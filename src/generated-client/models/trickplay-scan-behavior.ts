@@ -18,8 +18,14 @@
  */
 
 export const TrickplayScanBehavior = {
+    /**
+    * Starts generation, only return once complete.
+    */
     Blocking: 'Blocking',
-    NonBlocking: 'NonBlocking'
+    /**
+    * Start generation, return immediately.
+    */
+    NonBlocking: 'NonBlocking',
 } as const;
 
 export type TrickplayScanBehavior = typeof TrickplayScanBehavior[keyof typeof TrickplayScanBehavior];

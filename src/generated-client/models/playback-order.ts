@@ -18,8 +18,14 @@
  */
 
 export const PlaybackOrder = {
+    /**
+    * Sorted playlist.
+    */
     Default: 'Default',
-    Shuffle: 'Shuffle'
+    /**
+    * Shuffled playlist.
+    */
+    Shuffle: 'Shuffle',
 } as const;
 
 export type PlaybackOrder = typeof PlaybackOrder[keyof typeof PlaybackOrder];

@@ -18,10 +18,22 @@
  */
 
 export const TaskCompletionStatus = {
+    /**
+    * The completed.
+    */
     Completed: 'Completed',
+    /**
+    * The failed.
+    */
     Failed: 'Failed',
+    /**
+    * Manually cancelled by the user.
+    */
     Cancelled: 'Cancelled',
-    Aborted: 'Aborted'
+    /**
+    * Aborted due to a system failure or shutdown.
+    */
+    Aborted: 'Aborted',
 } as const;
 
 export type TaskCompletionStatus = typeof TaskCompletionStatus[keyof typeof TaskCompletionStatus];

@@ -18,19 +18,58 @@
  */
 
 export const CollectionType = {
+    /**
+    * Unknown collection.
+    */
     Unknown: 'unknown',
+    /**
+    * Movies collection.
+    */
     Movies: 'movies',
+    /**
+    * Tv shows collection.
+    */
     Tvshows: 'tvshows',
+    /**
+    * Music collection.
+    */
     Music: 'music',
+    /**
+    * Music videos collection.
+    */
     Musicvideos: 'musicvideos',
+    /**
+    * Trailers collection.
+    */
     Trailers: 'trailers',
+    /**
+    * Home videos collection.
+    */
     Homevideos: 'homevideos',
+    /**
+    * Box sets collection.
+    */
     Boxsets: 'boxsets',
+    /**
+    * Books collection.
+    */
     Books: 'books',
+    /**
+    * Photos collection.
+    */
     Photos: 'photos',
+    /**
+    * Live tv collection.
+    */
     Livetv: 'livetv',
+    /**
+    * Playlists collection.
+    */
     Playlists: 'playlists',
-    Folders: 'folders'
+    /**
+    * Folders collection.
+    */
+    Folders: 'folders',
 } as const;
 
 export type CollectionType = typeof CollectionType[keyof typeof CollectionType];

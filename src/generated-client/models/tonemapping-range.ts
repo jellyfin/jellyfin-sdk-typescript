@@ -18,9 +18,18 @@
  */
 
 export const TonemappingRange = {
+    /**
+    * Auto.
+    */
     Auto: 'auto',
+    /**
+    * TV.
+    */
     Tv: 'tv',
-    Pc: 'pc'
+    /**
+    * PC.
+    */
+    Pc: 'pc',
 } as const;
 
 export type TonemappingRange = typeof TonemappingRange[keyof typeof TonemappingRange];

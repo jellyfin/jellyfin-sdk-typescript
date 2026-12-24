@@ -47,8 +47,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'index' is not null or undefined
             assertParamExists('deleteSubtitle', 'index', index)
             const localVarPath = `/Videos/{itemId}/Subtitles/{index}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{index}', encodeURIComponent(String(index)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -88,8 +88,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'subtitleId' is not null or undefined
             assertParamExists('downloadRemoteSubtitles', 'subtitleId', subtitleId)
             const localVarPath = `/Items/{itemId}/RemoteSearch/Subtitles/{subtitleId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"subtitleId"}}`, encodeURIComponent(String(subtitleId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{subtitleId}', encodeURIComponent(String(subtitleId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -126,7 +126,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getFallbackFont', 'name', name)
             const localVarPath = `/FallbackFont/Fonts/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -196,7 +196,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'subtitleId' is not null or undefined
             assertParamExists('getRemoteSubtitles', 'subtitleId', subtitleId)
             const localVarPath = `/Providers/Subtitles/Subtitles/{subtitleId}`
-                .replace(`{${"subtitleId"}}`, encodeURIComponent(String(subtitleId)));
+                .replace('{subtitleId}', encodeURIComponent(String(subtitleId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -236,11 +236,12 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
          * @param {number} [endPositionTicks] Optional. The end position of the subtitle in ticks.
          * @param {boolean} [copyTimestamps] Optional. Whether to copy the timestamps.
          * @param {boolean} [addVttTimeMap] Optional. Whether to add a VTT time map.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {number} [startPositionTicks] The start position of the subtitle in ticks.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubtitle: async (routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, startPositionTicks?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSubtitle: async (routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, vttTimestampMapMpegts?: number, startPositionTicks?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'routeItemId' is not null or undefined
             assertParamExists('getSubtitle', 'routeItemId', routeItemId)
             // verify required parameter 'routeMediaSourceId' is not null or undefined
@@ -250,10 +251,10 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'routeFormat' is not null or undefined
             assertParamExists('getSubtitle', 'routeFormat', routeFormat)
             const localVarPath = `/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/Stream.{routeFormat}`
-                .replace(`{${"routeItemId"}}`, encodeURIComponent(String(routeItemId)))
-                .replace(`{${"routeMediaSourceId"}}`, encodeURIComponent(String(routeMediaSourceId)))
-                .replace(`{${"routeIndex"}}`, encodeURIComponent(String(routeIndex)))
-                .replace(`{${"routeFormat"}}`, encodeURIComponent(String(routeFormat)));
+                .replace('{routeItemId}', encodeURIComponent(String(routeItemId)))
+                .replace('{routeMediaSourceId}', encodeURIComponent(String(routeMediaSourceId)))
+                .replace('{routeIndex}', encodeURIComponent(String(routeIndex)))
+                .replace('{routeFormat}', encodeURIComponent(String(routeFormat)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -293,6 +294,10 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['addVttTimeMap'] = addVttTimeMap;
             }
 
+            if (vttTimestampMapMpegts !== undefined) {
+                localVarQueryParameter['vttTimestampMapMpegts'] = vttTimestampMapMpegts;
+            }
+
             if (startPositionTicks !== undefined) {
                 localVarQueryParameter['startPositionTicks'] = startPositionTicks;
             }
@@ -315,10 +320,11 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
          * @param {number} index The subtitle stream index.
          * @param {string} mediaSourceId The media source id.
          * @param {number} segmentLength The subtitle segment length.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubtitlePlaylist: async (itemId: string, index: number, mediaSourceId: string, segmentLength: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSubtitlePlaylist: async (itemId: string, index: number, mediaSourceId: string, segmentLength: number, vttTimestampMapMpegts?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getSubtitlePlaylist', 'itemId', itemId)
             // verify required parameter 'index' is not null or undefined
@@ -328,9 +334,9 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'segmentLength' is not null or undefined
             assertParamExists('getSubtitlePlaylist', 'segmentLength', segmentLength)
             const localVarPath = `/Videos/{itemId}/{mediaSourceId}/Subtitles/{index}/subtitles.m3u8`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"index"}}`, encodeURIComponent(String(index)))
-                .replace(`{${"mediaSourceId"}}`, encodeURIComponent(String(mediaSourceId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{index}', encodeURIComponent(String(index)))
+                .replace('{mediaSourceId}', encodeURIComponent(String(mediaSourceId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -347,6 +353,10 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
 
             if (segmentLength !== undefined) {
                 localVarQueryParameter['segmentLength'] = segmentLength;
+            }
+
+            if (vttTimestampMapMpegts !== undefined) {
+                localVarQueryParameter['vttTimestampMapMpegts'] = vttTimestampMapMpegts;
             }
 
             localVarHeaderParameter['Accept'] = 'application/x-mpegURL,application/json,application/json; profile=CamelCase,application/json; profile=PascalCase,text/html';
@@ -376,10 +386,11 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
          * @param {number} [endPositionTicks] Optional. The end position of the subtitle in ticks.
          * @param {boolean} [copyTimestamps] Optional. Whether to copy the timestamps.
          * @param {boolean} [addVttTimeMap] Optional. Whether to add a VTT time map.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubtitleWithTicks: async (routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeStartPositionTicks: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, startPositionTicks?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSubtitleWithTicks: async (routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeStartPositionTicks: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, startPositionTicks?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, vttTimestampMapMpegts?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'routeItemId' is not null or undefined
             assertParamExists('getSubtitleWithTicks', 'routeItemId', routeItemId)
             // verify required parameter 'routeMediaSourceId' is not null or undefined
@@ -391,11 +402,11 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'routeFormat' is not null or undefined
             assertParamExists('getSubtitleWithTicks', 'routeFormat', routeFormat)
             const localVarPath = `/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/Stream.{routeFormat}`
-                .replace(`{${"routeItemId"}}`, encodeURIComponent(String(routeItemId)))
-                .replace(`{${"routeMediaSourceId"}}`, encodeURIComponent(String(routeMediaSourceId)))
-                .replace(`{${"routeIndex"}}`, encodeURIComponent(String(routeIndex)))
-                .replace(`{${"routeStartPositionTicks"}}`, encodeURIComponent(String(routeStartPositionTicks)))
-                .replace(`{${"routeFormat"}}`, encodeURIComponent(String(routeFormat)));
+                .replace('{routeItemId}', encodeURIComponent(String(routeItemId)))
+                .replace('{routeMediaSourceId}', encodeURIComponent(String(routeMediaSourceId)))
+                .replace('{routeIndex}', encodeURIComponent(String(routeIndex)))
+                .replace('{routeStartPositionTicks}', encodeURIComponent(String(routeStartPositionTicks)))
+                .replace('{routeFormat}', encodeURIComponent(String(routeFormat)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -439,6 +450,10 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
                 localVarQueryParameter['addVttTimeMap'] = addVttTimeMap;
             }
 
+            if (vttTimestampMapMpegts !== undefined) {
+                localVarQueryParameter['vttTimestampMapMpegts'] = vttTimestampMapMpegts;
+            }
+
             localVarHeaderParameter['Accept'] = 'text/*,text/html';
 
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -465,8 +480,8 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'language' is not null or undefined
             assertParamExists('searchRemoteSubtitles', 'language', language)
             const localVarPath = `/Items/{itemId}/RemoteSearch/Subtitles/{language}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"language"}}`, encodeURIComponent(String(language)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{language}', encodeURIComponent(String(language)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -510,7 +525,7 @@ export const SubtitleApiAxiosParamCreator = function (configuration?: Configurat
             // verify required parameter 'uploadSubtitleDto' is not null or undefined
             assertParamExists('uploadSubtitle', 'uploadSubtitleDto', uploadSubtitleDto)
             const localVarPath = `/Videos/{itemId}/Subtitles`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -627,12 +642,13 @@ export const SubtitleApiFp = function(configuration?: Configuration) {
          * @param {number} [endPositionTicks] Optional. The end position of the subtitle in ticks.
          * @param {boolean} [copyTimestamps] Optional. Whether to copy the timestamps.
          * @param {boolean} [addVttTimeMap] Optional. Whether to add a VTT time map.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {number} [startPositionTicks] The start position of the subtitle in ticks.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSubtitle(routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, startPositionTicks?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitle(routeItemId, routeMediaSourceId, routeIndex, routeFormat, itemId, mediaSourceId, index, format, endPositionTicks, copyTimestamps, addVttTimeMap, startPositionTicks, options);
+        async getSubtitle(routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, vttTimestampMapMpegts?: number, startPositionTicks?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitle(routeItemId, routeMediaSourceId, routeIndex, routeFormat, itemId, mediaSourceId, index, format, endPositionTicks, copyTimestamps, addVttTimeMap, vttTimestampMapMpegts, startPositionTicks, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SubtitleApi.getSubtitle']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -644,11 +660,12 @@ export const SubtitleApiFp = function(configuration?: Configuration) {
          * @param {number} index The subtitle stream index.
          * @param {string} mediaSourceId The media source id.
          * @param {number} segmentLength The subtitle segment length.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSubtitlePlaylist(itemId: string, index: number, mediaSourceId: string, segmentLength: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitlePlaylist(itemId, index, mediaSourceId, segmentLength, options);
+        async getSubtitlePlaylist(itemId: string, index: number, mediaSourceId: string, segmentLength: number, vttTimestampMapMpegts?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitlePlaylist(itemId, index, mediaSourceId, segmentLength, vttTimestampMapMpegts, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SubtitleApi.getSubtitlePlaylist']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -669,11 +686,12 @@ export const SubtitleApiFp = function(configuration?: Configuration) {
          * @param {number} [endPositionTicks] Optional. The end position of the subtitle in ticks.
          * @param {boolean} [copyTimestamps] Optional. Whether to copy the timestamps.
          * @param {boolean} [addVttTimeMap] Optional. Whether to add a VTT time map.
+         * @param {number} [vttTimestampMapMpegts] Optional. The VTT timestamp map MPEGTS value.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSubtitleWithTicks(routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeStartPositionTicks: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, startPositionTicks?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitleWithTicks(routeItemId, routeMediaSourceId, routeIndex, routeStartPositionTicks, routeFormat, itemId, mediaSourceId, index, startPositionTicks, format, endPositionTicks, copyTimestamps, addVttTimeMap, options);
+        async getSubtitleWithTicks(routeItemId: string, routeMediaSourceId: string, routeIndex: number, routeStartPositionTicks: number, routeFormat: string, itemId?: string, mediaSourceId?: string, index?: number, startPositionTicks?: number, format?: string, endPositionTicks?: number, copyTimestamps?: boolean, addVttTimeMap?: boolean, vttTimestampMapMpegts?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubtitleWithTicks(routeItemId, routeMediaSourceId, routeIndex, routeStartPositionTicks, routeFormat, itemId, mediaSourceId, index, startPositionTicks, format, endPositionTicks, copyTimestamps, addVttTimeMap, vttTimestampMapMpegts, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SubtitleApi.getSubtitleWithTicks']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -773,7 +791,7 @@ export const SubtitleApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         getSubtitle(requestParameters: SubtitleApiGetSubtitleRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getSubtitle(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.startPositionTicks, options).then((request) => request(axios, basePath));
+            return localVarFp.getSubtitle(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.vttTimestampMapMpegts, requestParameters.startPositionTicks, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -783,7 +801,7 @@ export const SubtitleApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         getSubtitlePlaylist(requestParameters: SubtitleApiGetSubtitlePlaylistRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, options).then((request) => request(axios, basePath));
+            return localVarFp.getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, requestParameters.vttTimestampMapMpegts, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -793,7 +811,7 @@ export const SubtitleApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         getSubtitleWithTicks(requestParameters: SubtitleApiGetSubtitleWithTicksRequest, options?: RawAxiosRequestConfig): AxiosPromise<File> {
-            return localVarFp.getSubtitleWithTicks(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeStartPositionTicks, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.startPositionTicks, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, options).then((request) => request(axios, basePath));
+            return localVarFp.getSubtitleWithTicks(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeStartPositionTicks, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.startPositionTicks, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.vttTimestampMapMpegts, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -928,6 +946,11 @@ export interface SubtitleApiGetSubtitleRequest {
     readonly addVttTimeMap?: boolean
 
     /**
+     * Optional. The VTT timestamp map MPEGTS value.
+     */
+    readonly vttTimestampMapMpegts?: number
+
+    /**
      * The start position of the subtitle in ticks.
      */
     readonly startPositionTicks?: number
@@ -956,6 +979,11 @@ export interface SubtitleApiGetSubtitlePlaylistRequest {
      * The subtitle segment length.
      */
     readonly segmentLength: number
+
+    /**
+     * Optional. The VTT timestamp map MPEGTS value.
+     */
+    readonly vttTimestampMapMpegts?: number
 }
 
 /**
@@ -1026,6 +1054,11 @@ export interface SubtitleApiGetSubtitleWithTicksRequest {
      * Optional. Whether to add a VTT time map.
      */
     readonly addVttTimeMap?: boolean
+
+    /**
+     * Optional. The VTT timestamp map MPEGTS value.
+     */
+    readonly vttTimestampMapMpegts?: number
 }
 
 /**
@@ -1129,7 +1162,7 @@ export class SubtitleApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public getSubtitle(requestParameters: SubtitleApiGetSubtitleRequest, options?: RawAxiosRequestConfig) {
-        return SubtitleApiFp(this.configuration).getSubtitle(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.startPositionTicks, options).then((request) => request(this.axios, this.basePath));
+        return SubtitleApiFp(this.configuration).getSubtitle(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.vttTimestampMapMpegts, requestParameters.startPositionTicks, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1140,7 +1173,7 @@ export class SubtitleApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public getSubtitlePlaylist(requestParameters: SubtitleApiGetSubtitlePlaylistRequest, options?: RawAxiosRequestConfig) {
-        return SubtitleApiFp(this.configuration).getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, options).then((request) => request(this.axios, this.basePath));
+        return SubtitleApiFp(this.configuration).getSubtitlePlaylist(requestParameters.itemId, requestParameters.index, requestParameters.mediaSourceId, requestParameters.segmentLength, requestParameters.vttTimestampMapMpegts, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1151,7 +1184,7 @@ export class SubtitleApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public getSubtitleWithTicks(requestParameters: SubtitleApiGetSubtitleWithTicksRequest, options?: RawAxiosRequestConfig) {
-        return SubtitleApiFp(this.configuration).getSubtitleWithTicks(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeStartPositionTicks, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.startPositionTicks, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, options).then((request) => request(this.axios, this.basePath));
+        return SubtitleApiFp(this.configuration).getSubtitleWithTicks(requestParameters.routeItemId, requestParameters.routeMediaSourceId, requestParameters.routeIndex, requestParameters.routeStartPositionTicks, requestParameters.routeFormat, requestParameters.itemId, requestParameters.mediaSourceId, requestParameters.index, requestParameters.startPositionTicks, requestParameters.format, requestParameters.endPositionTicks, requestParameters.copyTimestamps, requestParameters.addVttTimeMap, requestParameters.vttTimestampMapMpegts, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

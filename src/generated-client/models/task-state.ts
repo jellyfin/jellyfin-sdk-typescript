@@ -18,9 +18,18 @@
  */
 
 export const TaskState = {
+    /**
+    * The idle.
+    */
     Idle: 'Idle',
+    /**
+    * The cancelling.
+    */
     Cancelling: 'Cancelling',
-    Running: 'Running'
+    /**
+    * The running.
+    */
+    Running: 'Running',
 } as const;
 
 export type TaskState = typeof TaskState[keyof typeof TaskState];

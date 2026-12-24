@@ -31,8 +31,11 @@ export interface VirtualFolderInfo {
      * Gets or sets the locations.
      */
     'Locations'?: Array<string> | null;
-    'CollectionType'?: CollectionTypeOptions;
-    'LibraryOptions'?: LibraryOptions;
+    /**
+     * Gets or sets the type of the collection.
+     */
+    'CollectionType'?: CollectionTypeOptions | null;
+    'LibraryOptions'?: LibraryOptions | null;
     /**
      * Gets or sets the item identifier.
      */

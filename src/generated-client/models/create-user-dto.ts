@@ -14,23 +14,23 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AuthenticationInfo } from './authentication-info';
+import type { UserPolicy } from './user-policy';
 
 /**
- * Query result container.
+ * The user registration request body.
  */
-export interface AuthenticationInfoQueryResult {
+export interface CreateUserDto {
     /**
-     * Gets or sets the items.
+     * Gets or sets the username.
      */
-    'Items'?: Array<AuthenticationInfo>;
+    'Username': string;
     /**
-     * Gets or sets the total number of records available.
+     * Gets or sets the password. Required for administrator accounts.
      */
-    'TotalRecordCount'?: number;
+    'Password'?: string | null;
     /**
-     * Gets or sets the index of the first record in Items.
+     * Gets or sets the user policy.
      */
-    'StartIndex'?: number;
+    'Policy'?: UserPolicy | null;
 }
 

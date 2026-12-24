@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Play command websocket message.
  */
 export interface PlayMessage {
-    'Data'?: PlayRequest;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: PlayRequest | null;
     /**
      * Gets or sets the message id.
      */

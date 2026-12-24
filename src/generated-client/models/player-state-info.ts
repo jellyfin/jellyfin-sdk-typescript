@@ -55,7 +55,10 @@ export interface PlayerStateInfo {
      * Gets or sets the now playing media version identifier.
      */
     'MediaSourceId'?: string | null;
-    'PlayMethod'?: PlayMethod;
+    /**
+     * Gets or sets the play method.
+     */
+    'PlayMethod'?: PlayMethod | null;
     'RepeatMode'?: RepeatMode;
     'PlaybackOrder'?: PlaybackOrder;
     /**

@@ -18,11 +18,26 @@
  */
 
 export const PlayCommand = {
+    /**
+    * The play now.
+    */
     PlayNow: 'PlayNow',
+    /**
+    * The play next.
+    */
     PlayNext: 'PlayNext',
+    /**
+    * The play last.
+    */
     PlayLast: 'PlayLast',
+    /**
+    * The play instant mix.
+    */
     PlayInstantMix: 'PlayInstantMix',
-    PlayShuffle: 'PlayShuffle'
+    /**
+    * The play shuffle.
+    */
+    PlayShuffle: 'PlayShuffle',
 } as const;
 
 export type PlayCommand = typeof PlayCommand[keyof typeof PlayCommand];

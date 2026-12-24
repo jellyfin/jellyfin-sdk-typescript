@@ -42,7 +42,7 @@ export const ScheduledTaskApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('getTask', 'taskId', taskId)
             const localVarPath = `/ScheduledTasks/{taskId}`
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -122,7 +122,7 @@ export const ScheduledTaskApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('startTask', 'taskId', taskId)
             const localVarPath = `/ScheduledTasks/Running/{taskId}`
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -159,7 +159,7 @@ export const ScheduledTaskApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('stopTask', 'taskId', taskId)
             const localVarPath = `/ScheduledTasks/Running/{taskId}`
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -199,7 +199,7 @@ export const ScheduledTaskApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'taskTriggerInfo' is not null or undefined
             assertParamExists('updateTask', 'taskTriggerInfo', taskTriggerInfo)
             const localVarPath = `/ScheduledTasks/{taskId}/Triggers`
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace('{taskId}', encodeURIComponent(String(taskId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

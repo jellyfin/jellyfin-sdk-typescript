@@ -18,12 +18,30 @@
  */
 
 export const MediaStreamType = {
+    /**
+    * The audio.
+    */
     Audio: 'Audio',
+    /**
+    * The video.
+    */
     Video: 'Video',
+    /**
+    * The subtitle.
+    */
     Subtitle: 'Subtitle',
+    /**
+    * The embedded image.
+    */
     EmbeddedImage: 'EmbeddedImage',
+    /**
+    * The data.
+    */
     Data: 'Data',
-    Lyric: 'Lyric'
+    /**
+    * The lyric.
+    */
+    Lyric: 'Lyric',
 } as const;
 
 export type MediaStreamType = typeof MediaStreamType[keyof typeof MediaStreamType];

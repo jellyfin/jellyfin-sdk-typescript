@@ -17,7 +17,10 @@
 import type { BookInfo } from './book-info';
 
 export interface BookInfoRemoteSearchQuery {
-    'SearchInfo'?: BookInfo;
+    /**
+     * The lookup info for books.
+     */
+    'SearchInfo'?: BookInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

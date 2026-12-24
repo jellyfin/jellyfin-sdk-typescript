@@ -18,8 +18,14 @@
  */
 
 export const RatingType = {
+    /**
+    * The rating is a numeric score.
+    */
     Score: 'Score',
-    Likes: 'Likes'
+    /**
+    * The rating is based on likes.
+    */
+    Likes: 'Likes',
 } as const;
 
 export type RatingType = typeof RatingType[keyof typeof RatingType];

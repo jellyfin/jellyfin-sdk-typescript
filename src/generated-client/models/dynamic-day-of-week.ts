@@ -18,16 +18,46 @@
  */
 
 export const DynamicDayOfWeek = {
+    /**
+    * Sunday.
+    */
     Sunday: 'Sunday',
+    /**
+    * Monday.
+    */
     Monday: 'Monday',
+    /**
+    * Tuesday.
+    */
     Tuesday: 'Tuesday',
+    /**
+    * Wednesday.
+    */
     Wednesday: 'Wednesday',
+    /**
+    * Thursday.
+    */
     Thursday: 'Thursday',
+    /**
+    * Friday.
+    */
     Friday: 'Friday',
+    /**
+    * Saturday.
+    */
     Saturday: 'Saturday',
+    /**
+    * All days of the week.
+    */
     Everyday: 'Everyday',
+    /**
+    * A week day, or Monday-Friday.
+    */
     Weekday: 'Weekday',
-    Weekend: 'Weekend'
+    /**
+    * Saturday and Sunday.
+    */
+    Weekend: 'Weekend',
 } as const;
 
 export type DynamicDayOfWeek = typeof DynamicDayOfWeek[keyof typeof DynamicDayOfWeek];

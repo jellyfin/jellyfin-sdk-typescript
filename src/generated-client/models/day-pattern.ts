@@ -18,9 +18,18 @@
  */
 
 export const DayPattern = {
+    /**
+    * Every day.
+    */
     Daily: 'Daily',
+    /**
+    * Monday through Friday.
+    */
     Weekdays: 'Weekdays',
-    Weekends: 'Weekends'
+    /**
+    * Saturday and Sunday.
+    */
+    Weekends: 'Weekends',
 } as const;
 
 export type DayPattern = typeof DayPattern[keyof typeof DayPattern];

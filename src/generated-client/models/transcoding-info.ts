@@ -67,7 +67,10 @@ export interface TranscodingInfo {
      * Gets or sets the audio channels.
      */
     'AudioChannels'?: number | null;
-    'HardwareAccelerationType'?: HardwareAccelerationType;
+    /**
+     * Gets or sets the hardware acceleration type.
+     */
+    'HardwareAccelerationType'?: HardwareAccelerationType | null;
     /**
      * Gets or sets the transcode reasons.
      */

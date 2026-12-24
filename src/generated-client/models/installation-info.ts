@@ -44,6 +44,9 @@ export interface InstallationInfo {
      * Gets or sets a checksum for the binary.
      */
     'Checksum'?: string | null;
-    'PackageInfo'?: PackageInfo;
+    /**
+     * Gets or sets package information for the installation.
+     */
+    'PackageInfo'?: PackageInfo | null;
 }
 

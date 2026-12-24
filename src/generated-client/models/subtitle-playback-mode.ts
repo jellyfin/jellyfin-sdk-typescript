@@ -18,11 +18,26 @@
  */
 
 export const SubtitlePlaybackMode = {
+    /**
+    * The default subtitle playback mode.
+    */
     Default: 'Default',
+    /**
+    * Always show subtitles.
+    */
     Always: 'Always',
+    /**
+    * Only show forced subtitles.
+    */
     OnlyForced: 'OnlyForced',
+    /**
+    * Don&#39;t show subtitles.
+    */
     None: 'None',
-    Smart: 'Smart'
+    /**
+    * Only show subtitles when the current audio stream is in a different language.
+    */
+    Smart: 'Smart',
 } as const;
 
 export type SubtitlePlaybackMode = typeof SubtitlePlaybackMode[keyof typeof SubtitlePlaybackMode];

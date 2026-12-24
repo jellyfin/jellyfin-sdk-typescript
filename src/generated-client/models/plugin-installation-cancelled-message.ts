@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Plugin installation cancelled message.
  */
 export interface PluginInstallationCancelledMessage {
-    'Data'?: InstallationInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: InstallationInfo | null;
     /**
      * Gets or sets the message id.
      */

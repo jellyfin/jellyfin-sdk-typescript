@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Package installing message.
  */
 export interface PluginInstallingMessage {
-    'Data'?: InstallationInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: InstallationInfo | null;
     /**
      * Gets or sets the message id.
      */

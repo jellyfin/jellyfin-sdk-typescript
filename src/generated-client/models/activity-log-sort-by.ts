@@ -18,13 +18,34 @@
  */
 
 export const ActivityLogSortBy = {
+    /**
+    * Sort by name.
+    */
     Name: 'Name',
+    /**
+    * Sort by overview.
+    */
     Overiew: 'Overiew',
+    /**
+    * Sort by short overview.
+    */
     ShortOverview: 'ShortOverview',
+    /**
+    * Sort by type.
+    */
     Type: 'Type',
+    /**
+    * Sort by date.
+    */
     DateCreated: 'DateCreated',
+    /**
+    * Sort by username.
+    */
     Username: 'Username',
-    LogSeverity: 'LogSeverity'
+    /**
+    * Sort by severity.
+    */
+    LogSeverity: 'LogSeverity',
 } as const;
 
 export type ActivityLogSortBy = typeof ActivityLogSortBy[keyof typeof ActivityLogSortBy];

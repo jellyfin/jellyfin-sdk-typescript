@@ -25,6 +25,7 @@ export * from './api/display-preference-api';
 export * from './api/environment-api';
 export * from './api/filter-api';
 export * from './api/genre-api';
+export * from './api/hls-segment-api';
 export * from './api/image-api';
 export * from './api/instant-mix-api';
 export * from './api/item-lookup-api';

@@ -18,9 +18,18 @@
  */
 
 export const PlayMethod = {
+    /**
+    * The media is transcoded before it is sent to the client.
+    */
     Transcode: 'Transcode',
+    /**
+    * The media is remuxed into a compatible container but the streams are not re-encoded.
+    */
     DirectStream: 'DirectStream',
-    DirectPlay: 'DirectPlay'
+    /**
+    * The media is sent to the client as-is.
+    */
+    DirectPlay: 'DirectPlay',
 } as const;
 
 export type PlayMethod = typeof PlayMethod[keyof typeof PlayMethod];

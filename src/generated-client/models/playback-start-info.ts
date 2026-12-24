@@ -36,7 +36,10 @@ export interface PlaybackStartInfo {
      * Gets or sets a value indicating whether this instance can seek.
      */
     'CanSeek'?: boolean;
-    'Item'?: BaseItemDto;
+    /**
+     * Gets or sets the item.
+     */
+    'Item'?: BaseItemDto | null;
     /**
      * Gets or sets the item identifier.
      */

@@ -18,11 +18,26 @@
  */
 
 export const MediaType = {
+    /**
+    * Unknown media type.
+    */
     Unknown: 'Unknown',
+    /**
+    * Video media.
+    */
     Video: 'Video',
+    /**
+    * Audio media.
+    */
     Audio: 'Audio',
+    /**
+    * Photo media.
+    */
     Photo: 'Photo',
-    Book: 'Book'
+    /**
+    * Book media.
+    */
+    Book: 'Book',
 } as const;
 
 export type MediaType = typeof MediaType[keyof typeof MediaType];

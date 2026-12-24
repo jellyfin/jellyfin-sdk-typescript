@@ -39,7 +39,10 @@ export interface TaskInfo {
      * Gets or sets the id.
      */
     'Id'?: string | null;
-    'LastExecutionResult'?: TaskResult;
+    /**
+     * Gets or sets the last execution result.
+     */
+    'LastExecutionResult'?: TaskResult | null;
     /**
      * Gets or sets the triggers.
      */

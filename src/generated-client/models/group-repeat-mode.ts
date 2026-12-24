@@ -18,9 +18,18 @@
  */
 
 export const GroupRepeatMode = {
+    /**
+    * Repeat one item only.
+    */
     RepeatOne: 'RepeatOne',
+    /**
+    * Cycle the playlist.
+    */
     RepeatAll: 'RepeatAll',
-    RepeatNone: 'RepeatNone'
+    /**
+    * Do not repeat.
+    */
+    RepeatNone: 'RepeatNone',
 } as const;
 
 export type GroupRepeatMode = typeof GroupRepeatMode[keyof typeof GroupRepeatMode];

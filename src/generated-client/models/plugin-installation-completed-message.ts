@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Plugin installation completed message.
  */
 export interface PluginInstallationCompletedMessage {
-    'Data'?: InstallationInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: InstallationInfo | null;
     /**
      * Gets or sets the message id.
      */

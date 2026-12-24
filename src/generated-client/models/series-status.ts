@@ -18,9 +18,18 @@
  */
 
 export const SeriesStatus = {
+    /**
+    * The continuing status. This indicates that a series is currently releasing.
+    */
     Continuing: 'Continuing',
+    /**
+    * The ended status. This indicates that a series has completed and is no longer being released.
+    */
     Ended: 'Ended',
-    Unreleased: 'Unreleased'
+    /**
+    * The unreleased status. This indicates that a series has not been released yet.
+    */
+    Unreleased: 'Unreleased',
 } as const;
 
 export type SeriesStatus = typeof SeriesStatus[keyof typeof SeriesStatus];

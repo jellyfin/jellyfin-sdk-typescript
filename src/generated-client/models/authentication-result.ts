@@ -23,8 +23,14 @@ import type { UserDto } from './user-dto';
  * A class representing an authentication result.
  */
 export interface AuthenticationResult {
-    'User'?: UserDto;
-    'SessionInfo'?: SessionInfoDto;
+    /**
+     * Gets or sets the user.
+     */
+    'User'?: UserDto | null;
+    /**
+     * Gets or sets the session info.
+     */
+    'SessionInfo'?: SessionInfoDto | null;
     /**
      * Gets or sets the access token.
      */

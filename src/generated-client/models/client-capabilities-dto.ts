@@ -42,7 +42,10 @@ export interface ClientCapabilitiesDto {
      * Gets or sets a value indicating whether session supports a persistent identifier.
      */
     'SupportsPersistentIdentifier'?: boolean;
-    'DeviceProfile'?: DeviceProfile;
+    /**
+     * Gets or sets the device profile.
+     */
+    'DeviceProfile'?: DeviceProfile | null;
     /**
      * Gets or sets the app store url.
      */

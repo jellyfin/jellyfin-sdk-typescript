@@ -13,13 +13,31 @@
 
 
 
+/**
+ * The 3D video layout format.
+ */
 
 export const Video3DFormat = {
+    /**
+    * Half side-by-side format.
+    */
     HalfSideBySide: 'HalfSideBySide',
+    /**
+    * Full side-by-side format.
+    */
     FullSideBySide: 'FullSideBySide',
+    /**
+    * Full top-and-bottom format.
+    */
     FullTopAndBottom: 'FullTopAndBottom',
+    /**
+    * Half top-and-bottom format.
+    */
     HalfTopAndBottom: 'HalfTopAndBottom',
-    Mvc: 'MVC'
+    /**
+    * Multiview Video Coding format.
+    */
+    Mvc: 'MVC',
 } as const;
 
 export type Video3DFormat = typeof Video3DFormat[keyof typeof Video3DFormat];

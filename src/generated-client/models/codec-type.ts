@@ -18,9 +18,18 @@
  */
 
 export const CodecType = {
+    /**
+    * The profile applies to a video codec.
+    */
     Video: 'Video',
+    /**
+    * The profile applies to the audio codec of a video stream.
+    */
     VideoAudio: 'VideoAudio',
-    Audio: 'Audio'
+    /**
+    * The profile applies to an audio codec.
+    */
+    Audio: 'Audio',
 } as const;
 
 export type CodecType = typeof CodecType[keyof typeof CodecType];

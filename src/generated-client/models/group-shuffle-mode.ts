@@ -18,8 +18,14 @@
  */
 
 export const GroupShuffleMode = {
+    /**
+    * Sorted playlist.
+    */
     Sorted: 'Sorted',
-    Shuffle: 'Shuffle'
+    /**
+    * Shuffled playlist.
+    */
+    Shuffle: 'Shuffle',
 } as const;
 
 export type GroupShuffleMode = typeof GroupShuffleMode[keyof typeof GroupShuffleMode];

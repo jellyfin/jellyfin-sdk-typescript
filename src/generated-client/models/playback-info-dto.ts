@@ -52,7 +52,10 @@ export interface PlaybackInfoDto {
      * Gets or sets the live stream id.
      */
     'LiveStreamId'?: string | null;
-    'DeviceProfile'?: DeviceProfile;
+    /**
+     * Gets or sets the device profile.
+     */
+    'DeviceProfile'?: DeviceProfile | null;
     /**
      * Gets or sets a value indicating whether to enable direct play.
      */

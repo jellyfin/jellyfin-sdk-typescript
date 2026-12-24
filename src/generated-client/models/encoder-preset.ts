@@ -18,17 +18,50 @@
  */
 
 export const EncoderPreset = {
+    /**
+    * Auto preset.
+    */
     Auto: 'auto',
+    /**
+    * Placebo preset.
+    */
     Placebo: 'placebo',
+    /**
+    * Veryslow preset.
+    */
     Veryslow: 'veryslow',
+    /**
+    * Slower preset.
+    */
     Slower: 'slower',
+    /**
+    * Slow preset.
+    */
     Slow: 'slow',
+    /**
+    * Medium preset.
+    */
     Medium: 'medium',
+    /**
+    * Fast preset.
+    */
     Fast: 'fast',
+    /**
+    * Faster preset.
+    */
     Faster: 'faster',
+    /**
+    * Veryfast preset.
+    */
     Veryfast: 'veryfast',
+    /**
+    * Superfast preset.
+    */
     Superfast: 'superfast',
-    Ultrafast: 'ultrafast'
+    /**
+    * Ultrafast preset.
+    */
+    Ultrafast: 'ultrafast',
 } as const;
 
 export type EncoderPreset = typeof EncoderPreset[keyof typeof EncoderPreset];

@@ -23,7 +23,10 @@ import type { TimerEventInfo } from './timer-event-info';
  * Series timer created message.
  */
 export interface SeriesTimerCreatedMessage {
-    'Data'?: TimerEventInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: TimerEventInfo | null;
     /**
      * Gets or sets the message id.
      */

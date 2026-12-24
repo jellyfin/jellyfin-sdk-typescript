@@ -18,8 +18,14 @@
  */
 
 export const PlayAccess = {
+    /**
+    * The item can be played.
+    */
     Full: 'Full',
-    None: 'None'
+    /**
+    * The item cannot be played.
+    */
+    None: 'None',
 } as const;
 
 export type PlayAccess = typeof PlayAccess[keyof typeof PlayAccess];

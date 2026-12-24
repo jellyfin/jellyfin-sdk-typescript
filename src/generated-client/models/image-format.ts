@@ -18,12 +18,30 @@
  */
 
 export const ImageFormat = {
+    /**
+    * BMP format.
+    */
     Bmp: 'Bmp',
+    /**
+    * GIF format.
+    */
     Gif: 'Gif',
+    /**
+    * JPG format.
+    */
     Jpg: 'Jpg',
+    /**
+    * PNG format.
+    */
     Png: 'Png',
+    /**
+    * WEBP format.
+    */
     Webp: 'Webp',
-    Svg: 'Svg'
+    /**
+    * SVG format.
+    */
+    Svg: 'Svg',
 } as const;
 
 export type ImageFormat = typeof ImageFormat[keyof typeof ImageFormat];

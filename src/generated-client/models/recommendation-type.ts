@@ -13,14 +13,35 @@
 
 
 
+/**
+ * The type of recommendation reason for an item.
+ */
 
 export const RecommendationType = {
+    /**
+    * The item is similar to a recently played item.
+    */
     SimilarToRecentlyPlayed: 'SimilarToRecentlyPlayed',
+    /**
+    * The item is similar to a liked item.
+    */
     SimilarToLikedItem: 'SimilarToLikedItem',
+    /**
+    * The item has a director in common with a recently played item.
+    */
     HasDirectorFromRecentlyPlayed: 'HasDirectorFromRecentlyPlayed',
+    /**
+    * The item has an actor in common with a recently played item.
+    */
     HasActorFromRecentlyPlayed: 'HasActorFromRecentlyPlayed',
+    /**
+    * The item has a director that the user liked.
+    */
     HasLikedDirector: 'HasLikedDirector',
-    HasLikedActor: 'HasLikedActor'
+    /**
+    * The item has an actor that the user liked.
+    */
+    HasLikedActor: 'HasLikedActor',
 } as const;
 
 export type RecommendationType = typeof RecommendationType[keyof typeof RecommendationType];

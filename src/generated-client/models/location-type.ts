@@ -18,10 +18,22 @@
  */
 
 export const LocationType = {
+    /**
+    * The file system.
+    */
     FileSystem: 'FileSystem',
+    /**
+    * The remote.
+    */
     Remote: 'Remote',
+    /**
+    * The virtual.
+    */
     Virtual: 'Virtual',
-    Offline: 'Offline'
+    /**
+    * The offline.
+    */
+    Offline: 'Offline',
 } as const;
 
 export type LocationType = typeof LocationType[keyof typeof LocationType];

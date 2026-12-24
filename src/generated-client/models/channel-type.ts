@@ -18,8 +18,14 @@
  */
 
 export const ChannelType = {
+    /**
+    * The TV.
+    */
     Tv: 'TV',
-    Radio: 'Radio'
+    /**
+    * The radio.
+    */
+    Radio: 'Radio',
 } as const;
 
 export type ChannelType = typeof ChannelType[keyof typeof ChannelType];

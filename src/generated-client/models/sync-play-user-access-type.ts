@@ -18,9 +18,18 @@
  */
 
 export const SyncPlayUserAccessType = {
+    /**
+    * User can create groups and join them.
+    */
     CreateAndJoinGroups: 'CreateAndJoinGroups',
+    /**
+    * User can only join already existing groups.
+    */
     JoinGroups: 'JoinGroups',
-    None: 'None'
+    /**
+    * SyncPlay is disabled for the user.
+    */
+    None: 'None',
 } as const;
 
 export type SyncPlayUserAccessType = typeof SyncPlayUserAccessType[keyof typeof SyncPlayUserAccessType];

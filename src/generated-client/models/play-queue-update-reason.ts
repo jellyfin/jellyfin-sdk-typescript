@@ -18,16 +18,46 @@
  */
 
 export const PlayQueueUpdateReason = {
+    /**
+    * A user is requesting to play a new playlist.
+    */
     NewPlaylist: 'NewPlaylist',
+    /**
+    * A user is changing the playing item.
+    */
     SetCurrentItem: 'SetCurrentItem',
+    /**
+    * A user is removing items from the playlist.
+    */
     RemoveItems: 'RemoveItems',
+    /**
+    * A user is moving an item in the playlist.
+    */
     MoveItem: 'MoveItem',
+    /**
+    * A user is adding items the queue.
+    */
     Queue: 'Queue',
+    /**
+    * A user is adding items to the queue, after the currently playing item.
+    */
     QueueNext: 'QueueNext',
+    /**
+    * A user is requesting the next item in queue.
+    */
     NextItem: 'NextItem',
+    /**
+    * A user is requesting the previous item in queue.
+    */
     PreviousItem: 'PreviousItem',
+    /**
+    * A user is changing repeat mode.
+    */
     RepeatMode: 'RepeatMode',
-    ShuffleMode: 'ShuffleMode'
+    /**
+    * A user is changing shuffle mode.
+    */
+    ShuffleMode: 'ShuffleMode',
 } as const;
 
 export type PlayQueueUpdateReason = typeof PlayQueueUpdateReason[keyof typeof PlayQueueUpdateReason];

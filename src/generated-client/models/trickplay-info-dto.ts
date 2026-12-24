@@ -14,7 +14,7 @@
 
 
 /**
- * The trickplay api model.
+ * The trick play API model.
  */
 export interface TrickplayInfoDto {
     /**
@@ -38,7 +38,7 @@ export interface TrickplayInfoDto {
      */
     'ThumbnailCount'?: number;
     /**
-     * Gets the interval in milliseconds between each trickplay thumbnail.
+     * Gets the interval in milliseconds between each trick play thumbnail.
      */
     'Interval'?: number;
     /**

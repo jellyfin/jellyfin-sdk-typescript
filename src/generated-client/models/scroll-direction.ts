@@ -18,8 +18,14 @@
  */
 
 export const ScrollDirection = {
+    /**
+    * Horizontal scrolling direction.
+    */
     Horizontal: 'Horizontal',
-    Vertical: 'Vertical'
+    /**
+    * Vertical scrolling direction.
+    */
+    Vertical: 'Vertical',
 } as const;
 
 export type ScrollDirection = typeof ScrollDirection[keyof typeof ScrollDirection];

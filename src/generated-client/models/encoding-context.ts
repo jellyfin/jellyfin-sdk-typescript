@@ -18,8 +18,14 @@
  */
 
 export const EncodingContext = {
+    /**
+    * The media is transcoded on the fly and delivered as a stream.
+    */
     Streaming: 'Streaming',
-    Static: 'Static'
+    /**
+    * The media is transcoded to a static file.
+    */
+    Static: 'Static',
 } as const;
 
 export type EncodingContext = typeof EncodingContext[keyof typeof EncodingContext];

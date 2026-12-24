@@ -15,10 +15,22 @@
 
 
 export const MetadataRefreshMode = {
+    /**
+    * The none.
+    */
     None: 'None',
+    /**
+    * The validation only.
+    */
     ValidationOnly: 'ValidationOnly',
+    /**
+    * Providers will be executed based on default rules.
+    */
     Default: 'Default',
-    FullRefresh: 'FullRefresh'
+    /**
+    * All providers will be executed to search for new metadata.
+    */
+    FullRefresh: 'FullRefresh',
 } as const;
 
 export type MetadataRefreshMode = typeof MetadataRefreshMode[keyof typeof MetadataRefreshMode];

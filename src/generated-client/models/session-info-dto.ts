@@ -41,12 +41,18 @@ import type { TranscodingInfo } from './transcoding-info';
  * Session info DTO.
  */
 export interface SessionInfoDto {
-    'PlayState'?: PlayerStateInfo;
+    /**
+     * Gets or sets the play state.
+     */
+    'PlayState'?: PlayerStateInfo | null;
     /**
      * Gets or sets the additional users.
      */
     'AdditionalUsers'?: Array<SessionUserInfo> | null;
-    'Capabilities'?: ClientCapabilitiesDto;
+    /**
+     * Gets or sets the client capabilities.
+     */
+    'Capabilities'?: ClientCapabilitiesDto | null;
     /**
      * Gets or sets the remote end point.
      */
@@ -91,8 +97,14 @@ export interface SessionInfoDto {
      * Gets or sets the type of the device.
      */
     'DeviceType'?: string | null;
-    'NowPlayingItem'?: BaseItemDto;
-    'NowViewingItem'?: BaseItemDto;
+    /**
+     * Gets or sets the now playing item.
+     */
+    'NowPlayingItem'?: BaseItemDto | null;
+    /**
+     * Gets or sets the now viewing item.
+     */
+    'NowViewingItem'?: BaseItemDto | null;
     /**
      * Gets or sets the device id.
      */
@@ -101,7 +113,10 @@ export interface SessionInfoDto {
      * Gets or sets the application version.
      */
     'ApplicationVersion'?: string | null;
-    'TranscodingInfo'?: TranscodingInfo;
+    /**
+     * Gets or sets the transcoding info.
+     */
+    'TranscodingInfo'?: TranscodingInfo | null;
     /**
      * Gets or sets a value indicating whether this session is active.
      */

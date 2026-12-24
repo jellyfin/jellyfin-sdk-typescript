@@ -23,7 +23,10 @@ import type { TaskResult } from './task-result';
  * Scheduled task ended message.
  */
 export interface ScheduledTaskEndedMessage {
-    'Data'?: TaskResult;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: TaskResult | null;
     /**
      * Gets or sets the message id.
      */

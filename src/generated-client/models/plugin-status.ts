@@ -18,14 +18,42 @@
  */
 
 export const PluginStatus = {
+    /**
+    * This plugin is currently running.
+    */
     Active: 'Active',
+    /**
+    * This plugin requires a restart in order for it to load. This is a memory only status.
+The actual status of the plugin after reload is present in the manifest.
+eg. A disabled plugin will still be active until the next restart, and so will have a memory status of Restart,
+but a disk manifest status of Disabled.
+    */
     Restart: 'Restart',
+    /**
+    * An attempt to remove this plugin from disk will happen at every restart.
+It will not be loaded, if unable to do so.
+    */
     Deleted: 'Deleted',
+    /**
+    * This plugin has been superseded by another version.
+    */
     Superseded: 'Superseded',
+    /**
+    * @deprecated This plugin has been superseded by another version.
+    */
     Superceded: 'Superceded',
+    /**
+    * This plugin caused an error when instantiated (either DI loop, or exception).
+    */
     Malfunctioned: 'Malfunctioned',
+    /**
+    * This plugin does not meet the TargetAbi requirements.
+    */
     NotSupported: 'NotSupported',
-    Disabled: 'Disabled'
+    /**
+    * This plugin has been marked as disabled.
+    */
+    Disabled: 'Disabled',
 } as const;
 
 export type PluginStatus = typeof PluginStatus[keyof typeof PluginStatus];

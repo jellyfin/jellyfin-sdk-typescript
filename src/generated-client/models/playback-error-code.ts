@@ -18,9 +18,18 @@
  */
 
 export const PlaybackErrorCode = {
+    /**
+    * Playback of the item is not allowed.
+    */
     NotAllowed: 'NotAllowed',
+    /**
+    * No stream compatible with the device profile was found.
+    */
     NoCompatibleStream: 'NoCompatibleStream',
-    RateLimitExceeded: 'RateLimitExceeded'
+    /**
+    * The rate limit has been exceeded.
+    */
+    RateLimitExceeded: 'RateLimitExceeded',
 } as const;
 
 export type PlaybackErrorCode = typeof PlaybackErrorCode[keyof typeof PlaybackErrorCode];

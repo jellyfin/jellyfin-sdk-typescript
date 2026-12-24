@@ -18,9 +18,18 @@
  */
 
 export const MediaSourceType = {
+    /**
+    * A default media source.
+    */
     Default: 'Default',
+    /**
+    * A grouping of media sources.
+    */
     Grouping: 'Grouping',
-    Placeholder: 'Placeholder'
+    /**
+    * A placeholder media source, for example a disc that has to be inserted.
+    */
+    Placeholder: 'Placeholder',
 } as const;
 
 export type MediaSourceType = typeof MediaSourceType[keyof typeof MediaSourceType];

@@ -18,11 +18,26 @@
  */
 
 export const TonemappingMode = {
+    /**
+    * Auto.
+    */
     Auto: 'auto',
+    /**
+    * Max.
+    */
     Max: 'max',
+    /**
+    * RGB.
+    */
     Rgb: 'rgb',
+    /**
+    * Lum.
+    */
     Lum: 'lum',
-    Itp: 'itp'
+    /**
+    * ITP.
+    */
+    Itp: 'itp',
 } as const;
 
 export type TonemappingMode = typeof TonemappingMode[keyof typeof TonemappingMode];
