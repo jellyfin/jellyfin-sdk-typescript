@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@openapitools/openapi-generator-cli": "2.42.2",
-    "@rollup/plugin-typescript": "12.3.1",
+    "@rollup/plugin-typescript": "12.4.0",
     "@stylistic/eslint-plugin": "5.10.0",
     "@tsconfig/recommended": "1.0.14",
     "@types/node": "26.6.6",
