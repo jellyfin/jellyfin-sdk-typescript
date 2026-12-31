@@ -31,7 +31,10 @@ export interface PlaybackInfoResponse {
      * Gets or sets the play session identifier.
      */
     'PlaySessionId'?: string | null;
-    'ErrorCode'?: PlaybackErrorCode;
+    /**
+     * Gets or sets the error code.
+     */
+    'ErrorCode'?: PlaybackErrorCode | null;
 }
 
 

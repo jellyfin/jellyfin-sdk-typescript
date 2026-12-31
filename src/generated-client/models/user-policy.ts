@@ -54,6 +54,9 @@ export interface UserPolicy {
     'MaxParentalSubRating'?: number | null;
     'BlockedTags'?: Array<string> | null;
     'AllowedTags'?: Array<string> | null;
+    /**
+     * @deprecated
+     */
     'EnableUserPreferenceAccess'?: boolean;
     'AccessSchedules'?: Array<AccessSchedule> | null;
     'BlockUnratedItems'?: Array<UnratedItem> | null;

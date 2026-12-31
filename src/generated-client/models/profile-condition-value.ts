@@ -40,7 +40,7 @@ export const ProfileConditionValue = {
     AudioBitDepth: 'AudioBitDepth',
     VideoRangeType: 'VideoRangeType',
     NumStreams: 'NumStreams',
-    VideoRotation: 'VideoRotation'
+    VideoRotation: 'VideoRotation',
 } as const;
 
 export type ProfileConditionValue = typeof ProfileConditionValue[keyof typeof ProfileConditionValue];

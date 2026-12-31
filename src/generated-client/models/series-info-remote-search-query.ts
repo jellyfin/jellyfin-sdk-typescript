@@ -17,7 +17,10 @@
 import type { SeriesInfo } from './series-info';
 
 export interface SeriesInfoRemoteSearchQuery {
-    'SearchInfo'?: SeriesInfo;
+    /**
+     * The lookup info for series.
+     */
+    'SearchInfo'?: SeriesInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

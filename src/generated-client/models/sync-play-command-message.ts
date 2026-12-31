@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Sync play command.
  */
 export interface SyncPlayCommandMessage {
-    'Data'?: SendCommand;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: SendCommand | null;
     /**
      * Gets or sets the message id.
      */

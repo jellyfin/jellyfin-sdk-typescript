@@ -17,7 +17,10 @@
 import type { BoxSetInfo } from './box-set-info';
 
 export interface BoxSetInfoRemoteSearchQuery {
-    'SearchInfo'?: BoxSetInfo;
+    /**
+     * The lookup info for box sets.
+     */
+    'SearchInfo'?: BoxSetInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

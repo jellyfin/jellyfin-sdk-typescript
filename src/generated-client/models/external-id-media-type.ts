@@ -18,20 +18,62 @@
  */
 
 export const ExternalIdMediaType = {
+    /**
+    * A music album.
+    */
     Album: 'Album',
+    /**
+    * The artist of a music album.
+    */
     AlbumArtist: 'AlbumArtist',
+    /**
+    * The artist of a media item.
+    */
     Artist: 'Artist',
+    /**
+    * A boxed set of media.
+    */
     BoxSet: 'BoxSet',
+    /**
+    * A series episode.
+    */
     Episode: 'Episode',
+    /**
+    * A movie.
+    */
     Movie: 'Movie',
+    /**
+    * An alternative artist apart from the main artist.
+    */
     OtherArtist: 'OtherArtist',
+    /**
+    * A person.
+    */
     Person: 'Person',
+    /**
+    * A release group.
+    */
     ReleaseGroup: 'ReleaseGroup',
+    /**
+    * A single season of a series.
+    */
     Season: 'Season',
+    /**
+    * A series.
+    */
     Series: 'Series',
+    /**
+    * A music track.
+    */
     Track: 'Track',
+    /**
+    * A book.
+    */
     Book: 'Book',
-    Recording: 'Recording'
+    /**
+    * A music recording.
+    */
+    Recording: 'Recording',
 } as const;
 
 export type ExternalIdMediaType = typeof ExternalIdMediaType[keyof typeof ExternalIdMediaType];

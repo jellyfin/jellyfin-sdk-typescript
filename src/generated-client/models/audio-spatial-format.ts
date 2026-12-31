@@ -18,9 +18,18 @@
  */
 
 export const AudioSpatialFormat = {
+    /**
+    * None audio spatial format.
+    */
     None: 'None',
+    /**
+    * Dolby Atmos audio spatial format.
+    */
     DolbyAtmos: 'DolbyAtmos',
-    Dtsx: 'DTSX'
+    /**
+    * DTS:X audio spatial format.
+    */
+    Dtsx: 'DTSX',
 } as const;
 
 export type AudioSpatialFormat = typeof AudioSpatialFormat[keyof typeof AudioSpatialFormat];

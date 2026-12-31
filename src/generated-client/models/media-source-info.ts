@@ -45,7 +45,7 @@ export interface MediaSourceInfo {
     'Id'?: string | null;
     'Path'?: string | null;
     'EncoderPath'?: string | null;
-    'EncoderProtocol'?: MediaProtocol;
+    'EncoderProtocol'?: MediaProtocol | null;
     'Type'?: MediaSourceType;
     'Container'?: string | null;
     'Size'?: number | null;
@@ -72,15 +72,15 @@ export interface MediaSourceInfo {
     'BufferMs'?: number | null;
     'RequiresLooping'?: boolean;
     'SupportsProbing'?: boolean;
-    'VideoType'?: VideoType;
-    'IsoType'?: IsoType;
-    'Video3DFormat'?: Video3DFormat;
+    'VideoType'?: VideoType | null;
+    'IsoType'?: IsoType | null;
+    'Video3DFormat'?: Video3DFormat | null;
     'MediaStreams'?: Array<MediaStream> | null;
     'MediaAttachments'?: Array<MediaAttachment> | null;
     'Formats'?: Array<string> | null;
     'Bitrate'?: number | null;
     'FallbackMaxStreamingBitrate'?: number | null;
-    'Timestamp'?: TransportStreamTimestamp;
+    'Timestamp'?: TransportStreamTimestamp | null;
     'RequiredHttpHeaders'?: { [key: string]: string | null; } | null;
     'TranscodingUrl'?: string | null;
     'TranscodingSubProtocol'?: MediaStreamProtocol;

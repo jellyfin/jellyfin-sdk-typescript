@@ -51,7 +51,7 @@ export const GenreApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'genreName' is not null or undefined
             assertParamExists('getGenre', 'genreName', genreName)
             const localVarPath = `/Genres/{genreName}`
-                .replace(`{${"genreName"}}`, encodeURIComponent(String(genreName)));
+                .replace('{genreName}', encodeURIComponent(String(genreName)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

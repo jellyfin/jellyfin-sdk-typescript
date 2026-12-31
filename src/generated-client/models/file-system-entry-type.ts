@@ -18,10 +18,22 @@
  */
 
 export const FileSystemEntryType = {
+    /**
+    * The file.
+    */
     File: 'File',
+    /**
+    * The directory.
+    */
     Directory: 'Directory',
+    /**
+    * The network computer.
+    */
     NetworkComputer: 'NetworkComputer',
-    NetworkShare: 'NetworkShare'
+    /**
+    * The network share.
+    */
+    NetworkShare: 'NetworkShare',
 } as const;
 
 export type FileSystemEntryType = typeof FileSystemEntryType[keyof typeof FileSystemEntryType];

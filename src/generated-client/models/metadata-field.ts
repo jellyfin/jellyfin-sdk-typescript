@@ -18,15 +18,42 @@
  */
 
 export const MetadataField = {
+    /**
+    * The cast.
+    */
     Cast: 'Cast',
+    /**
+    * The genres.
+    */
     Genres: 'Genres',
+    /**
+    * The production locations.
+    */
     ProductionLocations: 'ProductionLocations',
+    /**
+    * The studios.
+    */
     Studios: 'Studios',
+    /**
+    * The tags.
+    */
     Tags: 'Tags',
+    /**
+    * The name.
+    */
     Name: 'Name',
+    /**
+    * The overview.
+    */
     Overview: 'Overview',
+    /**
+    * The runtime.
+    */
     Runtime: 'Runtime',
-    OfficialRating: 'OfficialRating'
+    /**
+    * The official rating.
+    */
+    OfficialRating: 'OfficialRating',
 } as const;
 
 export type MetadataField = typeof MetadataField[keyof typeof MetadataField];

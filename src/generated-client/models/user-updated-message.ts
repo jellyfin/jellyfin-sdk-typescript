@@ -23,7 +23,10 @@ import type { UserDto } from './user-dto';
  * User updated message.
  */
 export interface UserUpdatedMessage {
-    'Data'?: UserDto;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: UserDto | null;
     /**
      * Gets or sets the message id.
      */

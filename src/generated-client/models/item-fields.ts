@@ -18,55 +18,202 @@
  */
 
 export const ItemFields = {
+    /**
+    * The air time.
+    */
     AirTime: 'AirTime',
+    /**
+    * The can delete.
+    */
     CanDelete: 'CanDelete',
+    /**
+    * The can download.
+    */
     CanDownload: 'CanDownload',
+    /**
+    * The channel information.
+    */
     ChannelInfo: 'ChannelInfo',
+    /**
+    * The chapters.
+    */
     Chapters: 'Chapters',
+    /**
+    * The trick play manifest.
+    */
     Trickplay: 'Trickplay',
+    /**
+    * The child count.
+    */
     ChildCount: 'ChildCount',
+    /**
+    * The cumulative run time ticks.
+    */
     CumulativeRunTimeTicks: 'CumulativeRunTimeTicks',
+    /**
+    * The custom rating.
+    */
     CustomRating: 'CustomRating',
+    /**
+    * The date created of the item.
+    */
     DateCreated: 'DateCreated',
+    /**
+    * The date last media added.
+    */
     DateLastMediaAdded: 'DateLastMediaAdded',
+    /**
+    * Item display preferences.
+    */
     DisplayPreferencesId: 'DisplayPreferencesId',
+    /**
+    * The etag.
+    */
     Etag: 'Etag',
+    /**
+    * The external urls.
+    */
     ExternalUrls: 'ExternalUrls',
+    /**
+    * Genres.
+    */
     Genres: 'Genres',
+    /**
+    * The item counts.
+    */
     ItemCounts: 'ItemCounts',
+    /**
+    * The media source count.
+    */
     MediaSourceCount: 'MediaSourceCount',
+    /**
+    * The media versions.
+    */
     MediaSources: 'MediaSources',
+    /**
+    * The original title.
+    */
     OriginalTitle: 'OriginalTitle',
+    /**
+    * The item overview.
+    */
     Overview: 'Overview',
+    /**
+    * The id of the item&#39;s parent.
+    */
     ParentId: 'ParentId',
+    /**
+    * The physical path of the item.
+    */
     Path: 'Path',
+    /**
+    * The list of people for the item.
+    */
     People: 'People',
+    /**
+    * Value indicating whether playback access is granted.
+    */
     PlayAccess: 'PlayAccess',
+    /**
+    * The production locations.
+    */
     ProductionLocations: 'ProductionLocations',
+    /**
+    * The ids from IMDb, TMDb, etc.
+    */
     ProviderIds: 'ProviderIds',
+    /**
+    * The aspect ratio of the primary image.
+    */
     PrimaryImageAspectRatio: 'PrimaryImageAspectRatio',
+    /**
+    * The recursive item count.
+    */
     RecursiveItemCount: 'RecursiveItemCount',
+    /**
+    * The settings.
+    */
     Settings: 'Settings',
+    /**
+    * The series studio.
+    */
     SeriesStudio: 'SeriesStudio',
+    /**
+    * The sort name of the item.
+    */
     SortName: 'SortName',
+    /**
+    * The special episode numbers.
+    */
     SpecialEpisodeNumbers: 'SpecialEpisodeNumbers',
+    /**
+    * The studios of the item.
+    */
     Studios: 'Studios',
+    /**
+    * The taglines of the item.
+    */
     Taglines: 'Taglines',
+    /**
+    * The tags.
+    */
     Tags: 'Tags',
+    /**
+    * The trailer url of the item.
+    */
     RemoteTrailers: 'RemoteTrailers',
+    /**
+    * The media streams.
+    */
     MediaStreams: 'MediaStreams',
+    /**
+    * The season user data.
+    */
     SeasonUserData: 'SeasonUserData',
+    /**
+    * The last time metadata was refreshed.
+    */
     DateLastRefreshed: 'DateLastRefreshed',
+    /**
+    * The last time metadata was saved.
+    */
     DateLastSaved: 'DateLastSaved',
+    /**
+    * The refresh state.
+    */
     RefreshState: 'RefreshState',
+    /**
+    * The channel image.
+    */
     ChannelImage: 'ChannelImage',
+    /**
+    * Value indicating whether media source display is enabled.
+    */
     EnableMediaSourceDisplay: 'EnableMediaSourceDisplay',
+    /**
+    * The width.
+    */
     Width: 'Width',
+    /**
+    * The height.
+    */
     Height: 'Height',
+    /**
+    * The external Ids.
+    */
     ExtraIds: 'ExtraIds',
+    /**
+    * The local trailer count.
+    */
     LocalTrailerCount: 'LocalTrailerCount',
+    /**
+    * Value indicating whether the item is HD.
+    */
     IsHd: 'IsHD',
-    SpecialFeatureCount: 'SpecialFeatureCount'
+    /**
+    * The special feature count.
+    */
+    SpecialFeatureCount: 'SpecialFeatureCount',
 } as const;
 
 export type ItemFields = typeof ItemFields[keyof typeof ItemFields];

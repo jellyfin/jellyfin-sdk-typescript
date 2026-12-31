@@ -20,7 +20,7 @@ export const ProcessPriorityClass = {
     High: 'High',
     RealTime: 'RealTime',
     BelowNormal: 'BelowNormal',
-    AboveNormal: 'AboveNormal'
+    AboveNormal: 'AboveNormal',
 } as const;
 
 export type ProcessPriorityClass = typeof ProcessPriorityClass[keyof typeof ProcessPriorityClass];

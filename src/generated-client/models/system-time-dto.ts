@@ -13,11 +13,17 @@
 
 
 
-export interface XbmcMetadataOptions {
-    'UserId'?: string | null;
-    'ReleaseDateFormat'?: string;
-    'SaveImagePathsInNfo'?: boolean;
-    'EnablePathSubstitution'?: boolean;
-    'EnableExtraThumbsDuplication'?: boolean;
+/**
+ * Contains information about the system time.
+ */
+export interface SystemTimeDto {
+    /**
+     * Gets or sets the receival time.
+     */
+    'ReceiveTime'?: string;
+    /**
+     * Gets or sets the response time.
+     */
+    'RespondTime'?: string;
 }
 

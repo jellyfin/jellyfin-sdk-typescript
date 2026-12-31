@@ -64,7 +64,7 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'remoteSearchResult' is not null or undefined
             assertParamExists('applySearchCriteria', 'remoteSearchResult', remoteSearchResult)
             const localVarPath = `/Items/RemoteSearch/Apply/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -183,7 +183,7 @@ export const ItemLookupApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getExternalIdInfos', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ExternalIdInfos`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

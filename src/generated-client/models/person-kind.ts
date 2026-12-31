@@ -18,32 +18,111 @@
  */
 
 export const PersonKind = {
+    /**
+    * An unknown person kind.
+    */
     Unknown: 'Unknown',
+    /**
+    * A person whose profession is acting on the stage, in films, or on television.
+    */
     Actor: 'Actor',
+    /**
+    * A person who supervises the actors and other staff in a film, play, or similar production.
+    */
     Director: 'Director',
+    /**
+    * A person who writes music, especially as a professional occupation.
+    */
     Composer: 'Composer',
+    /**
+    * A writer of a book, article, or document. Can also be used as a generic term for music writer if there is a lack of specificity.
+    */
     Writer: 'Writer',
+    /**
+    * A well-known actor or other performer who appears in a work in which they do not have a regular role.
+    */
     GuestStar: 'GuestStar',
+    /**
+    * A person responsible for the financial and managerial aspects of the making of a film or broadcast or for staging a play, opera, etc.
+    */
     Producer: 'Producer',
+    /**
+    * A person who directs the performance of an orchestra or choir.
+    */
     Conductor: 'Conductor',
+    /**
+    * A person who writes the words to a song or musical.
+    */
     Lyricist: 'Lyricist',
+    /**
+    * A person who adapts a musical composition for performance.
+    */
     Arranger: 'Arranger',
+    /**
+    * An audio engineer who performed a general engineering role.
+    */
     Engineer: 'Engineer',
+    /**
+    * An engineer responsible for using a mixing console to mix a recorded track into a single piece of music suitable for release.
+    */
     Mixer: 'Mixer',
+    /**
+    * A person who remixed a recording by taking one or more other tracks, substantially altering them and mixing them together with other material.
+    */
     Remixer: 'Remixer',
+    /**
+    * A person who created the material.
+    */
     Creator: 'Creator',
+    /**
+    * A person who was the artist.
+    */
     Artist: 'Artist',
+    /**
+    * A person who was the album artist.
+    */
     AlbumArtist: 'AlbumArtist',
+    /**
+    * A person who was the author.
+    */
     Author: 'Author',
+    /**
+    * A person who was the illustrator.
+    */
     Illustrator: 'Illustrator',
+    /**
+    * A person responsible for drawing the art.
+    */
     Penciller: 'Penciller',
+    /**
+    * A person responsible for inking the pencil art.
+    */
     Inker: 'Inker',
+    /**
+    * A person responsible for applying color to drawings.
+    */
     Colorist: 'Colorist',
+    /**
+    * A person responsible for drawing text and speech bubbles.
+    */
     Letterer: 'Letterer',
+    /**
+    * A person responsible for drawing the cover art.
+    */
     CoverArtist: 'CoverArtist',
+    /**
+    * A person contributing to a resource by revising or elucidating the content, e.g., adding an introduction, notes, or other critical matter.
+An editor may also prepare a resource for production, publication, or distribution.
+    */
     Editor: 'Editor',
+    /**
+    * A person who renders a text from one language into another.
+    */
     Translator: 'Translator',
-    Narrator: 'Narrator'
+    /**
+    * A person who narrates a book or other work.
+    */
+    Narrator: 'Narrator',
 } as const;
 
 export type PersonKind = typeof PersonKind[keyof typeof PersonKind];

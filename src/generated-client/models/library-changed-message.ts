@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Library changed message.
  */
 export interface LibraryChangedMessage {
-    'Data'?: LibraryUpdateInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: LibraryUpdateInfo | null;
     /**
      * Gets or sets the message id.
      */

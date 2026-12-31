@@ -18,23 +18,74 @@
  */
 
 export const PlaybackRequestType = {
+    /**
+    * A user is setting a new playlist.
+    */
     Play: 'Play',
+    /**
+    * A user is changing the playlist item.
+    */
     SetPlaylistItem: 'SetPlaylistItem',
+    /**
+    * A user is removing items from the playlist.
+    */
     RemoveFromPlaylist: 'RemoveFromPlaylist',
+    /**
+    * A user is moving an item in the playlist.
+    */
     MovePlaylistItem: 'MovePlaylistItem',
+    /**
+    * A user is adding items to the playlist.
+    */
     Queue: 'Queue',
+    /**
+    * A user is requesting an unpause command for the group.
+    */
     Unpause: 'Unpause',
+    /**
+    * A user is requesting a pause command for the group.
+    */
     Pause: 'Pause',
+    /**
+    * A user is requesting a stop command for the group.
+    */
     Stop: 'Stop',
+    /**
+    * A user is requesting a seek command for the group.
+    */
     Seek: 'Seek',
+    /**
+    * A user is signaling that playback is buffering.
+    */
     Buffer: 'Buffer',
+    /**
+    * A user is signaling that playback resumed.
+    */
     Ready: 'Ready',
+    /**
+    * A user is requesting next item in playlist.
+    */
     NextItem: 'NextItem',
+    /**
+    * A user is requesting previous item in playlist.
+    */
     PreviousItem: 'PreviousItem',
+    /**
+    * A user is setting the repeat mode.
+    */
     SetRepeatMode: 'SetRepeatMode',
+    /**
+    * A user is setting the shuffle mode.
+    */
     SetShuffleMode: 'SetShuffleMode',
+    /**
+    * A user is reporting their ping.
+    */
     Ping: 'Ping',
-    IgnoreWait: 'IgnoreWait'
+    /**
+    * A user is requesting to be ignored on group wait.
+    */
+    IgnoreWait: 'IgnoreWait',
 } as const;
 
 export type PlaybackRequestType = typeof PlaybackRequestType[keyof typeof PlaybackRequestType];

@@ -38,7 +38,7 @@ export interface TrickplayOptions {
     'ScanBehavior'?: TrickplayScanBehavior;
     'ProcessPriority'?: ProcessPriorityClass;
     /**
-     * Gets or sets the interval, in ms, between each new trickplay image.
+     * Gets or sets the interval, in ms, between each new trick play image.
      */
     'Interval'?: number;
     /**

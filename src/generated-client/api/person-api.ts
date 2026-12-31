@@ -49,7 +49,7 @@ export const PersonApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'name' is not null or undefined
             assertParamExists('getPerson', 'name', name)
             const localVarPath = `/Persons/{name}`
-                .replace(`{${"name"}}`, encodeURIComponent(String(name)));
+                .replace('{name}', encodeURIComponent(String(name)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -99,11 +99,12 @@ export const PersonApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific library. Omit to use the root.
          * @param {string} [appearsInItemId] Optional. If specified, person results will be filtered on items related to said persons.
          * @param {string} [userId] User id.
+         * @param {boolean} [enableTotalRecordCount] Optional. Enable the total record count.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getPersons: async (startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getPersons: async (startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableTotalRecordCount?: boolean, enableImages?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/Persons`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -187,6 +188,10 @@ export const PersonApiAxiosParamCreator = function (configuration?: Configuratio
                 localVarQueryParameter['userId'] = userId;
             }
 
+            if (enableTotalRecordCount !== undefined) {
+                localVarQueryParameter['enableTotalRecordCount'] = enableTotalRecordCount;
+            }
+
             if (enableImages !== undefined) {
                 localVarQueryParameter['enableImages'] = enableImages;
             }
@@ -245,12 +250,13 @@ export const PersonApiFp = function(configuration?: Configuration) {
          * @param {string} [parentId] Optional. Specify this to localize the search to a specific library. Omit to use the root.
          * @param {string} [appearsInItemId] Optional. If specified, person results will be filtered on items related to said persons.
          * @param {string} [userId] User id.
+         * @param {boolean} [enableTotalRecordCount] Optional. Enable the total record count.
          * @param {boolean} [enableImages] Optional, include image information in output.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getPersons(startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getPersons(startIndex, limit, searchTerm, nameStartsWith, nameLessThan, nameStartsWithOrGreater, fields, filters, isFavorite, enableUserData, imageTypeLimit, enableImageTypes, excludePersonTypes, personTypes, parentId, appearsInItemId, userId, enableImages, options);
+        async getPersons(startIndex?: number, limit?: number, searchTerm?: string, nameStartsWith?: string, nameLessThan?: string, nameStartsWithOrGreater?: string, fields?: Array<ItemFields>, filters?: Array<ItemFilter>, isFavorite?: boolean, enableUserData?: boolean, imageTypeLimit?: number, enableImageTypes?: Array<ImageType>, excludePersonTypes?: Array<string>, personTypes?: Array<string>, parentId?: string, appearsInItemId?: string, userId?: string, enableTotalRecordCount?: boolean, enableImages?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<BaseItemDtoQueryResult>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getPersons(startIndex, limit, searchTerm, nameStartsWith, nameLessThan, nameStartsWithOrGreater, fields, filters, isFavorite, enableUserData, imageTypeLimit, enableImageTypes, excludePersonTypes, personTypes, parentId, appearsInItemId, userId, enableTotalRecordCount, enableImages, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['PersonApi.getPersons']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -282,7 +288,7 @@ export const PersonApiFactory = function (configuration?: Configuration, basePat
          * @throws {RequiredError}
          */
         getPersons(requestParameters: PersonApiGetPersonsRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<BaseItemDtoQueryResult> {
-            return localVarFp.getPersons(requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.nameStartsWith, requestParameters.nameLessThan, requestParameters.nameStartsWithOrGreater, requestParameters.fields, requestParameters.filters, requestParameters.isFavorite, requestParameters.enableUserData, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.excludePersonTypes, requestParameters.personTypes, requestParameters.parentId, requestParameters.appearsInItemId, requestParameters.userId, requestParameters.enableImages, options).then((request) => request(axios, basePath));
+            return localVarFp.getPersons(requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.nameStartsWith, requestParameters.nameLessThan, requestParameters.nameStartsWithOrGreater, requestParameters.fields, requestParameters.filters, requestParameters.isFavorite, requestParameters.enableUserData, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.excludePersonTypes, requestParameters.personTypes, requestParameters.parentId, requestParameters.appearsInItemId, requestParameters.userId, requestParameters.enableTotalRecordCount, requestParameters.enableImages, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -392,6 +398,11 @@ export interface PersonApiGetPersonsRequest {
     readonly userId?: string
 
     /**
+     * Optional. Enable the total record count.
+     */
+    readonly enableTotalRecordCount?: boolean
+
+    /**
      * Optional, include image information in output.
      */
     readonly enableImages?: boolean
@@ -420,7 +431,7 @@ export class PersonApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public getPersons(requestParameters: PersonApiGetPersonsRequest = {}, options?: RawAxiosRequestConfig) {
-        return PersonApiFp(this.configuration).getPersons(requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.nameStartsWith, requestParameters.nameLessThan, requestParameters.nameStartsWithOrGreater, requestParameters.fields, requestParameters.filters, requestParameters.isFavorite, requestParameters.enableUserData, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.excludePersonTypes, requestParameters.personTypes, requestParameters.parentId, requestParameters.appearsInItemId, requestParameters.userId, requestParameters.enableImages, options).then((request) => request(this.axios, this.basePath));
+        return PersonApiFp(this.configuration).getPersons(requestParameters.startIndex, requestParameters.limit, requestParameters.searchTerm, requestParameters.nameStartsWith, requestParameters.nameLessThan, requestParameters.nameStartsWithOrGreater, requestParameters.fields, requestParameters.filters, requestParameters.isFavorite, requestParameters.enableUserData, requestParameters.imageTypeLimit, requestParameters.enableImageTypes, requestParameters.excludePersonTypes, requestParameters.personTypes, requestParameters.parentId, requestParameters.appearsInItemId, requestParameters.userId, requestParameters.enableTotalRecordCount, requestParameters.enableImages, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

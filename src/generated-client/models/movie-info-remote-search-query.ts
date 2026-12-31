@@ -17,7 +17,10 @@
 import type { MovieInfo } from './movie-info';
 
 export interface MovieInfoRemoteSearchQuery {
-    'SearchInfo'?: MovieInfo;
+    /**
+     * The lookup info for movies.
+     */
+    'SearchInfo'?: MovieInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

@@ -54,6 +54,18 @@ export interface UserItemDataDto {
      */
     'Played'?: boolean;
     /**
+     * Gets or sets a value indicating whether this has been partially played.
+     */
+    'PartiallyPlayed'?: boolean;
+    /**
+     * Gets or sets the skip count.
+     */
+    'SkipCount'?: number;
+    /**
+     * Gets or sets the last skipped date.
+     */
+    'LastSkippedDate'?: string | null;
+    /**
      * Gets or sets the key.
      */
     'Key': string;

@@ -18,19 +18,58 @@
  */
 
 export const ImageType = {
+    /**
+    * The primary.
+    */
     Primary: 'Primary',
+    /**
+    * The art.
+    */
     Art: 'Art',
+    /**
+    * The backdrop.
+    */
     Backdrop: 'Backdrop',
+    /**
+    * The banner.
+    */
     Banner: 'Banner',
+    /**
+    * The logo.
+    */
     Logo: 'Logo',
+    /**
+    * The thumb.
+    */
     Thumb: 'Thumb',
+    /**
+    * The disc.
+    */
     Disc: 'Disc',
+    /**
+    * The box.
+    */
     Box: 'Box',
+    /**
+    * @deprecated The screenshot.
+    */
     Screenshot: 'Screenshot',
+    /**
+    * The menu.
+    */
     Menu: 'Menu',
+    /**
+    * The chapter image.
+    */
     Chapter: 'Chapter',
+    /**
+    * The box rear.
+    */
     BoxRear: 'BoxRear',
-    Profile: 'Profile'
+    /**
+    * The user profile image.
+    */
+    Profile: 'Profile',
 } as const;
 
 export type ImageType = typeof ImageType[keyof typeof ImageType];

@@ -18,14 +18,38 @@
  */
 
 export const CollectionTypeOptions = {
+    /**
+    * Movies.
+    */
     Movies: 'movies',
+    /**
+    * TV Shows.
+    */
     Tvshows: 'tvshows',
+    /**
+    * Music.
+    */
     Music: 'music',
+    /**
+    * Music Videos.
+    */
     Musicvideos: 'musicvideos',
+    /**
+    * Home Videos (and Photos).
+    */
     Homevideos: 'homevideos',
+    /**
+    * Box Sets.
+    */
     Boxsets: 'boxsets',
+    /**
+    * Books.
+    */
     Books: 'books',
-    Mixed: 'mixed'
+    /**
+    * Mixed Movies and TV Shows.
+    */
+    Mixed: 'mixed',
 } as const;
 
 export type CollectionTypeOptions = typeof CollectionTypeOptions[keyof typeof CollectionTypeOptions];

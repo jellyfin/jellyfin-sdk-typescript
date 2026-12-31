@@ -119,7 +119,7 @@ export interface BaseItemDto {
      */
     'DateCreated'?: string | null;
     'DateLastMediaAdded'?: string | null;
-    'ExtraType'?: ExtraType;
+    'ExtraType'?: ExtraType | null;
     'AirsBeforeSeasonNumber'?: number | null;
     'AirsAfterSeasonNumber'?: number | null;
     'AirsBeforeEpisodeNumber'?: number | null;
@@ -135,7 +135,10 @@ export interface BaseItemDto {
      */
     'SortName'?: string | null;
     'ForcedSortName'?: string | null;
-    'Video3DFormat'?: Video3DFormat;
+    /**
+     * Gets or sets the video3 D format.
+     */
+    'Video3DFormat'?: Video3DFormat | null;
     /**
      * Gets or sets the premiere date.
      */
@@ -195,7 +198,10 @@ export interface BaseItemDto {
      * Gets or sets the run time ticks.
      */
     'RunTimeTicks'?: number | null;
-    'PlayAccess'?: PlayAccess;
+    /**
+     * Gets or sets the play access.
+     */
+    'PlayAccess'?: PlayAccess | null;
     /**
      * Gets or sets the aspect ratio.
      */
@@ -271,7 +277,10 @@ export interface BaseItemDto {
      * Gets or sets the local trailer count.
      */
     'LocalTrailerCount'?: number | null;
-    'UserData'?: UserItemDataDto;
+    /**
+     * Gets or sets the user data for this item based on the user it\'s being requested for.
+     */
+    'UserData'?: UserItemDataDto | null;
     /**
      * Gets or sets the recursive item count.
      */
@@ -332,7 +341,10 @@ export interface BaseItemDto {
      * Gets or sets the album.
      */
     'Album'?: string | null;
-    'CollectionType'?: CollectionType;
+    /**
+     * Gets or sets the type of the collection.
+     */
+    'CollectionType'?: CollectionType | null;
     /**
      * Gets or sets the display order.
      */
@@ -365,7 +377,10 @@ export interface BaseItemDto {
      * Gets or sets the media streams.
      */
     'MediaStreams'?: Array<MediaStream> | null;
-    'VideoType'?: VideoType;
+    /**
+     * Gets or sets the type of the video.
+     */
+    'VideoType'?: VideoType | null;
     /**
      * Gets or sets the part count.
      */
@@ -425,11 +440,17 @@ export interface BaseItemDto {
      */
     'Chapters'?: Array<ChapterInfo> | null;
     /**
-     * Gets or sets the trickplay manifest.
+     * Gets or sets the trick play manifest.
      */
     'Trickplay'?: { [key: string]: { [key: string]: TrickplayInfoDto; } | null; } | null;
-    'LocationType'?: LocationType;
-    'IsoType'?: IsoType;
+    /**
+     * Gets or sets the type of the location.
+     */
+    'LocationType'?: LocationType | null;
+    /**
+     * Gets or sets the type of the iso.
+     */
+    'IsoType'?: IsoType | null;
     'MediaType'?: MediaType;
     /**
      * Gets or sets the end date.
@@ -480,7 +501,7 @@ export interface BaseItemDto {
     'Software'?: string | null;
     'ExposureTime'?: number | null;
     'FocalLength'?: number | null;
-    'ImageOrientation'?: ImageOrientation;
+    'ImageOrientation'?: ImageOrientation | null;
     'Aperture'?: number | null;
     'ShutterSpeed'?: number | null;
     'Latitude'?: number | null;
@@ -515,8 +536,18 @@ export interface BaseItemDto {
      * Gets or sets the episode title.
      */
     'EpisodeTitle'?: string | null;
-    'ChannelType'?: ChannelType;
-    'Audio'?: ProgramAudio;
+    /**
+     * Gets or sets the type of the channel.
+     */
+    'ChannelType'?: ChannelType | null;
+    /**
+     * Gets or sets the number of streams currently open on the channel, including playback and active recordings.
+     */
+    'ActiveStreamCount'?: number | null;
+    /**
+     * Gets or sets the audio.
+     */
+    'Audio'?: ProgramAudio | null;
     /**
      * Gets or sets a value indicating whether this instance is movie.
      */
@@ -557,7 +588,10 @@ export interface BaseItemDto {
      * Gets or sets the gain required for audio normalization. This field is inherited from music album normalization gain.
      */
     'AlbumNormalizationGain'?: number | null;
-    'CurrentProgram'?: BaseItemDto;
+    /**
+     * Gets or sets the current program.
+     */
+    'CurrentProgram'?: BaseItemDto | null;
     'OriginalLanguage'?: string | null;
 }
 

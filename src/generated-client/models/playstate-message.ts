@@ -23,7 +23,10 @@ import type { SessionMessageType } from './session-message-type';
  * Playstate message.
  */
 export interface PlaystateMessage {
-    'Data'?: PlaystateRequest;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: PlaystateRequest | null;
     /**
      * Gets or sets the message id.
      */

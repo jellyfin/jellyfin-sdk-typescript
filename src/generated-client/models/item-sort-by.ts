@@ -18,36 +18,126 @@
  */
 
 export const ItemSortBy = {
+    /**
+    * Default sort order.
+    */
     Default: 'Default',
+    /**
+    * The aired episode order.
+    */
     AiredEpisodeOrder: 'AiredEpisodeOrder',
+    /**
+    * The album.
+    */
     Album: 'Album',
+    /**
+    * The album artist.
+    */
     AlbumArtist: 'AlbumArtist',
+    /**
+    * The artist.
+    */
     Artist: 'Artist',
+    /**
+    * The date created.
+    */
     DateCreated: 'DateCreated',
+    /**
+    * The official rating.
+    */
     OfficialRating: 'OfficialRating',
+    /**
+    * The date played.
+    */
     DatePlayed: 'DatePlayed',
+    /**
+    * The premiere date.
+    */
     PremiereDate: 'PremiereDate',
+    /**
+    * The start date.
+    */
     StartDate: 'StartDate',
+    /**
+    * The sort name.
+    */
     SortName: 'SortName',
+    /**
+    * The name.
+    */
     Name: 'Name',
+    /**
+    * The random.
+    */
     Random: 'Random',
+    /**
+    * The runtime.
+    */
     Runtime: 'Runtime',
+    /**
+    * The community rating.
+    */
     CommunityRating: 'CommunityRating',
+    /**
+    * The production year.
+    */
     ProductionYear: 'ProductionYear',
+    /**
+    * The play count.
+    */
     PlayCount: 'PlayCount',
+    /**
+    * The critic rating.
+    */
     CriticRating: 'CriticRating',
+    /**
+    * The IsFolder boolean.
+    */
     IsFolder: 'IsFolder',
+    /**
+    * The IsUnplayed boolean.
+    */
     IsUnplayed: 'IsUnplayed',
+    /**
+    * The IsPlayed boolean.
+    */
     IsPlayed: 'IsPlayed',
+    /**
+    * The series sort.
+    */
     SeriesSortName: 'SeriesSortName',
+    /**
+    * The video bitrate.
+    */
     VideoBitRate: 'VideoBitRate',
+    /**
+    * The air time.
+    */
     AirTime: 'AirTime',
+    /**
+    * The studio.
+    */
     Studio: 'Studio',
+    /**
+    * The IsFavouriteOrLiked boolean.
+    */
     IsFavoriteOrLiked: 'IsFavoriteOrLiked',
+    /**
+    * The last content added date.
+    */
     DateLastContentAdded: 'DateLastContentAdded',
+    /**
+    * The series last played date.
+    */
     SeriesDatePlayed: 'SeriesDatePlayed',
+    /**
+    * The parent index number.
+    */
     ParentIndexNumber: 'ParentIndexNumber',
-    IndexNumber: 'IndexNumber'
+    /**
+    * The index number.
+    */
+    IndexNumber: 'IndexNumber',
 } as const;
 
 export type ItemSortBy = typeof ItemSortBy[keyof typeof ItemSortBy];

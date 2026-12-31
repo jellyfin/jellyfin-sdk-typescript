@@ -19,7 +19,7 @@ export const DlnaProfileType = {
     Video: 'Video',
     Photo: 'Photo',
     Subtitle: 'Subtitle',
-    Lyric: 'Lyric'
+    Lyric: 'Lyric',
 } as const;
 
 export type DlnaProfileType = typeof DlnaProfileType[keyof typeof DlnaProfileType];

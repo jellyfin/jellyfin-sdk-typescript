@@ -18,8 +18,14 @@
  */
 
 export const SortOrder = {
+    /**
+    * Sort in increasing order.
+    */
     Ascending: 'Ascending',
-    Descending: 'Descending'
+    /**
+    * Sort in decreasing order.
+    */
+    Descending: 'Descending',
 } as const;
 
 export type SortOrder = typeof SortOrder[keyof typeof SortOrder];

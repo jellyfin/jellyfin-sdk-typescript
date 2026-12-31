@@ -17,7 +17,7 @@
 import type { AlbumInfo } from './album-info';
 
 export interface AlbumInfoRemoteSearchQuery {
-    'SearchInfo'?: AlbumInfo;
+    'SearchInfo'?: AlbumInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

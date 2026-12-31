@@ -18,14 +18,38 @@
  */
 
 export const TonemappingAlgorithm = {
+    /**
+    * None.
+    */
     None: 'none',
+    /**
+    * Clip.
+    */
     Clip: 'clip',
+    /**
+    * Linear.
+    */
     Linear: 'linear',
+    /**
+    * Gamma.
+    */
     Gamma: 'gamma',
+    /**
+    * Reinhard.
+    */
     Reinhard: 'reinhard',
+    /**
+    * Hable.
+    */
     Hable: 'hable',
+    /**
+    * Mobius.
+    */
     Mobius: 'mobius',
-    Bt2390: 'bt2390'
+    /**
+    * BT2390.
+    */
+    Bt2390: 'bt2390',
 } as const;
 
 export type TonemappingAlgorithm = typeof TonemappingAlgorithm[keyof typeof TonemappingAlgorithm];

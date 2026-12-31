@@ -17,7 +17,7 @@
 import type { ArtistInfo } from './artist-info';
 
 export interface ArtistInfoRemoteSearchQuery {
-    'SearchInfo'?: ArtistInfo;
+    'SearchInfo'?: ArtistInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

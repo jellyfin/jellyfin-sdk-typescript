@@ -125,7 +125,7 @@ export const MediaInfoApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getPlaybackInfo', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/PlaybackInfo`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -181,7 +181,7 @@ export const MediaInfoApiAxiosParamCreator = function (configuration?: Configura
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getPostedPlaybackInfo', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/PlaybackInfo`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

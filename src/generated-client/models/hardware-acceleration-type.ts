@@ -18,14 +18,38 @@
  */
 
 export const HardwareAccelerationType = {
+    /**
+    * Software acceleration.
+    */
     None: 'none',
+    /**
+    * AMD AMF.
+    */
     Amf: 'amf',
+    /**
+    * Intel Quick Sync Video.
+    */
     Qsv: 'qsv',
+    /**
+    * NVIDIA NVENC.
+    */
     Nvenc: 'nvenc',
+    /**
+    * Video4Linux2 V4L2M2M.
+    */
     V4l2m2m: 'v4l2m2m',
+    /**
+    * Video Acceleration API (VAAPI).
+    */
     Vaapi: 'vaapi',
+    /**
+    * Video ToolBox.
+    */
     Videotoolbox: 'videotoolbox',
-    Rkmpp: 'rkmpp'
+    /**
+    * Rockchip Media Process Platform (RKMPP).
+    */
+    Rkmpp: 'rkmpp',
 } as const;
 
 export type HardwareAccelerationType = typeof HardwareAccelerationType[keyof typeof HardwareAccelerationType];

@@ -15,9 +15,18 @@
 
 
 export const ForgotPasswordAction = {
+    /**
+    * @deprecated
+    */
     ContactAdmin: 'ContactAdmin',
+    /**
+    * 
+    */
     PinCode: 'PinCode',
-    InNetworkRequired: 'InNetworkRequired'
+    /**
+    * @deprecated
+    */
+    InNetworkRequired: 'InNetworkRequired',
 } as const;
 
 export type ForgotPasswordAction = typeof ForgotPasswordAction[keyof typeof ForgotPasswordAction];

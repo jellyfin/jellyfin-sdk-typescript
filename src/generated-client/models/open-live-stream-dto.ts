@@ -71,7 +71,10 @@ export interface OpenLiveStreamDto {
      * Gets or sets a value indicating whether always burn in subtitles when transcoding.
      */
     'AlwaysBurnInSubtitleWhenTranscoding'?: boolean | null;
-    'DeviceProfile'?: DeviceProfile;
+    /**
+     * Gets or sets the device profile.
+     */
+    'DeviceProfile'?: DeviceProfile | null;
     /**
      * Gets or sets the device play protocols.
      */

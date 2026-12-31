@@ -92,7 +92,7 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getAudioStream', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/stream`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -368,8 +368,8 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'container' is not null or undefined
             assertParamExists('getAudioStreamByContainer', 'container', container)
             const localVarPath = `/Audio/{itemId}/stream.{container}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"container"}}`, encodeURIComponent(String(container)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{container}', encodeURIComponent(String(container)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -608,7 +608,7 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getUniversalAudioStream', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/universal`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -761,7 +761,7 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headAudioStream', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/stream`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1037,8 +1037,8 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'container' is not null or undefined
             assertParamExists('headAudioStreamByContainer', 'container', container)
             const localVarPath = `/Audio/{itemId}/stream.{container}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"container"}}`, encodeURIComponent(String(container)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{container}', encodeURIComponent(String(container)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1277,7 +1277,7 @@ export const AudioApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('headUniversalAudioStream', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/universal`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

@@ -35,7 +35,10 @@ export interface CreatePlaylistDto {
      * Gets or sets the user id.
      */
     'UserId'?: string | null;
-    'MediaType'?: MediaType;
+    /**
+     * Gets or sets the media type.
+     */
+    'MediaType'?: MediaType | null;
     /**
      * Gets or sets the playlist users.
      */

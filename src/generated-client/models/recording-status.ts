@@ -21,7 +21,7 @@ export const RecordingStatus = {
     Cancelled: 'Cancelled',
     ConflictedOk: 'ConflictedOk',
     ConflictedNotOk: 'ConflictedNotOk',
-    Error: 'Error'
+    Error: 'Error',
 } as const;
 
 export type RecordingStatus = typeof RecordingStatus[keyof typeof RecordingStatus];

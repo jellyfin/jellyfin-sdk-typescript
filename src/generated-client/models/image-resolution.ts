@@ -18,15 +18,42 @@
  */
 
 export const ImageResolution = {
+    /**
+    * MatchSource.
+    */
     MatchSource: 'MatchSource',
+    /**
+    * 144p.
+    */
     P144: 'P144',
+    /**
+    * 240p.
+    */
     P240: 'P240',
+    /**
+    * 360p.
+    */
     P360: 'P360',
+    /**
+    * 480p.
+    */
     P480: 'P480',
+    /**
+    * 720p.
+    */
     P720: 'P720',
+    /**
+    * 1080p.
+    */
     P1080: 'P1080',
+    /**
+    * 1440p.
+    */
     P1440: 'P1440',
-    P2160: 'P2160'
+    /**
+    * 2160p.
+    */
+    P2160: 'P2160',
 } as const;
 
 export type ImageResolution = typeof ImageResolution[keyof typeof ImageResolution];

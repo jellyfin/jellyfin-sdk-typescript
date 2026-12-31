@@ -18,15 +18,42 @@
  */
 
 export const GroupUpdateType = {
+    /**
+    * The user-joined update. Tells members of a group about a new user.
+    */
     UserJoined: 'UserJoined',
+    /**
+    * The user-left update. Tells members of a group that a user left.
+    */
     UserLeft: 'UserLeft',
+    /**
+    * The group-joined update. Tells a user that the group has been joined.
+    */
     GroupJoined: 'GroupJoined',
+    /**
+    * The group-left update. Tells a user that the group has been left.
+    */
     GroupLeft: 'GroupLeft',
+    /**
+    * The group-state update. Tells members of the group that the state changed.
+    */
     StateUpdate: 'StateUpdate',
+    /**
+    * The play-queue update. Tells a user the playing queue of the group.
+    */
     PlayQueue: 'PlayQueue',
+    /**
+    * The not-in-group error. Tells a user that they don&#39;t belong to a group.
+    */
     NotInGroup: 'NotInGroup',
+    /**
+    * The group-does-not-exist error. Sent when trying to join a non-existing group.
+    */
     GroupDoesNotExist: 'GroupDoesNotExist',
-    LibraryAccessDenied: 'LibraryAccessDenied'
+    /**
+    * The library-access-denied error. Sent when a user tries to join a group without required access to the library.
+    */
+    LibraryAccessDenied: 'LibraryAccessDenied',
 } as const;
 
 export type GroupUpdateType = typeof GroupUpdateType[keyof typeof GroupUpdateType];

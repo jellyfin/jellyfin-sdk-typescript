@@ -13,20 +13,59 @@
 
 
 
+/**
+ * The type of extra media associated with an item.
+ */
 
 export const ExtraType = {
+    /**
+    * An unknown extra type.
+    */
     Unknown: 'Unknown',
+    /**
+    * A short clip.
+    */
     Clip: 'Clip',
+    /**
+    * A trailer.
+    */
     Trailer: 'Trailer',
+    /**
+    * A behind-the-scenes video.
+    */
     BehindTheScenes: 'BehindTheScenes',
+    /**
+    * A deleted scene.
+    */
     DeletedScene: 'DeletedScene',
+    /**
+    * An interview.
+    */
     Interview: 'Interview',
+    /**
+    * A scene.
+    */
     Scene: 'Scene',
+    /**
+    * A sample video.
+    */
     Sample: 'Sample',
+    /**
+    * A theme song.
+    */
     ThemeSong: 'ThemeSong',
+    /**
+    * A theme video.
+    */
     ThemeVideo: 'ThemeVideo',
+    /**
+    * A featurette.
+    */
     Featurette: 'Featurette',
-    Short: 'Short'
+    /**
+    * A short film.
+    */
+    Short: 'Short',
 } as const;
 
 export type ExtraType = typeof ExtraType[keyof typeof ExtraType];

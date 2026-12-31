@@ -18,19 +18,60 @@
  */
 
 export const VideoRangeType = {
+    /**
+    * Unknown video range type.
+    */
     Unknown: 'Unknown',
+    /**
+    * SDR video range type (8bit).
+    */
     Sdr: 'SDR',
+    /**
+    * HDR10 video range type (10bit).
+    */
     Hdr10: 'HDR10',
+    /**
+    * HLG video range type (10bit).
+    */
     Hlg: 'HLG',
+    /**
+    * Dolby Vision video range type (10bit encoded / 12bit remapped).
+    */
     Dovi: 'DOVI',
+    /**
+    * Dolby Vision with HDR10 video range fallback (10bit).
+    */
     DoviWithHdr10: 'DOVIWithHDR10',
+    /**
+    * Dolby Vision with HLG video range fallback (10bit).
+    */
     DoviWithHlg: 'DOVIWithHLG',
+    /**
+    * Dolby Vision with SDR video range fallback (8bit / 10bit).
+    */
     DoviWithSdr: 'DOVIWithSDR',
+    /**
+    * Dolby Vision with Enhancment Layer (Profile 7).
+    */
     DoviWithEl: 'DOVIWithEL',
+    /**
+    * Dolby Vision and HDR10+ Metadata coexists.
+    */
     DoviWithHdr10Plus: 'DOVIWithHDR10Plus',
+    /**
+    * Dolby Vision with Enhancment Layer (Profile 7) and HDR10+ Metadata coexists.
+    */
     DoviWithElhdr10Plus: 'DOVIWithELHDR10Plus',
+    /**
+    * Dolby Vision with invalid configuration, e.g. Profile 8 compat id 6 or inconsistent base-layer color metadata.
+The base layer is classified as HDR only when its transfer characteristics signal PQ or HLG.
+Otherwise, it is classified as SDR.
+    */
     DoviInvalid: 'DOVIInvalid',
-    Hdr10Plus: 'HDR10Plus'
+    /**
+    * HDR10+ video range type (10bit to 16bit).
+    */
+    Hdr10Plus: 'HDR10Plus',
 } as const;
 
 export type VideoRangeType = typeof VideoRangeType[keyof typeof VideoRangeType];

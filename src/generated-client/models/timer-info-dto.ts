@@ -119,7 +119,10 @@ export interface TimerInfoDto {
      * Gets or sets the run time ticks.
      */
     'RunTimeTicks'?: number | null;
-    'ProgramInfo'?: BaseItemDto;
+    /**
+     * Gets or sets the program information.
+     */
+    'ProgramInfo'?: BaseItemDto | null;
 }
 
 

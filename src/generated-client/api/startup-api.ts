@@ -35,6 +35,7 @@ export const StartupApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary Completes the startup wizard.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         completeWizard: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -249,6 +250,7 @@ export const StartupApiAxiosParamCreator = function (configuration?: Configurati
          * @summary Sets the user name and password.
          * @param {StartupUserDto} [startupUserDto] The DTO containing username and password.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         updateStartupUser: async (startupUserDto?: StartupUserDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -293,6 +295,7 @@ export const StartupApiFp = function(configuration?: Configuration) {
          * 
          * @summary Completes the startup wizard.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async completeWizard(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -373,6 +376,7 @@ export const StartupApiFp = function(configuration?: Configuration) {
          * @summary Sets the user name and password.
          * @param {StartupUserDto} [startupUserDto] The DTO containing username and password.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async updateStartupUser(startupUserDto?: StartupUserDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
@@ -394,6 +398,7 @@ export const StartupApiFactory = function (configuration?: Configuration, basePa
          * 
          * @summary Completes the startup wizard.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         completeWizard(options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -456,6 +461,7 @@ export const StartupApiFactory = function (configuration?: Configuration, basePa
          * @summary Sets the user name and password.
          * @param {StartupApiUpdateStartupUserRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         updateStartupUser(requestParameters: StartupApiUpdateStartupUserRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<void> {
@@ -502,6 +508,7 @@ export class StartupApi extends BaseAPI {
      * 
      * @summary Completes the startup wizard.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public completeWizard(options?: RawAxiosRequestConfig) {
@@ -570,6 +577,7 @@ export class StartupApi extends BaseAPI {
      * @summary Sets the user name and password.
      * @param {StartupApiUpdateStartupUserRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public updateStartupUser(requestParameters: StartupApiUpdateStartupUserRequest = {}, options?: RawAxiosRequestConfig) {

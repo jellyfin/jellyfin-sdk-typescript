@@ -17,7 +17,10 @@
 import type { PersonLookupInfo } from './person-lookup-info';
 
 export interface PersonLookupInfoRemoteSearchQuery {
-    'SearchInfo'?: PersonLookupInfo;
+    /**
+     * The lookup info for persons.
+     */
+    'SearchInfo'?: PersonLookupInfo | null;
     'ItemId'?: string;
     /**
      * Gets or sets the provider name to search within if set.

@@ -18,15 +18,42 @@
  */
 
 export const PlaystateCommand = {
+    /**
+    * The stop.
+    */
     Stop: 'Stop',
+    /**
+    * The pause.
+    */
     Pause: 'Pause',
+    /**
+    * The unpause.
+    */
     Unpause: 'Unpause',
+    /**
+    * The next track.
+    */
     NextTrack: 'NextTrack',
+    /**
+    * The previous track.
+    */
     PreviousTrack: 'PreviousTrack',
+    /**
+    * The seek.
+    */
     Seek: 'Seek',
+    /**
+    * The rewind.
+    */
     Rewind: 'Rewind',
+    /**
+    * The fast forward.
+    */
     FastForward: 'FastForward',
-    PlayPause: 'PlayPause'
+    /**
+    * The play pause.
+    */
+    PlayPause: 'PlayPause',
 } as const;
 
 export type PlaystateCommand = typeof PlaystateCommand[keyof typeof PlaystateCommand];

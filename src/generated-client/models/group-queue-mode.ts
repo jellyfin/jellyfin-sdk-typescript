@@ -18,8 +18,14 @@
  */
 
 export const GroupQueueMode = {
+    /**
+    * Insert items at the end of the queue.
+    */
     Queue: 'Queue',
-    QueueNext: 'QueueNext'
+    /**
+    * Insert items after the currently playing item.
+    */
+    QueueNext: 'QueueNext',
 } as const;
 
 export type GroupQueueMode = typeof GroupQueueMode[keyof typeof GroupQueueMode];

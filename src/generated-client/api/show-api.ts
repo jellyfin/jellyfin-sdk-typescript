@@ -60,7 +60,7 @@ export const ShowApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'seriesId' is not null or undefined
             assertParamExists('getEpisodes', 'seriesId', seriesId)
             const localVarPath = `/Shows/{seriesId}/Episodes`
-                .replace(`{${"seriesId"}}`, encodeURIComponent(String(seriesId)));
+                .replace('{seriesId}', encodeURIComponent(String(seriesId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -267,7 +267,7 @@ export const ShowApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'seriesId' is not null or undefined
             assertParamExists('getSeasons', 'seriesId', seriesId)
             const localVarPath = `/Shows/{seriesId}/Seasons`
-                .replace(`{${"seriesId"}}`, encodeURIComponent(String(seriesId)));
+                .replace('{seriesId}', encodeURIComponent(String(seriesId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

@@ -127,7 +127,10 @@ export interface SeriesTimerInfoDto {
      * Gets or sets the days.
      */
     'Days'?: Array<DayOfWeek> | null;
-    'DayPattern'?: DayPattern;
+    /**
+     * Gets or sets the day pattern.
+     */
+    'DayPattern'?: DayPattern | null;
     /**
      * Gets or sets the image tags.
      */

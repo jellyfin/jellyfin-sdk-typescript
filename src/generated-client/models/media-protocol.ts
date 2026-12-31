@@ -13,15 +13,39 @@
 
 
 
+/**
+ * The protocol used to access a media source.
+ */
 
 export const MediaProtocol = {
+    /**
+    * Local filesystem protocol.
+    */
     File: 'File',
+    /**
+    * Hypertext Transfer Protocol.
+    */
     Http: 'Http',
+    /**
+    * Real-Time Messaging Protocol.
+    */
     Rtmp: 'Rtmp',
+    /**
+    * Real-Time Streaming Protocol.
+    */
     Rtsp: 'Rtsp',
+    /**
+    * User Datagram Protocol.
+    */
     Udp: 'Udp',
+    /**
+    * Real-time Transport Protocol.
+    */
     Rtp: 'Rtp',
-    Ftp: 'Ftp'
+    /**
+    * File Transfer Protocol.
+    */
+    Ftp: 'Ftp',
 } as const;
 
 export type MediaProtocol = typeof MediaProtocol[keyof typeof MediaProtocol];

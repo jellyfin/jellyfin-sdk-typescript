@@ -167,7 +167,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('cancelSeriesTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/SeriesTimers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -204,7 +204,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('cancelTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/Timers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -351,7 +351,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'recordingId' is not null or undefined
             assertParamExists('deleteRecording', 'recordingId', recordingId)
             const localVarPath = `/LiveTv/Recordings/{recordingId}`
-                .replace(`{${"recordingId"}}`, encodeURIComponent(String(recordingId)));
+                .replace('{recordingId}', encodeURIComponent(String(recordingId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -458,6 +458,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         discvoverTuners: async (newDevicesOnly?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
@@ -503,7 +504,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'channelId' is not null or undefined
             assertParamExists('getChannel', 'channelId', channelId)
             const localVarPath = `/LiveTv/Channels/{channelId}`
-                .replace(`{${"channelId"}}`, encodeURIComponent(String(channelId)));
+                .replace('{channelId}', encodeURIComponent(String(channelId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -739,7 +740,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'recordingId' is not null or undefined
             assertParamExists('getLiveRecordingFile', 'recordingId', recordingId)
             const localVarPath = `/LiveTv/LiveRecordings/{recordingId}/stream`
-                .replace(`{${"recordingId"}}`, encodeURIComponent(String(recordingId)));
+                .replace('{recordingId}', encodeURIComponent(String(recordingId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -776,8 +777,8 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'container' is not null or undefined
             assertParamExists('getLiveStreamFile', 'container', container)
             const localVarPath = `/LiveTv/LiveStreamFiles/{streamId}/stream.{container}`
-                .replace(`{${"streamId"}}`, encodeURIComponent(String(streamId)))
-                .replace(`{${"container"}}`, encodeURIComponent(String(container)));
+                .replace('{streamId}', encodeURIComponent(String(streamId)))
+                .replace('{container}', encodeURIComponent(String(container)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1159,7 +1160,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'programId' is not null or undefined
             assertParamExists('getProgram', 'programId', programId)
             const localVarPath = `/LiveTv/Programs/{programId}`
-                .replace(`{${"programId"}}`, encodeURIComponent(String(programId)));
+                .replace('{programId}', encodeURIComponent(String(programId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1355,7 +1356,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'recordingId' is not null or undefined
             assertParamExists('getRecording', 'recordingId', recordingId)
             const localVarPath = `/LiveTv/Recordings/{recordingId}`
-                .replace(`{${"recordingId"}}`, encodeURIComponent(String(recordingId)));
+                .replace('{recordingId}', encodeURIComponent(String(recordingId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1595,7 +1596,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('getSeriesTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/SeriesTimers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1675,7 +1676,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('getTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/Timers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1798,7 +1799,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'tunerId' is not null or undefined
             assertParamExists('resetTuner', 'tunerId', tunerId)
             const localVarPath = `/LiveTv/Tuners/{tunerId}/Reset`
-                .replace(`{${"tunerId"}}`, encodeURIComponent(String(tunerId)));
+                .replace('{tunerId}', encodeURIComponent(String(tunerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1874,7 +1875,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('updateSeriesTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/SeriesTimers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1914,7 +1915,7 @@ export const LiveTvApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'timerId' is not null or undefined
             assertParamExists('updateTimer', 'timerId', timerId)
             const localVarPath = `/LiveTv/Timers/{timerId}`
-                .replace(`{${"timerId"}}`, encodeURIComponent(String(timerId)));
+                .replace('{timerId}', encodeURIComponent(String(timerId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -2089,6 +2090,7 @@ export const LiveTvApiFp = function(configuration?: Configuration) {
          * @summary Discover tuners.
          * @param {boolean} [newDevicesOnly] Only discover new tuners.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         async discvoverTuners(newDevicesOnly?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TunerHostInfo>>> {
@@ -2650,6 +2652,7 @@ export const LiveTvApiFactory = function (configuration?: Configuration, basePat
          * @summary Discover tuners.
          * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
+         * @deprecated
          * @throws {RequiredError}
          */
         discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<TunerHostInfo>> {
@@ -3852,6 +3855,7 @@ export class LiveTvApi extends BaseAPI {
      * @summary Discover tuners.
      * @param {LiveTvApiDiscvoverTunersRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     public discvoverTuners(requestParameters: LiveTvApiDiscvoverTunersRequest = {}, options?: RawAxiosRequestConfig) {

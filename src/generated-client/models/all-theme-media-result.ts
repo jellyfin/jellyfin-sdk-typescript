@@ -17,8 +17,17 @@
 import type { ThemeMediaResult } from './theme-media-result';
 
 export interface AllThemeMediaResult {
-    'ThemeVideosResult'?: ThemeMediaResult;
-    'ThemeSongsResult'?: ThemeMediaResult;
-    'SoundtrackSongsResult'?: ThemeMediaResult;
+    /**
+     * Class ThemeMediaResult.
+     */
+    'ThemeVideosResult'?: ThemeMediaResult | null;
+    /**
+     * Class ThemeMediaResult.
+     */
+    'ThemeSongsResult'?: ThemeMediaResult | null;
+    /**
+     * Class ThemeMediaResult.
+     */
+    'SoundtrackSongsResult'?: ThemeMediaResult | null;
 }
 

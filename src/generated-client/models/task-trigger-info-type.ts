@@ -18,10 +18,22 @@
  */
 
 export const TaskTriggerInfoType = {
+    /**
+    * The daily trigger.
+    */
     DailyTrigger: 'DailyTrigger',
+    /**
+    * The weekly trigger.
+    */
     WeeklyTrigger: 'WeeklyTrigger',
+    /**
+    * The interval trigger.
+    */
     IntervalTrigger: 'IntervalTrigger',
-    StartupTrigger: 'StartupTrigger'
+    /**
+    * The startup trigger.
+    */
+    StartupTrigger: 'StartupTrigger',
 } as const;
 
 export type TaskTriggerInfoType = typeof TaskTriggerInfoType[keyof typeof TaskTriggerInfoType];

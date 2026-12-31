@@ -33,7 +33,7 @@ export interface RemoteSearchResult {
     'ImageUrl'?: string | null;
     'SearchProviderName'?: string | null;
     'Overview'?: string | null;
-    'AlbumArtist'?: RemoteSearchResult;
+    'AlbumArtist'?: RemoteSearchResult | null;
     'Artists'?: Array<RemoteSearchResult>;
 }
 

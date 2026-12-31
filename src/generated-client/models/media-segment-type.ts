@@ -18,12 +18,30 @@
  */
 
 export const MediaSegmentType = {
+    /**
+    * Default media type or custom one.
+    */
     Unknown: 'Unknown',
+    /**
+    * Commercial.
+    */
     Commercial: 'Commercial',
+    /**
+    * Preview.
+    */
     Preview: 'Preview',
+    /**
+    * Recap.
+    */
     Recap: 'Recap',
+    /**
+    * Outro.
+    */
     Outro: 'Outro',
-    Intro: 'Intro'
+    /**
+    * Intro.
+    */
+    Intro: 'Intro',
 } as const;
 
 export type MediaSegmentType = typeof MediaSegmentType[keyof typeof MediaSegmentType];

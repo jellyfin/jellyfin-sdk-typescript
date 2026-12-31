@@ -42,7 +42,7 @@ export const ItemUpdateApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getMetadataEditorInfo', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/MetadataEditor`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -82,7 +82,7 @@ export const ItemUpdateApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'baseItemDto' is not null or undefined
             assertParamExists('updateItem', 'baseItemDto', baseItemDto)
             const localVarPath = `/Items/{itemId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -122,7 +122,7 @@ export const ItemUpdateApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('updateItemContentType', 'itemId', itemId)
             const localVarPath = `/Items/{itemId}/ContentType`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

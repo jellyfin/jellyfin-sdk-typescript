@@ -19,7 +19,7 @@ export const ProfileConditionType = {
     NotEquals: 'NotEquals',
     LessThanEqual: 'LessThanEqual',
     GreaterThanEqual: 'GreaterThanEqual',
-    EqualsAny: 'EqualsAny'
+    EqualsAny: 'EqualsAny',
 } as const;
 
 export type ProfileConditionType = typeof ProfileConditionType[keyof typeof ProfileConditionType];

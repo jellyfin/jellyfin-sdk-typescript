@@ -18,8 +18,14 @@
  */
 
 export const ImageSavingConvention = {
+    /**
+    * The legacy naming convention.
+    */
     Legacy: 'Legacy',
-    Compatible: 'Compatible'
+    /**
+    * The naming convention compatible with other media servers and metadata managers.
+    */
+    Compatible: 'Compatible',
 } as const;
 
 export type ImageSavingConvention = typeof ImageSavingConvention[keyof typeof ImageSavingConvention];

@@ -18,10 +18,22 @@
  */
 
 export const GroupStateType = {
+    /**
+    * The group is in idle state. No media is playing.
+    */
     Idle: 'Idle',
+    /**
+    * The group is in waiting state. Playback is paused. Will start playing when users are ready.
+    */
     Waiting: 'Waiting',
+    /**
+    * The group is in paused state. Playback is paused. Will resume on play command.
+    */
     Paused: 'Paused',
-    Playing: 'Playing'
+    /**
+    * The group is in playing state. Playback is advancing.
+    */
+    Playing: 'Playing',
 } as const;
 
 export type GroupStateType = typeof GroupStateType[keyof typeof GroupStateType];

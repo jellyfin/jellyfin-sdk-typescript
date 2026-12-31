@@ -21,7 +21,7 @@ export const DayOfWeek = {
     Wednesday: 'Wednesday',
     Thursday: 'Thursday',
     Friday: 'Friday',
-    Saturday: 'Saturday'
+    Saturday: 'Saturday',
 } as const;
 
 export type DayOfWeek = typeof DayOfWeek[keyof typeof DayOfWeek];

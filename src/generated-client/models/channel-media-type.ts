@@ -13,11 +13,23 @@
 
 
 
+/**
+ * The media type of a channel.
+ */
 
 export const ChannelMediaType = {
+    /**
+    * An audio channel.
+    */
     Audio: 'Audio',
+    /**
+    * A video channel.
+    */
     Video: 'Video',
-    Photo: 'Photo'
+    /**
+    * A photo channel.
+    */
+    Photo: 'Photo',
 } as const;
 
 export type ChannelMediaType = typeof ChannelMediaType[keyof typeof ChannelMediaType];

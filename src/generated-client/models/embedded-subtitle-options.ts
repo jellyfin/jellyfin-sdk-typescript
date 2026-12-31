@@ -18,10 +18,22 @@
  */
 
 export const EmbeddedSubtitleOptions = {
+    /**
+    * Allow all embedded subs.
+    */
     AllowAll: 'AllowAll',
+    /**
+    * Allow only embedded subs that are text based.
+    */
     AllowText: 'AllowText',
+    /**
+    * Allow only embedded subs that are image based.
+    */
     AllowImage: 'AllowImage',
-    AllowNone: 'AllowNone'
+    /**
+    * Disable all embedded subs.
+    */
+    AllowNone: 'AllowNone',
 } as const;
 
 export type EmbeddedSubtitleOptions = typeof EmbeddedSubtitleOptions[keyof typeof EmbeddedSubtitleOptions];

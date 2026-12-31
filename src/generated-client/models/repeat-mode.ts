@@ -18,9 +18,18 @@
  */
 
 export const RepeatMode = {
+    /**
+    * Nothing is repeated.
+    */
     RepeatNone: 'RepeatNone',
+    /**
+    * The whole queue is repeated.
+    */
     RepeatAll: 'RepeatAll',
-    RepeatOne: 'RepeatOne'
+    /**
+    * The current item is repeated.
+    */
+    RepeatOne: 'RepeatOne',
 } as const;
 
 export type RepeatMode = typeof RepeatMode[keyof typeof RepeatMode];

@@ -18,11 +18,29 @@
  */
 
 export const DownMixStereoAlgorithms = {
+    /**
+    * No special algorithm.
+    */
     None: 'None',
+    /**
+    * Algorithm by Dave_750.
+Sourced from https://superuser.com/questions/852400/properly-downmix-5-1-to-stereo-using-ffmpeg/1410620#1410620.
+    */
     Dave750: 'Dave750',
+    /**
+    * Nightmode Dialogue algorithm.
+Sourced from https://superuser.com/questions/852400/properly-downmix-5-1-to-stereo-using-ffmpeg/1410620#1410620.
+    */
     NightmodeDialogue: 'NightmodeDialogue',
+    /**
+    * RFC7845 Section 5.1.1.5 defined algorithm.
+    */
     Rfc7845: 'Rfc7845',
-    Ac4: 'Ac4'
+    /**
+    * AC-4 standard algorithm with its default gain values.
+Defined in ETSI TS 103 190 Section 6.2.17.
+    */
+    Ac4: 'Ac4',
 } as const;
 
 export type DownMixStereoAlgorithms = typeof DownMixStereoAlgorithms[keyof typeof DownMixStereoAlgorithms];

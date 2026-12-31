@@ -32,7 +32,10 @@ export interface TaskTriggerInfo {
      * Gets or sets the interval.
      */
     'IntervalTicks'?: number | null;
-    'DayOfWeek'?: DayOfWeek;
+    /**
+     * Gets or sets the day of week.
+     */
+    'DayOfWeek'?: DayOfWeek | null;
     /**
      * Gets or sets the maximum runtime ticks.
      */

@@ -63,8 +63,8 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('addUserToSession', 'userId', userId)
             const localVarPath = `/Sessions/{sessionId}/User/{userId}`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)))
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -110,7 +110,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemName' is not null or undefined
             assertParamExists('displayContent', 'itemName', itemName)
             const localVarPath = `/Sessions/{sessionId}/Viewing`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -258,7 +258,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'itemIds' is not null or undefined
             assertParamExists('play', 'itemIds', itemIds)
             const localVarPath = `/Sessions/{sessionId}/Playing`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -427,8 +427,8 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('removeUserFromSession', 'userId', userId)
             const localVarPath = `/Sessions/{sessionId}/User/{userId}`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)))
+                .replace('{userId}', encodeURIComponent(String(userId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -654,7 +654,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'generalCommand' is not null or undefined
             assertParamExists('sendFullGeneralCommand', 'generalCommand', generalCommand)
             const localVarPath = `/Sessions/{sessionId}/Command`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -696,8 +696,8 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'command' is not null or undefined
             assertParamExists('sendGeneralCommand', 'command', command)
             const localVarPath = `/Sessions/{sessionId}/Command/{command}`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)))
-                .replace(`{${"command"}}`, encodeURIComponent(String(command)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)))
+                .replace('{command}', encodeURIComponent(String(command)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -737,7 +737,7 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'messageCommand' is not null or undefined
             assertParamExists('sendMessageCommand', 'messageCommand', messageCommand)
             const localVarPath = `/Sessions/{sessionId}/Message`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -781,8 +781,8 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'command' is not null or undefined
             assertParamExists('sendPlaystateCommand', 'command', command)
             const localVarPath = `/Sessions/{sessionId}/Playing/{command}`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)))
-                .replace(`{${"command"}}`, encodeURIComponent(String(command)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)))
+                .replace('{command}', encodeURIComponent(String(command)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -830,8 +830,8 @@ export const SessionApiAxiosParamCreator = function (configuration?: Configurati
             // verify required parameter 'command' is not null or undefined
             assertParamExists('sendSystemCommand', 'command', command)
             const localVarPath = `/Sessions/{sessionId}/System/{command}`
-                .replace(`{${"sessionId"}}`, encodeURIComponent(String(sessionId)))
-                .replace(`{${"command"}}`, encodeURIComponent(String(command)));
+                .replace('{sessionId}', encodeURIComponent(String(sessionId)))
+                .replace('{command}', encodeURIComponent(String(command)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

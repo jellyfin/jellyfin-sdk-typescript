@@ -51,7 +51,10 @@ export interface MetadataEditorInfo {
      * Gets or sets the external id infos.
      */
     'ExternalIdInfos'?: Array<ExternalIdInfo>;
-    'ContentType'?: CollectionType;
+    /**
+     * Gets or sets the content type.
+     */
+    'ContentType'?: CollectionType | null;
     /**
      * Gets or sets the content type options.
      */

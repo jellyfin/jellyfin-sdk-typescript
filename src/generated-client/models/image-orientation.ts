@@ -22,7 +22,7 @@ export const ImageOrientation = {
     LeftTop: 'LeftTop',
     RightTop: 'RightTop',
     RightBottom: 'RightBottom',
-    LeftBottom: 'LeftBottom'
+    LeftBottom: 'LeftBottom',
 } as const;
 
 export type ImageOrientation = typeof ImageOrientation[keyof typeof ImageOrientation];

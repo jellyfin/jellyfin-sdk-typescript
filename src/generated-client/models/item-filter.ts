@@ -18,15 +18,42 @@
  */
 
 export const ItemFilter = {
+    /**
+    * The item is a folder.
+    */
     IsFolder: 'IsFolder',
+    /**
+    * The item is not folder.
+    */
     IsNotFolder: 'IsNotFolder',
+    /**
+    * The item is unplayed.
+    */
     IsUnplayed: 'IsUnplayed',
+    /**
+    * The item is played.
+    */
     IsPlayed: 'IsPlayed',
+    /**
+    * The item is a favorite.
+    */
     IsFavorite: 'IsFavorite',
+    /**
+    * The item is resumable.
+    */
     IsResumable: 'IsResumable',
+    /**
+    * The likes.
+    */
     Likes: 'Likes',
+    /**
+    * The dislikes.
+    */
     Dislikes: 'Dislikes',
-    IsFavoriteOrLikes: 'IsFavoriteOrLikes'
+    /**
+    * The is favorite or likes.
+    */
+    IsFavoriteOrLikes: 'IsFavoriteOrLikes',
 } as const;
 
 export type ItemFilter = typeof ItemFilter[keyof typeof ItemFilter];

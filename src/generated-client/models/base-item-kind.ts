@@ -18,43 +18,154 @@
  */
 
 export const BaseItemKind = {
+    /**
+    * Item is aggregate folder.
+    */
     AggregateFolder: 'AggregateFolder',
+    /**
+    * Item is audio.
+    */
     Audio: 'Audio',
+    /**
+    * Item is audio book.
+    */
     AudioBook: 'AudioBook',
+    /**
+    * Item is base plugin folder.
+    */
     BasePluginFolder: 'BasePluginFolder',
+    /**
+    * Item is book.
+    */
     Book: 'Book',
+    /**
+    * Item is box set.
+    */
     BoxSet: 'BoxSet',
+    /**
+    * Item is channel.
+    */
     Channel: 'Channel',
+    /**
+    * Item is channel folder item.
+    */
     ChannelFolderItem: 'ChannelFolderItem',
+    /**
+    * Item is collection folder.
+    */
     CollectionFolder: 'CollectionFolder',
+    /**
+    * Item is episode.
+    */
     Episode: 'Episode',
+    /**
+    * Item is folder.
+    */
     Folder: 'Folder',
+    /**
+    * Item is genre.
+    */
     Genre: 'Genre',
+    /**
+    * Item is manual playlists folder.
+    */
     ManualPlaylistsFolder: 'ManualPlaylistsFolder',
+    /**
+    * Item is movie.
+    */
     Movie: 'Movie',
+    /**
+    * Item is a live tv channel.
+    */
     LiveTvChannel: 'LiveTvChannel',
+    /**
+    * Item is a live tv program.
+    */
     LiveTvProgram: 'LiveTvProgram',
+    /**
+    * Item is music album.
+    */
     MusicAlbum: 'MusicAlbum',
+    /**
+    * Item is music artist.
+    */
     MusicArtist: 'MusicArtist',
+    /**
+    * Item is music genre.
+    */
     MusicGenre: 'MusicGenre',
+    /**
+    * Item is music video.
+    */
     MusicVideo: 'MusicVideo',
+    /**
+    * Item is person.
+    */
     Person: 'Person',
+    /**
+    * Item is photo.
+    */
     Photo: 'Photo',
+    /**
+    * Item is photo album.
+    */
     PhotoAlbum: 'PhotoAlbum',
+    /**
+    * Item is playlist.
+    */
     Playlist: 'Playlist',
+    /**
+    * Item is playlist folder.
+    */
     PlaylistsFolder: 'PlaylistsFolder',
+    /**
+    * Item is program.
+    */
     Program: 'Program',
+    /**
+    * Item is recording.
+    */
     Recording: 'Recording',
+    /**
+    * Item is season.
+    */
     Season: 'Season',
+    /**
+    * Item is series.
+    */
     Series: 'Series',
+    /**
+    * Item is studio.
+    */
     Studio: 'Studio',
+    /**
+    * Item is trailer.
+    */
     Trailer: 'Trailer',
+    /**
+    * Item is live tv channel.
+    */
     TvChannel: 'TvChannel',
+    /**
+    * Item is live tv program.
+    */
     TvProgram: 'TvProgram',
+    /**
+    * Item is user root folder.
+    */
     UserRootFolder: 'UserRootFolder',
+    /**
+    * Item is user view.
+    */
     UserView: 'UserView',
+    /**
+    * Item is video.
+    */
     Video: 'Video',
-    Year: 'Year'
+    /**
+    * Item is year.
+    */
+    Year: 'Year',
 } as const;
 
 export type BaseItemKind = typeof BaseItemKind[keyof typeof BaseItemKind];

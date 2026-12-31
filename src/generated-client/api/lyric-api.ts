@@ -42,7 +42,7 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('deleteLyrics', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/Lyrics`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -82,8 +82,8 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'lyricId' is not null or undefined
             assertParamExists('downloadRemoteLyrics', 'lyricId', lyricId)
             const localVarPath = `/Audio/{itemId}/RemoteSearch/Lyrics/{lyricId}`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)))
-                .replace(`{${"lyricId"}}`, encodeURIComponent(String(lyricId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)))
+                .replace('{lyricId}', encodeURIComponent(String(lyricId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -120,7 +120,7 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('getLyrics', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/Lyrics`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -157,7 +157,7 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'lyricId' is not null or undefined
             assertParamExists('getRemoteLyrics', 'lyricId', lyricId)
             const localVarPath = `/Providers/Lyrics/{lyricId}`
-                .replace(`{${"lyricId"}}`, encodeURIComponent(String(lyricId)));
+                .replace('{lyricId}', encodeURIComponent(String(lyricId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -194,7 +194,7 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'itemId' is not null or undefined
             assertParamExists('searchRemoteLyrics', 'itemId', itemId)
             const localVarPath = `/Audio/{itemId}/RemoteSearch/Lyrics`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -235,7 +235,7 @@ export const LyricApiAxiosParamCreator = function (configuration?: Configuration
             // verify required parameter 'fileName' is not null or undefined
             assertParamExists('uploadLyrics', 'fileName', fileName)
             const localVarPath = `/Audio/{itemId}/Lyrics`
-                .replace(`{${"itemId"}}`, encodeURIComponent(String(itemId)));
+                .replace('{itemId}', encodeURIComponent(String(itemId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

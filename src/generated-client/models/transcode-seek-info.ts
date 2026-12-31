@@ -18,8 +18,14 @@
  */
 
 export const TranscodeSeekInfo = {
+    /**
+    * The seek method is chosen automatically.
+    */
     Auto: 'Auto',
-    Bytes: 'Bytes'
+    /**
+    * Seeking is performed by byte position.
+    */
+    Bytes: 'Bytes',
 } as const;
 
 export type TranscodeSeekInfo = typeof TranscodeSeekInfo[keyof typeof TranscodeSeekInfo];

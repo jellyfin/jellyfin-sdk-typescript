@@ -18,8 +18,14 @@
  */
 
 export const MediaStreamProtocol = {
+    /**
+    * HTTP.
+    */
     Http: 'http',
-    Hls: 'hls'
+    /**
+    * HTTP Live Streaming.
+    */
+    Hls: 'hls',
 } as const;
 
 export type MediaStreamProtocol = typeof MediaStreamProtocol[keyof typeof MediaStreamProtocol];

@@ -23,7 +23,10 @@ import type { UserDataChangeInfo } from './user-data-change-info';
  * User data changed message.
  */
 export interface UserDataChangedMessage {
-    'Data'?: UserDataChangeInfo;
+    /**
+     * Gets or sets the data.
+     */
+    'Data'?: UserDataChangeInfo | null;
     /**
      * Gets or sets the message id.
      */

@@ -51,7 +51,7 @@ export const SessionMessageType = {
     SessionsStop: 'SessionsStop',
     ScheduledTasksInfoStart: 'ScheduledTasksInfoStart',
     ScheduledTasksInfoStop: 'ScheduledTasksInfoStop',
-    KeepAlive: 'KeepAlive'
+    KeepAlive: 'KeepAlive',
 } as const;
 
 export type SessionMessageType = typeof SessionMessageType[keyof typeof SessionMessageType];

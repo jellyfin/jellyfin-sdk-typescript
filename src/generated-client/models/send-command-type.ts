@@ -18,10 +18,22 @@
  */
 
 export const SendCommandType = {
+    /**
+    * The unpause command. Instructs users to unpause playback.
+    */
     Unpause: 'Unpause',
+    /**
+    * The pause command. Instructs users to pause playback.
+    */
     Pause: 'Pause',
+    /**
+    * The stop command. Instructs users to stop playback.
+    */
     Stop: 'Stop',
-    Seek: 'Seek'
+    /**
+    * The seek command. Instructs users to seek to a specified time.
+    */
+    Seek: 'Seek',
 } as const;
 
 export type SendCommandType = typeof SendCommandType[keyof typeof SendCommandType];
